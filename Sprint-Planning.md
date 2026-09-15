@@ -35,7 +35,7 @@ Construir la interfaz nativa funcional con datos de prueba, validando la navegac
 
 | Pedro González |  |  |  |
 
-| Octavio Arnaudo |  |  |  |
+| Octavio Arnaudo | Realicé el setup inicial del repositorio GitHub, definí la estrategia de ramas (`main`/`develop`/`feature`) y estructuré el tablero Kanban y la Wiki (#TK28). | Vincularé la documentación del estándar IEEE830 en la Wiki (#TK29) y coordinaré la estructura de los Casos de Prueba con los integrantes. | No. |
 
 ---
 
@@ -52,7 +52,7 @@ Construir la interfaz nativa funcional con datos de prueba, validando la navegac
 
 | Pedro González |  |  |  |
 
-| Octavio Arnaudo |  |  |  |
+| Octavio Arnaudo | Enlacé la documentación IEEE830 en la Wiki (#TK29) y estructuré la plantilla para que todos los integrantes carguen sus test cases. | Consolidaré los 12 casos de prueba del equipo en la Wiki (#TK30) y redactaré el borrador del plan de seguridad enfocado en autenticación por JWT (#TK31). | No. |
 
 ---
 
@@ -69,7 +69,7 @@ Construir la interfaz nativa funcional con datos de prueba, validando la navegac
 
 | Pedro González |  |  |  |
 
-| Octavio Arnaudo |  |  |  |
+| Octavio Arnaudo | Redacté el borrador del plan de ciberseguridad (#TK31) y consolidé la tabla general de Testing en la Wiki (#TK30). | Recopilar las capturas de pantalla de las 7 Activities de todo el equipo para estructurar el Anexo II del IEEE830 (#TK32). | No. |
 
 ---
 
@@ -86,7 +86,7 @@ Construir la interfaz nativa funcional con datos de prueba, validando la navegac
 
 | Pedro González |  |  |  |
 
-| Octavio Arnaudo |  |  |  |
+| Octavio Arnaudo | Ensamblé el Anexo II del IEEE830 con todas las capturas de pantalla del sistema (#TK32), revisé la entrega en la Wiki y dejé preparado el registro para la Sprint Review. | Participar de la clase de Proyecto Integrador II y liderar la revisión/retrospectiva del Sprint 1. | No. |
 
 ---
 
