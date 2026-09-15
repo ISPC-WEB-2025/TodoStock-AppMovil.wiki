@@ -2,6 +2,8 @@
 
 Responsable de Calidad: **Octavio Arnaudo**
 
+Enlace de Referencia: **https://docs.google.com/spreadsheets/d/1W3yR2TZJiWFqeGJ7NlSx_uIQXClxOI8k/edit?usp=drive_link&ouid=117911484956406576165&rtpof=true&sd=true**
+
 ## 🎯 Estrategia de Testing (Shift-Left)
 Se aplican pruebas desde las fases tempranas del desarrollo para reducir costes de corrección.
 
