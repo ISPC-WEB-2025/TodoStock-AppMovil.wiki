@@ -1,24 +1,27 @@
-# Plan de Ciberseguridad (Privacy by Design)
+# Anexos y Documentación IEEE830
 
-Responsable: **Octavio Arnaudo** (#TK31)
+Responsable: **Octavio Arnaudo**
 
-## 🛡️ Políticas de Seguridad
-El proyecto adopta el estándar de seguridad de Android para proteger datos sensibles de la empresa y empleados.
-
-### 1. Autenticación con JWT (JSON Web Token)
-*   Las credenciales nunca viajan en el cuerpo de las peticiones después del login inicial.
-*   Se utiliza un interceptor de OkHttp para inyectar automáticamente el header `Authorization: Bearer <token>`.
-
-### 2. Almacenamiento Seguro (#TK05)
-*   Se prohíbe el uso de `SharedPreferences` estándar para tokens.
-*   **Obligatorio:** Uso de `EncryptedSharedPreferences` de la librería Jetpack Security para cifrar los datos en reposo.
-
-### 3. Gestión de Permisos
-*   Los permisos de Cámara (QR) y Almacenamiento (Reportes) se solicitan en tiempo de ejecución solo cuando son estrictamente necesarios.
-
-### 4. Ofuscación de Código
-*   Se habilitará R8/ProGuard en la build de producción para dificultar la ingeniería inversa y eliminar logs sensibles.
+## 🔗 Documentación Externa (#TK29)
+*   [IEEE830 - Especificación de Requerimientos de Software](https://docs.google.com/document/d/1HbluHEWvB1vePiBP5ZH2-KTT44yN-akaJDhwbSjchsc/edit?usp=drive_link)
+*   *Nota: Solicitar acceso al administrador si el link no está disponible.*
 
 ---
-> [!IMPORTANT]
-> Ningún desarrollador debe subir el archivo `google-services.json` o claves API al repositorio público.
+
+## 📸 Capturas de Pantalla - Sprint 1 (#TK32)
+*A continuación se presentan las interfaces base desarrolladas en el primer incremento.*
+
+### 1. Login y Menú Principal
+![Login Activity](URL_IMAGEN_LOGIN)
+![Menu Principal](URL_IMAGEN_MENU)
+
+### 2. Selección de Sucursal y Gestión de Stock
+![Sucursales](URL_IMAGEN_SUCURSALES)
+![Inventario](URL_IMAGEN_STOCK)
+
+### 3. Movimientos y Contacto
+![Movimientos](URL_IMAGEN_MOVIMIENTOS)
+![Contacto](URL_IMAGEN_CONTACTO)
+
+---
+[Volver al Home](Home.md)
