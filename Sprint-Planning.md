@@ -115,31 +115,25 @@ Construir la interfaz nativa funcional con datos de prueba, validando la navegac
 
 | Campo | Detalle |
 |---|---|
-| **Fecha** | 12 de mayo de 2026 |
+| **Fecha** | 15 de septiembre de 2026 |
 | **Duración** | 30 minutos |
-| **Participantes** | Virginia García, Miguel Flores, Candelaria Barjollo, Aylén Bartolino Luna, Pedro González, Tomás Huespe |
+| **Participantes** | Virginia García, Miguel Flores, Candelaria Barjollo, Aylén Bartolino Luna, Pedro González, Octavio Arnaudo |
 
 **¿Qué salió bien?**
-- La comunicación entre integrantes fue fluida y constante durante todo el sprint.
-- Los mensajes de commit fueron descriptivos y permitieron entender los cambios sin necesidad de revisar el código completo.
-- La división de tareas por ramas `feature/` funcionó correctamente y permitió trabajar en paralelo sin bloquearse mutuamente.
-- Los problemas técnicos (como la configuración de CORS) se resolvieron de forma colaborativa y rápida.
+
 
 **¿Qué se puede mejorar?**
-- El tablero de tareas y los issues en GitHub no se actualizaron en tiempo real durante el sprint; se completaron de forma retroactiva al final.
-- La sincronización de horarios entre integrantes generó algunas demoras en la revisión de Pull Requests.
+
 
 **¿Qué haremos diferente en el próximo sprint?**
-- Traer siempre los últimos cambios de `develop` antes de comenzar a trabajar en la rama propia (`git pull origin develop`) para evitar conflictos al momento de mergear.
-- Actualizar el tablero de issues y el board en el momento en que se inicia o completa cada tarea, no al final del sprint.
-- Establecer un tiempo máximo de 24 horas para revisar y aprobar Pull Requests entre integrantes.
+
 
 
 ---
 
-## 📅 Sprint 2: Integración API REST y Lógica Atómica
-*   **Fecha Estimada:** 20/09/2026 (A confirmar)
-*   **Foco:** Retrofit, JWT, Modo Offline, Escaneo Cámara.
+## 📅 Sprint 2
+*   **Fecha Estimada:** 
+*   **Foco:** 
 
 ---
 
