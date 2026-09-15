@@ -1,4 +1,4 @@
-# Plan de Testing y Calidad
+# Plan de Pruebas y Sotware 
 
 Responsable de Calidad: **Octavio Arnaudo**
 
