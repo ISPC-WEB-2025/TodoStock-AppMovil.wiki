@@ -81,12 +81,14 @@ Se aplican pruebas desde las fases tempranas del desarrollo para reducir costes 
 * **#Etiquetas:** #Navegacion #CicloDeVida #Seguridad #TK03
 * **Evidencia:**
   <details>
-    <summary>📷 Ver captura del emulador</summary>
+    <summary>🎥 Ver video del emulador</summary>
     <br>
-    <img width="225" height="465" alt="nav_back" src="https://github.com/user-attachments/assets/placeholder-back-nav" />
+    <a href="https://drive.google.com/file/d/1EAmxpG_dHSY0JdnZSb5zwzKDPnxPoAVu/view?usp=drive_link">
+      <img width="225" height="465" src="https://drive.google.com/file/d/1EAmxpG_dHSY0JdnZSb5zwzKDPnxPoAVu/view?usp=drive_link" alt="Ver video del emulador" />
+    </a>
   </details>
 * **Diseñado por:** Octavio Arnaudo
-* **Ejecutado por:** Octavio Arnaudo
+* **Ejecutado por:** Miguel Flores
 * **Fecha de Ejecución:** 15/09/2026
 * **Resultado Obtenido:** La navegación hacia atrás funciona correctamente: al estar en el Menú Principal, presionar atrás cierra la app y no vuelve al Login. Sin embargo, al reabrir la app, el `SplashActivity` redirige nuevamente al Login ya que la persistencia con JWT/SharedPreferences es una tarea del Sprint 2.
 * **Comentarios:** El flujo de navegación cumple con lo esperado para el Sprint 1. Se marca como PENDING la persistencia total de sesión hasta completar el #TK05.
@@ -109,12 +111,14 @@ Se aplican pruebas desde las fases tempranas del desarrollo para reducir costes 
 * **#Etiquetas:** #Seguridad #Ciberseguridad #Bug #Validacion #TK31
 * **Evidencia:**
   <details>
-    <summary>📷 Ver captura del emulador</summary>
+    <summary>🎥 Ver video del emulador</summary>
     <br>
-    <img width="225" height="465" alt="pass_fail" src="https://github.com/user-attachments/assets/placeholder-pass-fail" />
+    <a href="https://drive.google.com/file/d/1vv-mHiJmwjuF-f2AvKcQpU_wgTZcLfxq/view?usp=drive_link">
+      <img width="225" height="465" src="https://drive.google.com/file/d/1vv-mHiJmwjuF-f2AvKcQpU_wgTZcLfxq/view?usp=drive_link" alt="Ver video del emulador" />
+    </a>
   </details>
 * **Diseñado por:** Octavio Arnaudo
-* **Ejecutado por:** Octavio Arnaudo
+* **Ejecutado por:** Miguel Flores
 * **Fecha de Ejecución:** 15/09/2026
 * **Resultado Obtenido:** **Fallo de seguridad.** La aplicación permite el acceso al Menú Principal con una contraseña de solo 3 caracteres. La validación actual en `LoginActivity.java` solo comprueba que el campo no esté vacío (`!password.isEmpty()`), ignorando los requisitos de robustez.
 * **Comentarios:** Se reporta como Bug Crítico (Bug-Log-02). Se debe implementar una validación de longitud (`password.length() < 8`) y complejidad antes de permitir el `startActivity`.
