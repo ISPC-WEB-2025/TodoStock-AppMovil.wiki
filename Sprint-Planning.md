@@ -97,17 +97,15 @@ Construir la interfaz nativa funcional con datos de prueba, validando la navegac
 
 | Campo | Detalle |
 |---|---|
-| **Fecha** | 12 de mayo de 2026 |
+| **Fecha** | 15 de mayo de 2026 |
 | **Duración** | 2 horas |
-| **Participantes** | Virginia García, Miguel Flores, Candelaria Barjollo, Aylén Bartolino Luna, Pedro González, Tomás Huespe |
+| **Participantes** | Virginia García, Miguel Flores, Candelaria Barjollo, Aylén Bartolino Luna, Pedro González, Octavio Arnaudo |
 
 **Funcionalidades presentadas:**
-- Dashboard del administrador: gestión de stock con operaciones de consulta, edición y eliminación, indicador visual de stock bajo y contador de registros.
-- Dashboard del vendedor: vista diferenciada según rol de usuario.
-- Registro e inicio de sesión: formulario de autenticación con validaciones.
+
 
 **Feedback recibido:**
-- Pendiente de recibir por parte del docente al momento de la entrega. Se incorporará en el inicio del Sprint 2.
+
 
 ---
 
