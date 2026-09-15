@@ -63,6 +63,64 @@ Se aplican pruebas desde las fases tempranas del desarrollo para reducir costes 
 * **Resultado Obtenido:** Navega fluidamente al Menú Principal mostrando la sesión activa con el nombre ingresado.
 * **Comentarios:** Valida el flujo principal de ingreso sin API para Sprint 1 (TK03) y el pasaje del dato de usuario por Intent.
 
+---
+
+### TC-L-03: Persistencia de estado y prevención de re-login al presionar "Atrás"
+* **ID #:** TC-L-03
+* **Título:** Persistencia de estado y prevención de re-login al presionar "Atrás"
+* **Descripción:** Verificar que al presionar el botón "Atrás" desde el Menú Principal, la aplicación se minimice o cierre la sesión correctamente sin regresar a la pantalla de Login en un estado inconsistente.
+* **Precondiciones:** Usuario autenticado y posicionado en `MenuPrincipalActivity`.
+* **Datos de Prueba:** Sesión activa con cualquier usuario válido.
+* **Pasos:**
+  1. Iniciar sesión exitosamente.
+  2. Presionar el botón físico/gesto "Atrás" de Android.
+  3. Reabrir la aplicación desde el cajón de aplicaciones.
+* **Resultado Esperado:** La `LoginActivity` debe haber sido finalizada (`finish()`) al entrar al menú. Al presionar atrás, la app se minimiza (sale al home del teléfono). Al reabrir, se debería mantener la sesión sin pasar por el Login (requiere implementación de persistencia en Milestone 2).
+* **Status:** PASS (Navegación) / PENDING (Persistencia)
+* **Prioridad:** Alta
+* **#Etiquetas:** #Navegacion #CicloDeVida #Seguridad #TK03
+* **Evidencia:**
+  <details>
+    <summary>📷 Ver captura del emulador</summary>
+    <br>
+    <img width="225" height="465" alt="nav_back" src="https://github.com/user-attachments/assets/placeholder-back-nav" />
+  </details>
+* **Diseñado por:** Octavio Arnaudo
+* **Ejecutado por:** Octavio Arnaudo
+* **Fecha de Ejecución:** 15/09/2026
+* **Resultado Obtenido:** La navegación hacia atrás funciona correctamente: al estar en el Menú Principal, presionar atrás cierra la app y no vuelve al Login. Sin embargo, al reabrir la app, el `SplashActivity` redirige nuevamente al Login ya que la persistencia con JWT/SharedPreferences es una tarea del Sprint 2.
+* **Comentarios:** El flujo de navegación cumple con lo esperado para el Sprint 1. Se marca como PENDING la persistencia total de sesión hasta completar el #TK05.
+
+---
+
+### TC-L-04: Validación de robustez y condiciones mínimas de contraseña (#TK31)
+* **ID #:** TC-L-04
+* **Título:** Validación de robustez y condiciones mínimas de contraseña (#TK31)
+* **Descripción:** Evaluar el comportamiento del sistema ante el ingreso de contraseñas que no cumplen con los estándares mínimos de seguridad definidos en el Plan de Ciberseguridad (mínimo 8 caracteres).
+* **Precondiciones:** App abierta en `LoginActivity`.
+* **Datos de Prueba:** `etUsuario: "admin@todostock.com"` | `etPassword: "123"` (Contraseña corta e insegura).
+* **Pasos:**
+  1. Ingresar un correo electrónico válido.
+  2. Ingresar la contraseña "123" en el campo correspondiente.
+  3. Presionar el botón "INGRESAR".
+* **Resultado Esperado:** El sistema debe denegar el acceso y mostrar un mensaje de error indicando que la contraseña es demasiado corta o no cumple con las políticas de seguridad del Plan #TK31.
+* **Status:** FAIL
+* **Prioridad:** Crítica
+* **#Etiquetas:** #Seguridad #Ciberseguridad #Bug #Validacion #TK31
+* **Evidencia:**
+  <details>
+    <summary>📷 Ver captura del emulador</summary>
+    <br>
+    <img width="225" height="465" alt="pass_fail" src="https://github.com/user-attachments/assets/placeholder-pass-fail" />
+  </details>
+* **Diseñado por:** Octavio Arnaudo
+* **Ejecutado por:** Octavio Arnaudo
+* **Fecha de Ejecución:** 15/09/2026
+* **Resultado Obtenido:** **Fallo de seguridad.** La aplicación permite el acceso al Menú Principal con una contraseña de solo 3 caracteres. La validación actual en `LoginActivity.java` solo comprueba que el campo no esté vacío (`!password.isEmpty()`), ignorando los requisitos de robustez.
+* **Comentarios:** Se reporta como Bug Crítico (Bug-Log-02). Se debe implementar una validación de longitud (`password.length() < 8`) y complejidad antes de permitir el `startActivity`.
+
+---
+
 ### 🧪 Módulo: Movimientos (#US06)
 3.  **ID: TC03 - Origen igual a Destino:**
     *   **Acción:** Seleccionar Sucursal A en ambos spinners.
