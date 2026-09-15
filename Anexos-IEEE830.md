@@ -11,17 +11,17 @@ Responsable: **Octavio Arnaudo**
 ## 📸 Capturas de Pantalla - Sprint 1 (#TK32)
 *A continuación se presentan las interfaces base desarrolladas en el primer incremento.*
 
-### 1. Login y Menú Principal
-![Login Activity](URL_IMAGEN_LOGIN)
-![Menu Principal](URL_IMAGEN_MENU)
+### 1. Login y Carga 
+![Login Activity](https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/09/screenshot_20260915_login.png)
+![Splash Activity](https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/09/screenshot_20260915_splash.png)
 
 ### 2. Selección de Sucursal y Gestión de Stock
-![Sucursales](URL_IMAGEN_SUCURSALES)
-![Inventario](URL_IMAGEN_STOCK)
+![Sucursales](https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/09/screenshot_20260915_sucursales.png)
+![Inventario](https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/09/screenshot_20260915_stock.png)
 
-### 3. Movimientos y Contacto
-![Movimientos](URL_IMAGEN_MOVIMIENTOS)
-![Contacto](URL_IMAGEN_CONTACTO)
+### 3. Movimientos y Menú Principal
+![Movimientos](https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/09/screenshot_20260915_movimientos.png)
+![Menu Principal](https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/09/screenshot_20260915_menu.png)
 
 ---
 [Volver al Home](Home.md)
