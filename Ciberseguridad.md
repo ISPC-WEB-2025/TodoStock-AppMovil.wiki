@@ -2,6 +2,8 @@
 
 Responsable: **Octavio Arnaudo** (#TK31 - Sprint 1)
 
+Enlace: **https://drive.google.com/file/d/15kLuM3k91j3ies_6rDmanfDK_S5aUV2n/view?usp=sharing**
+
 ## 🛡️ Introducción
 Este documento establece las directrices y políticas de seguridad para **TodoStock Mobile**, garantizando la protección de la integridad, disponibilidad y confidencialidad de la información de inventario y datos de empleados.
 
