@@ -177,7 +177,7 @@ Se aplican pruebas desde las fases tempranas del desarrollo para reducir costes 
   <details>
     <summary>📷 Ver captura del emulador</summary>
     <br>
-    <em><img width="427" height="904" alt="test3-2-vir" src="https://github.com/user-attachments/assets/a8e1ac33-f3a0-4e99-9e52-2c527fc49c57" /></em>
+    <em><img width="215" height="450" alt="test3-2-vir" src="https://github.com/user-attachments/assets/a8e1ac33-f3a0-4e99-9e52-2c527fc49c57" /></em>
   </details>
 * **Diseñado por:** Virginia Garcia
 * **Ejecutado por:** Miguel Flores
