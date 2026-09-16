@@ -87,21 +87,24 @@ Construir la interfaz nativa funcional con datos de prueba, validando la navegac
 ---
 
 ## Sprint Retrospective
-
 | Campo | Detalle |
 |---|---|
 | **Fecha** | 15 de septiembre de 2026 |
 | **Duración** | 30 minutos |
 | **Participantes** | Virginia García, Miguel Flores, Candelaria Barjollo, Aylén Bartolino Luna, Pedro González, Octavio Arnaudo |
-
-**¿Qué salió bien?**
-
-Salió la mayoría de las cosas bien, se mejoró la comunicación en general, lo técnico y pudimos entregar el MVP de las pantallas de la aplicación.
-**¿Qué se puede mejorar?**
-
-Se puede mejorar los tiempos de organización.
-**¿Qué haremos diferente en el próximo sprint?**
-En el próximo Sprint trataremos de mantenernos mejor organizados en cuanto a todo el proyecto.
+### ¿Qué salió bien?
+- **Entrega a tiempo del MVP:** Se logró compilar y desplegar con éxito el APK funcional con las 7 pantallas comprometidas en el Sprint Backlog.
+- **Trabajo en equipo y pruebas cruzadas (Peer Testing):** La dinámica donde un integrante diseñaba los casos de prueba y otro los ejecutaba (ej. Miguel y Virginia) mejoró la detección de errores en UI y ciclo de vida de las Activities.
+- **Adopción de buenas prácticas de Git:** El flujo de ramas y el contrato de navegación temprano facilitó que cada desarrollador programara su pantalla en paralelo sin bloquearse mutuamente.
+- **Documentación completa:** La Wiki y el Drive quedaron actualizados con el IEEE830, el plan de ciberseguridad y las evidencias de testing requeridas por la cátedra.
+### ¿Qué se puede mejorar?
+- **Distribución temporal del trabajo:** En los primeros días del sprint hubo menor avance visible y la integración final y resolución de conflictos de merge se concentraron hacia los últimos dos días.
+- **Sincronización frecuente con `develop`:** Algunos integrantes trabajaron con ramas locales desactualizadas, lo que derivó en conflictos evitables al abrir los Pull Requests.
+- **Definición temprana de casos de borde:** Ciertas restricciones de UI (como el bloqueo de decimales en campos numéricos o el contraste en dispositivos físicos) se detectaron recién en la fase de QA.
+### ¿Qué haremos diferente en el próximo sprint?
+1. **Merges continuos y más pequeños:** Promover integraciones a `develop` más frecuentes y obligar al pull diario de `develop` antes de iniciar cualquier desarrollo.
+2. **Refinar la estimación de Story Points:** Al entrar al Sprint 2 (conexión con API REST y JWT), se evaluará la complejidad técnica con mayor margen para prever posibles demoras en la configuración de Retrofit y manejo de errores de red.
+3. **Checkpoints intermedios de integración:** Establecer una prueba de integración a mitad de sprint (en lugar de solo al final) para asegurar que el backend y frontend se acoplen de manera progresiva.
 
 
 ---
