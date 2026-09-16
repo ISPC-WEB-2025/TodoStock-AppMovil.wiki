@@ -15,11 +15,10 @@
 
 | Tarea | Descripción | SP | Rama |
 | :--- | :--- | :--- | :--- |
-| **#TK01** | Layout `activity_login.xml` (Validación) | 1 | `feature/miguel_flores-TK01` |
-| **#TK02** | Layout `activity_menu_principal.xml` | 1 | `feature/miguel_flores-TK02` |
-| **#TK03** | Intent Login -> Menú | 1 | `feature/miguel_flores-TK01` |
-| **#TK05** | Retrofit + JWT Storage | 2 | `feature/miguel_flores-TK05` |
-| **#TK06** | Interceptor Bearer Token | 2 | `feature/miguel_flores-TK06` |
+| **#TK01** | Layout `activity_login.xml` (Validación) | 2 | `feature/miguel_flores-TK01` |
+| **#TK02** | Layout `activity_menu_principal.xml` | 2 | `feature/miguel_flores-TK02` |
+| **#TK03** | Intent Login -> Menú | 1 | `feature/miguel_flores-TK03` |
+| **#TK04** | Definir contratos de Intent de Menu a Actividades Hijas | 2 | `feature/miguel_flores-TK04` |
 
 ---
 
