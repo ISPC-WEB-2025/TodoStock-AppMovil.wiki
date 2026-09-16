@@ -127,6 +127,66 @@ Se aplican pruebas desde las fases tempranas del desarrollo para reducir costes 
 
 ---
 
+### TC-STK-01: Visualización de lista de productos con stock destacando ítems por debajo del umbral mínimo
+* **ID #:** TC-STK-01
+* **Título:** Visualización de lista de productos con stock destacando ítems por debajo del umbral mínimo
+* **Descripción:** Verificar que la pantalla de Gestión de Stock muestre la lista de productos (mock) con nombre y cantidad, y que los productos con stock por debajo del umbral mínimo se resalten visualmente respecto al resto.
+* **Precondiciones:** App instalada. Usuario logueado como Administrador o Vendedor. Sucursal ya seleccionada en US02 (`sucursal_id` disponible).
+* **Datos de Prueba:** Lista mock con al menos 5 productos, incluyendo al menos 2 con cantidad por debajo del umbral mínimo definido (ej. `Producto A: 2` | `Producto B: 15` | `Producto C: 0` | `Producto D: 40` | `Producto E: 3`)
+* **Pasos:**
+  1. Ingresar a la app con rol Administrador (o Vendedor) y seleccionar una sucursal en US02.
+  2. Navegar a la pantalla `activity_gestion_stock`.
+  3. Observar la lista renderizada en el `RecyclerView`.
+  4. Identificar visualmente los productos con cantidad baja (A, C, E) y compararlos con los de cantidad normal (B, D).
+  5. Hacer scroll a lo largo de toda la lista.
+* **Resultado Esperado:** La lista muestra los 5 productos con nombre y cantidad en cada `item_stock`. Los productos con stock por debajo del umbral mínimo se destacan visualmente (color de fondo, ícono o texto diferenciado) respecto a los demás. El scroll es fluido y no se rompe el layout en ningún ítem.
+* **Status:** PENDING
+* **Prioridad:** Alta
+* **#Etiquetas:** #Funcionales #UI #Stock #TK13 #TK14
+* **Evidencia:**
+  <details>
+    <summary>📷 Ver captura del emulador</summary>
+    <br>
+    <em>(pendiente de adjuntar)</em>
+  </details>
+* **Diseñado por:** Miguel Flores
+* **Ejecutado por:** *(a completar)*
+* **Fecha de Ejecución:** *(a completar)*
+* **Resultado Obtenido:** *(a completar tras ejecución)*
+* **Comentarios:** Validar con el equipo cuál es el umbral mínimo exacto configurado, para asegurar que el mock incluya casos límite (justo en el umbral, justo debajo y justo arriba).
+
+---
+
+### TC-STK-02: Filtrado de lista de stock al recibir `sucursal_id` distinto desde US02
+* **ID #:** TC-STK-02
+* **Título:** Filtrado de lista de stock al recibir `sucursal_id` distinto desde US02
+* **Descripción:** Verificar que al cambiar la sucursal seleccionada en US02, la pantalla de Gestión de Stock reciba el nuevo `sucursal_id` por Intent y actualice la lista mostrada acorde a esa sucursal (aunque los datos sean mock).
+* **Precondiciones:** App instalada. Usuario logueado como Administrador o Vendedor. Existen al menos 2 sucursales disponibles para seleccionar en US02, cada una con su propio set de datos mock asociado.
+* **Datos de Prueba:** `sucursal_id: 1` (Sucursal Centro) → lista mock A | `sucursal_id: 2` (Sucursal Norte) → lista mock B, con productos y/o cantidades diferentes entre ambas.
+* **Pasos:**
+  1. Seleccionar "Sucursal Centro" (`sucursal_id: 1`) en la pantalla de US02.
+  2. Navegar a `GestionStockActivity` y registrar los productos/cantidades mostrados.
+  3. Volver a la pantalla de selección de sucursal (US02).
+  4. Seleccionar "Sucursal Norte" (`sucursal_id: 2`).
+  5. Navegar nuevamente a `GestionStockActivity` y comparar la lista mostrada con la del paso 2.
+* **Resultado Esperado:** El `sucursal_id` correspondiente se recibe correctamente por Intent en ambos casos. La lista de productos mostrada en el paso 5 es distinta (o refleja el filtro esperado) respecto a la del paso 2, evidenciando que la pantalla filtra los datos mock según la sucursal recibida.
+* **Status:** PENDING
+* **Prioridad:** Media
+* **#Etiquetas:** #Funcionales #Integracion #Stock #TK15
+* **Evidencia:**
+  <details>
+    <summary>📷 Ver captura del emulador</summary>
+    <br>
+    <em>(pendiente de adjuntar)</em>
+  </details>
+* **Diseñado por:** Miguel Flores
+* **Ejecutado por:** *(a completar)*
+* **Fecha de Ejecución:** *(a completar)*
+* **Resultado Obtenido:** *(a completar tras ejecución)*
+* **Comentarios:** Si en Sprint 1 solo hay un set de datos mock fijo (sin variación real por sucursal), documentar como limitación conocida y validar que al menos el extra `sucursal_id` se reciba sin errores (crash) al cambiar de sucursal.
+
+---
+
 ### 🧪 Módulo: Movimientos (#US06)
 3.  **ID: TC03 - Origen igual a Destino:**
     *   **Acción:** Seleccionar Sucursal A en ambos spinners.
