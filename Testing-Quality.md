@@ -187,12 +187,26 @@ Se aplican pruebas desde las fases tempranas del desarrollo para reducir costes 
 
 ---
 
-### 🧪 Módulo: Movimientos (#US06)
-3.  **ID: TC03 - Origen igual a Destino:**
-    *   **Acción:** Seleccionar Sucursal A en ambos spinners.
-    *   **Esperado:** Botón "Confirmar" deshabilitado.
+### TC-SSUC-01 & TC-SSUC-02 - Seleccion Sucursales
+* **Diseñados por:** Candelaria Barjollo
+https://docs.google.com/spreadsheets/d/1W3yR2TZJiWFqeGJ7NlSx_uIQXClxOI8k/edit?gid=1797528588#gid=1797528588
 
-*(Añadir aquí el resto de los 12 casos conforme se completen)*
+---
+
+### TC-SSUC-01 & TC-SSUC-02 - Movimientos Sucursales
+* **Diseñados por:** Aylen Bartolino Luna
+https://docs.google.com/spreadsheets/d/1W3yR2TZJiWFqeGJ7NlSx_uIQXClxOI8k/edit?gid=1940159724#gid=1940159724
+
+---
+
+### TC-CP-01 Carga de Producto
+* **Diseñados por:** Pedro Gonzalez
+https://docs.google.com/spreadsheets/d/1W3yR2TZJiWFqeGJ7NlSx_uIQXClxOI8k/edit?gid=832156876#gid=832156876
+---
+
+### TC-C-01 Contacto
+* **Diseñados por:** Pedro Gonzalez
+https://docs.google.com/spreadsheets/d/1W3yR2TZJiWFqeGJ7NlSx_uIQXClxOI8k/edit?gid=2053023542#gid=2053023542
 
 ---
 
