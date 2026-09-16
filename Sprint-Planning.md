@@ -31,7 +31,7 @@ Construir la interfaz nativa funcional con datos de prueba, validando la navegac
 
 | Miguel Ángel Flores Meehan |  |  |  |
 
-| Virginia García |  |  |  |
+| Virginia García | Estuve leyendo las especificaciones del proyecto, realicé documentación inicial en readme| Comenzaré con mis tareas asignadas | No termino de entender el alcance de los Sprints|
 
 | Pedro González |  |  |  |
 
@@ -48,7 +48,7 @@ Construir la interfaz nativa funcional con datos de prueba, validando la navegac
 
 | Miguel Ángel Flores Meehan |  |  |  |
 
-| Virginia García |  |  |  |
+| Virginia García |  Realicé mis tareas asignadas tk13 tk14 y tk15 | Empezaré con documentación y casos de prueba | pude resolver mis dudas de alcance,pero tuve algunos inconvenientes Proque me había olvidado de traer los cambios de Develop , pero lo pude solucionar. |
 
 | Pedro González |  |  |  |
 
@@ -65,7 +65,7 @@ Construir la interfaz nativa funcional con datos de prueba, validando la navegac
 
 | Miguel Ángel Flores Meehan |  |  |  |
 
-| Virginia García |  |  |  |
+| Virginia García | Estuve completando mis casos de prueba con capturas correspondientes| Realizaré últimos detalles  |  No|
 
 | Pedro González |  |  |  |
 
@@ -82,7 +82,7 @@ Construir la interfaz nativa funcional con datos de prueba, validando la navegac
 
 | Miguel Ángel Flores Meehan |  |  |  |
 
-| Virginia García |  |  |  |
+| Virginia García | Realice últimos detalles en wiki de dailys | nada |  No |
 
 | Pedro González |  |  |  |
 
@@ -97,7 +97,7 @@ Construir la interfaz nativa funcional con datos de prueba, validando la navegac
 
 | Campo | Detalle |
 |---|---|
-| **Fecha** | 15 de mayo de 2026 |
+| **Fecha** | A definir  |
 | **Duración** | 2 horas |
 | **Participantes** | Virginia García, Miguel Flores, Candelaria Barjollo, Aylén Bartolino Luna, Pedro González, Octavio Arnaudo |
 
@@ -119,12 +119,12 @@ Construir la interfaz nativa funcional con datos de prueba, validando la navegac
 
 **¿Qué salió bien?**
 
-
+Salió la mayoría de las cosas bien, se mejoró la comunicación en general, lo técnico y pudimos entregar el MVP de las pantallas de la aplicación.
 **¿Qué se puede mejorar?**
 
-
+Se puede mejorar los tiempos de organización.
 **¿Qué haremos diferente en el próximo sprint?**
-
+En el próximo Sprint trataremos de mantenernos mejor organizados en cuanto a todo el proyecto.
 
 
 ---
