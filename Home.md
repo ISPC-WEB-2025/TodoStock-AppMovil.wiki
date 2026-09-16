@@ -24,5 +24,11 @@ Este espacio contiene la documentación técnica y de gestión del proyecto **To
 5.  [Documentación IEEE830](Anexos-IEEE830.md): Requerimientos y capturas de pantalla.
 
 ---
+
+## 📱 Demostración en Video (MVP Sprint 1)
+> 📹 **[Ver Video Demostrativo de la Aplicación en Ejecución](URL_DE_TU_VIDEO_AQUI)**  
+> *(Demostración del flujo de navegación, validación de formularios y visualización de las 7 pantallas en emulador / dispositivo físico).*
+
+---
 > [!TIP]
 > Para el flujo de trabajo en Git, consulte el apartado de **Gobernanza Git** en el [Product Backlog](Product-Backlog.md).
