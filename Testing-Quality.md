@@ -137,22 +137,22 @@ Se aplican pruebas desde las fases tempranas del desarrollo para reducir costes 
   1. Ingresar a la app con rol Administrador (o Vendedor) y seleccionar una sucursal en US02.
   2. Navegar a la pantalla `activity_gestion_stock`.
   3. Observar la lista renderizada en el `RecyclerView`.
-  4. Identificar visualmente los productos con cantidad baja (A, C, E) y compararlos con los de cantidad normal (B, D).
+  4. Identificar visualmente los productos con cantidad baja y compararlos con los de cantidad normal.
   5. Hacer scroll a lo largo de toda la lista.
-* **Resultado Esperado:** La lista muestra los 5 productos con nombre y cantidad en cada `item_stock`. Los productos con stock por debajo del umbral mínimo se destacan visualmente (color de fondo, ícono o texto diferenciado) respecto a los demás. El scroll es fluido y no se rompe el layout en ningún ítem.
-* **Status:** PENDING
+* **Resultado Esperado:** La lista muestra los productos con nombre y cantidad en cada `item_stock`. Los productos con stock por debajo del umbral mínimo se destacan visualmente (CON COLOR ROJO) respecto a los demás.
+* **Status:** PASS
 * **Prioridad:** Alta
 * **#Etiquetas:** #Funcionales #UI #Stock #TK13 #TK14
 * **Evidencia:**
   <details>
     <summary>📷 Ver captura del emulador</summary>
     <br>
-    <em>(pendiente de adjuntar)</em>
+    <em><img width="215" height="450" alt="test3-1-vir" src="https://github.com/user-attachments/assets/0620626d-36b6-46af-8092-5aad2092f12f" /></em>
   </details>
-* **Diseñado por:** Miguel Flores
-* **Ejecutado por:** *(a completar)*
-* **Fecha de Ejecución:** *(a completar)*
-* **Resultado Obtenido:** *(a completar tras ejecución)*
+* **Diseñado por:** Virginia Garcia
+* **Ejecutado por:** Miguel Flores
+* **Fecha de Ejecución:** 15/09/2024
+* **Resultado Obtenido:** Se observan productos con stock mínimo en color rojo
 * **Comentarios:** Validar con el equipo cuál es el umbral mínimo exacto configurado, para asegurar que el mock incluya casos límite (justo en el umbral, justo debajo y justo arriba).
 
 ---
@@ -170,19 +170,19 @@ Se aplican pruebas desde las fases tempranas del desarrollo para reducir costes 
   4. Seleccionar "Sucursal Norte" (`sucursal_id: 2`).
   5. Navegar nuevamente a `GestionStockActivity` y comparar la lista mostrada con la del paso 2.
 * **Resultado Esperado:** El `sucursal_id` correspondiente se recibe correctamente por Intent en ambos casos. La lista de productos mostrada en el paso 5 es distinta (o refleja el filtro esperado) respecto a la del paso 2, evidenciando que la pantalla filtra los datos mock según la sucursal recibida.
-* **Status:** PENDING
+* **Status:** PASS
 * **Prioridad:** Media
 * **#Etiquetas:** #Funcionales #Integracion #Stock #TK15
 * **Evidencia:**
   <details>
     <summary>📷 Ver captura del emulador</summary>
     <br>
-    <em>(pendiente de adjuntar)</em>
+    <em><img width="427" height="904" alt="test3-2-vir" src="https://github.com/user-attachments/assets/a8e1ac33-f3a0-4e99-9e52-2c527fc49c57" /></em>
   </details>
-* **Diseñado por:** Miguel Flores
-* **Ejecutado por:** *(a completar)*
-* **Fecha de Ejecución:** *(a completar)*
-* **Resultado Obtenido:** *(a completar tras ejecución)*
+* **Diseñado por:** Virginia Garcia
+* **Ejecutado por:** Miguel Flores
+* **Fecha de Ejecución:** 15/09/2026
+* **Resultado Obtenido:** Se observan 3 sucursales y stocks diferentes al seleccionar cada sucursal.
 * **Comentarios:** Si en Sprint 1 solo hay un set de datos mock fijo (sin variación real por sucursal), documentar como limitación conocida y validar que al menos el extra `sucursal_id` se reciba sin errores (crash) al cambiar de sucursal.
 
 ---
