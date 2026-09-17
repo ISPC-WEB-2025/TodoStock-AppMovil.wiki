@@ -18,10 +18,11 @@ Este espacio contiene la documentación técnica y de gestión del proyecto **To
 
 ## 📑 Secciones de la Wiki
 1.  [Product Backlog](Product-Backlog.md): Historias de Usuario, Tareas Técnicas y Estimaciones.
-2.  [Gestión Scrum](Sprint-Planning.md): Registros de Planning, Dailies, Reviews y Retrospectivas.
+2.  [Registro de ceremonias / Gestión Scrum](Sprint-Planning.md): Registros de Planning, Dailies, Reviews y Retrospectivas.
 3.  [Testing y Calidad](Testing-Quality.md): Plan de pruebas, casos de uso y reporte de bugs.
 4.  [Ciberseguridad](Ciberseguridad.md): Plan de seguridad y gestión de JWT.
 5.  [Documentación IEEE830](Anexos-IEEE830.md): Requerimientos y capturas de pantalla.
+
 
 ---
 
