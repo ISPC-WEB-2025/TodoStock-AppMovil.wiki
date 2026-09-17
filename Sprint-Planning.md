@@ -20,6 +20,13 @@ Construir la interfaz nativa funcional con datos de prueba, validando la navegac
 *   **Aylen Bartolino Luna:** #TK24, #TK25, #TK26 (4 SP)
 *   **Octavio Arnaudo:** #TK30, #TK31, #TK32 (5 SP)
 
+### 📂 Registro de Acuerdos y Documentación de Trabajo
+Para consultar el registro preliminar de debates, minutas informales de reuniones, seguimiento por mensajería y capturas de acuerdos técnicos del equipo:
+
+👉 **[Acceso a la Carpeta de Evidencias y Bitácora en Google Drive](https://drive.google.com/drive/folders/1NjZSN8N1NKoZHLnUN2Um1jtA62Ap6t2b)**
+
+---
+
 ## Daily Scrum
 
 **13 de septiembre:**
