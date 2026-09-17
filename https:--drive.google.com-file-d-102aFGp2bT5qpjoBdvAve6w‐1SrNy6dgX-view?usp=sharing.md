@@ -1,1 +1,0 @@
-Video demostrativo del funcionamiento de la app
