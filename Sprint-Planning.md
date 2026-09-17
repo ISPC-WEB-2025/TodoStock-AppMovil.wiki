@@ -24,7 +24,7 @@ Construir la interfaz nativa funcional con datos de prueba, validando la navegac
 Para consultar el registro preliminar de debates, minutas informales de reuniones, seguimiento por mensajería y capturas de acuerdos técnicos del equipo:
 
 👉 **[Acceso a la Carpeta de Evidencias y Bitácora en Google Drive](https://drive.google.com/drive/folders/1NjZSN8N1NKoZHLnUN2Um1jtA62Ap6t2b)**
-👉 [Planning poker (issue)] (https://github.com/orgs/ISPC-WEB-2025/projects/18?pane=issue&itemId=249596982)
+👉 [Acceso a la issue de Planning poker] (https://github.com/orgs/ISPC-WEB-2025/projects/18?pane=issue&itemId=249596982)
 
 ---
 
