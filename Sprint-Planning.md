@@ -78,17 +78,46 @@ Para consultar el registro preliminar de debates, minutas informales de reunione
 ---
 
 ## Sprint Review
-
 | Campo | Detalle |
 |---|---|
-| **Fecha** | A definir  |
+| **Fecha** | 16 de septiembre de 2026 |
 | **Duración** | 2 horas |
-| **Participantes** | Virginia García, Miguel Flores, Candelaria Barjollo, Aylén Bartolino Luna, Pedro González, Octavio Arnaudo |
+| **Participantes** | Virginia García, Miguel Flores, Candelaria Barjollo, Aylén Bartolino Luna, Pedro González, Octavio Arnaudo, Docentes / Stakeholders (Cátedra Proyecto Integrador II) |
 
-**Funcionalidades presentadas:**
+### Funcionalidades presentadas:
 
+> 📹 [Ver Video Demostrativo de la Aplicación en Ejecución](https://drive.google.com/file/d/102aFGp2bT5qpjoBdvAve6w-1SrNy6dgX/view?usp=sharing)
 
-**Feedback recibido:**
+Se presentó el **Incremento / MVP funcional del Sprint 1 (v1.0)** en Android (Java nativo), con la arquitectura base de navegación desacoplada y las 7 pantallas operativas con datos mock y validaciones:
+1. **Autenticación y Menú Principal (`US01` / Miguel Flores):**
+   - `LoginActivity`: Formulario con `TextInputLayout`, toggle interactivo de contraseña y validación en tiempo real con `setError` ante campos vacíos.
+   - `MenuPrincipalActivity`: Hub central con Toolbar personalizada, botón de cierre de sesión y contrato público de navegación (`Intent.putExtra`) hacia las 5 pantallas del sistema.
+2. **Selección de Sucursal (`US02` / Candelaria Barjollo):**
+   - `SeleccionSucursalActivity`: Selector con lista/spinner poblado mediante `SucursalAdapter` (datos mock), retorno fluido al menú y propagación del `sucursal_id` hacia las pantallas dependientes.
+   - Definición e implementación de la paleta de colores y recursos visuales unificados en `colors.xml` (`#TK08`).
+3. **Gestión / Consulta de Stock (`US03` / Virginia García):**
+   - `GestionStockActivity`: Lista reactiva con `RecyclerView` y tarjetas personalizadas (`item_stock.xml`) que muestran productos y stock por sucursal con scroll fluido y botón de retroceso.
+4. **Contacto Institucional (`US04` / Pedro González):**
+   - `ContactoActivity`: Formulario de soporte (nombre, email y mensaje) con botón de envío y feedback visual mediante mensaje interactivo `Toast`.
+5. **Carga de Producto (`US05` / Pedro González):**
+   - `CargaProductoActivity`: Formulario de alta de productos con inputs tipados (texto y numérico para precios) y validación estricta que impide el guardado si hay campos obligatorios vacíos.
+6. **Movimientos entre Sucursales (`US06` / Aylén Bartolino Luna):**
+   - `MovimientosActivity`: Selectores independientes de sucursal origen y destino con validación de reglas de negocio (bloqueo si origen = destino o si cantidad ≤ 0).
+7. **Documentación, Calidad y CI/CD (Octavio Arnaudo y equipo):**
+   - Repositorio estructurado con Gitflow (`main`, `develop`, `release/v1.0`).
+   - GitHub Action automatizado para notificaciones de merges en `develop` (`#TK33`).
+   - Wiki consolidada con vinculación del estándar IEEE830, Anexo II de capturas de interfaz, borrador de ciberseguridad (justificación de JWT) y matriz con los 12 casos de prueba ejecutados.
+
+### Feedback recibido:
+
+- **Aspectos positivos:**
+  - Se completó el 100% de las Historias de Usuario planificadas para el Sprint 1.
+  - La navegación entre Activities es fluida y el diseño es homogéneo en toda la aplicación gracias al uso centralizado de estilos y paleta de colores.
+  - Las validaciones locales en formularios impiden estados inconsistentes antes del envío de datos.
+- **Observaciones y ajustes para el Sprint 2:**
+  - Ajustar el contraste de color de texto en inputs numéricos en ciertos dispositivos físicos para que no dependa del modo oscuro/claro del sistema operativo.
+  - Definir a nivel reglas de negocio si el inventario admitirá cantidades fraccionarias/decimales (ej. peso/volumen) o únicamente enteros.
+  - Dejar preparados los repositorios locales para reemplazar los adaptadores mock por la integración real con los endpoints de la API REST en Django (Retrofit + OkHttp) y la persistencia segura del token JWT en `EncryptedSharedPreferences`.
 
 
 ---
