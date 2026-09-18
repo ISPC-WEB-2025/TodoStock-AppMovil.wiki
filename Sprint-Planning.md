@@ -41,8 +41,7 @@ ADJUNTAR CAPTURA DE LA VOTACIÓN EN LOS COMENTARIOS??
 | Miguel Ángel Flores Meehan |---|---|---|
 | Virginia García |---|---|---|
 | Pedro González |---|---|---|
-| Octavio Arnaudo |---|---|---|
-
+| Octavio Arnaudo | Analicé las Historias de Usuario para definir mis criterios de estimación. | Participaré de la ceremonia de Planning Poker registrando mis votaciones iniciales de estimación en el Issue y avanzaré con el esquema de ramas en GitHub (#TK28). | Ninguno. |
 
 ---
 
