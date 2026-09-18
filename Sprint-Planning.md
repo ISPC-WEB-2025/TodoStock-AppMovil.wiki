@@ -27,9 +27,24 @@ Para consultar el registro preliminar de debates, minutas informales de reunione
 
 👉 **[Acceso a la issue de Planning poker](https://github.com/orgs/ISPC-WEB-2025/projects/18?pane=issue&itemId=249596982)**
 
+ADJUNTAR CAPTURA DE LA VOTACIÓN EN LOS COMENTARIOS??
+
 ---
 
 ## Daily Scrum
+
+**10 de septiembre:**
+| Integrante | ¿Qué hice ayer? | ¿Qué haré hoy? | ¿Tengo impedimentos? |
+|---|---|---|---|
+| Aylén Bartolino Luna |---| Crearé la issue de la ceremonia de planning poker con la descripción inicial y haré mi votación de puntos de estimación para las historias de usuario de este sprint. Esperaré a que mis compañeros hagan sus votaciones para poder iniciar el consenso. Dejo preparada la tabla en un comentario para llenar con las votaciones de todos y completar la estimación final. Dejaré linkeada la issue en la wiki del repositorio. Daré aviso en el grupo de whatsapp. Registro esto en la daily (dejo preparada la tabla para que mis compañeros llenen sus campos).| No puedo dar por terminada la tarea hasta que el resto de mis compañeros voten y debatamos las estimaciones de cada HU.|
+| Candelaria Jazmín Barjollo |---|---|---|
+| Miguel Ángel Flores Meehan |---|---|---|
+| Virginia García |---|---|---|
+| Pedro González |---|---|---|
+| Octavio Arnaudo |---|---|---|
+
+
+---
 
 **13 de septiembre:**
 | Integrante | ¿Qué hice ayer? | ¿Qué haré hoy? | ¿Tengo impedimentos? |
