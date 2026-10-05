@@ -10,8 +10,6 @@
 ### #US01: Autenticación Segura
 *   **Responsable:** Miguel Flores
 *   **Prioridad:** Alta | **SP:** 5
-*   **Gherkin:**
-    *   **Escenario:** Dado un usuario con credenciales válidas, cuando presiona "Iniciar Sesión", entonces la app guarda el JWT y muestra el menú principal.
 
 | Tarea | Descripción | SP | Rama |
 | :--- | :--- | :--- | :--- |
@@ -49,7 +47,7 @@
 
 ---
 
-## 🔄 Módulo 04: Movimientos y Cámara
+## 🔄 Módulo 04: Movimientos
 ### #US04: Movimientos entre Sucursales
 *   **Responsable:** Aylen Bartolino Luna
 *   **Prioridad:** Alta | **SP:** 8
@@ -61,10 +59,10 @@
 
 ---
 
-## 📝 Módulo 05: Carga y Offline
+## 📝 Módulo 05: Cargas
 ### #US05: Carga de Producto
 *   **Responsable:** Pedro Gonzalez
-*   **SP:** 5
+*   **Prioridad:** Alta | **SP:** 5
 
 | Tarea | Descripción | SP | Rama |
 | :--- | :--- | :--- | :--- |
