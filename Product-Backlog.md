@@ -66,10 +66,6 @@
 *   **Responsable:** Pedro Gonzalez
 *   **SP:** 5
 
-### #US11: Modo Offline (Room)
-*   **Responsable:** Pedro Gonzalez
-*   **SP:** 8
-
 | Tarea | Descripción | SP | Rama |
 | :--- | :--- | :--- | :--- |
 | **#TK21** | Layout Carga Producto | 2 | `feature/pedro_gonzalez-TK21` |
