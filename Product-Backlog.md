@@ -54,15 +54,10 @@
 *   **Responsable:** Aylen Bartolino Luna
 *   **Prioridad:** Alta | **SP:** 8
 
-### #US12: Escaneo QR / Barras
-*   **Responsable:** Aylen Bartolino Luna
-*   **SP:** 5
-
 | Tarea | Descripción | SP | Rama |
 | :--- | :--- | :--- | :--- |
 | **#TK24** | Layout `activity_movimientos.xml` | 2 | `feature/aylen_bartolino_luna-TK24` |
 | **#TK27** | API Transacción Atómica | 3 | `feature/aylen_bartolino_luna-TK27` |
-
 
 ---
 
