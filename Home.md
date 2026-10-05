@@ -14,7 +14,6 @@ Este espacio contiene la documentación técnica y de gestión del proyecto **To
 *   **Stack:** Java Nativo / XML
 *   **Arquitectura:** MVVM (Model-View-ViewModel)
 *   **Red:** Retrofit / OkHttp (JWT Auth)
-*   **Persistencia:** Room (Modo Offline) / EncryptedSharedPreferences
 
 ## 📑 Secciones de la Wiki
 1.  [Product Backlog](Product-Backlog.md): Historias de Usuario, Tareas Técnicas y Estimaciones.
