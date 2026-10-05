@@ -62,7 +62,7 @@
 | :--- | :--- | :--- | :--- |
 | **#TK24** | Layout `activity_movimientos.xml` | 2 | `feature/aylen_bartolino_luna-TK24` |
 | **#TK27** | API Transacción Atómica | 3 | `feature/aylen_bartolino_luna-TK27` |
-| **#TK28** | Integrar CameraX / ML Kit | 3 | `feature/aylen_bartolino_luna-TK28` |
+
 
 ---
 
@@ -79,4 +79,3 @@
 | :--- | :--- | :--- | :--- |
 | **#TK21** | Layout Carga Producto | 2 | `feature/pedro_gonzalez-TK21` |
 | **#TK23** | API POST Productos | 2 | `feature/pedro_gonzalez-TK23` |
-| **#TK26** | Base de Datos Room (Sync WorkManager) | 8 | `feature/pedro_gonzalez-TK26` |
