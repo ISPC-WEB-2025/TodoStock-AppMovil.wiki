@@ -23,9 +23,8 @@ Para prevenir ataques de fuerza bruta y asegurar las cuentas de los empleados:
 *   **Cierre de Sesión:** El usuario tiene la opción de cerrar sesión manualmente, lo que invalida el token localmente.
 *   **Re-autenticación:** Si el token expira, la aplicación redirigirá automáticamente a la pantalla de Login.
 
-### 3. Comunicación Segura (SSL/TLS)
+### 3. Comunicación Segura
 *   Toda comunicación entre la aplicación móvil y el servidor backend se realiza exclusivamente a través de **HTTPS**.
-*   Se utiliza el protocolo **TLS 1.2 o superior** para cifrar los datos en tránsito, evitando ataques de *Man-in-the-Middle* (MitM).
 
 ### 4. Auditoría de Seguridad
 *   **Bitácora de Movimientos:** Cada ajuste de stock o traslado queda registrado con el ID del usuario, fecha, hora y sucursal.
@@ -44,14 +43,6 @@ Para prevenir ataques de fuerza bruta y asegurar las cuentas de los empleados:
 
 ### Manejo en Android
 *   **Transmisión:** Se inyecta en el encabezado `Authorization: Bearer <token>` mediante un `Interceptor` de OkHttp.
-*   **Almacenamiento:** **Prohibido el uso de SharedPreferences estándar.** Se utiliza obligatoriamente `EncryptedSharedPreferences` para cifrar el token en el almacenamiento físico del dispositivo.
-
----
-
-## 🧩 Ofuscación y Protección del Código
-*   Se activa **R8/ProGuard** en el modo `release` para:
-    *   Renombrar clases y métodos, dificultando la ingeniería inversa.
-    *   Eliminar llamadas a `Log.d` y otros mensajes de depuración que podrían exponer lógica sensible.
 
 ---
 > [!CAUTION]
