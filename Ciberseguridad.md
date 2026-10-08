@@ -16,7 +16,7 @@ El sistema cumple estrictamente con las normas confirmadas de ciberseguridad y p
 *   **Ley N° 24.240 y Resolución SCI N° 272/2020:** Botón de Arrepentimiento / Opción "Darme de baja" y revocación del servicio adaptada a la aplicación móvil.
 *   **Ley N° 26.388 (Delitos Informáticos):** Prevención de acceso indebido y alteración de datos.
 
-> 📄 **Documentación legal completa:** Consultar el documento detallado en la Wiki: [Aspectos Legales y Protección de Datos](Aspectos-Legales-y-Proteccion-de-Datos.md).
+> 📄 **Documentación legal completa:** Consultar el documento detallado en la Wiki: [Protección de Datos](Proteccion-de-Datos.md).
 
 ---
 

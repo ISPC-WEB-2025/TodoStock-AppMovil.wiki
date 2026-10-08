@@ -20,7 +20,7 @@ Este espacio contiene la documentación técnica, legal y de gestión del proyec
 2.  [Gestión Scrum](Registro-de-ceremonias-Scrum.md): Registros de Planning, Dailies, Reviews y Retrospectivas.
 3.  [Testing y Calidad](Testing-y-Calidad.md): Plan de pruebas, casos de uso y reporte de bugs.
 4.  [Ciberseguridad](Ciberseguridad.md): Plan de seguridad y gestión de JWT.
-5.  [Aspectos Legales y Protección de Datos](Aspectos-Legales-y-Proteccion-de-Datos.md): Términos y Condiciones, Política de Privacidad (Ley 25.326 y RGPD) y Botón de Arrepentimiento (Ley 24.240 & Res. 272/2020).
+5.  [Protección de Datos](Proteccion-de-Datos.md): Términos y Condiciones, Política de Privacidad (Ley 25.326 y RGPD) y Botón de Arrepentimiento (Ley 24.240 & Res. 272/2020).
 6.  [Documentación IEEE830](Anexos-IEEE830.md): Requerimientos y capturas de pantalla.
 
 ---
