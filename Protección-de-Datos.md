@@ -86,14 +86,3 @@ Para preservar la integridad referencial de los registros históricos de movimie
    - `dni` ➔ `0`
    - `fecha_nacimiento` ➔ `NULL`
 3. **Registro en Bitácora de Auditoría (#TK51):** Se registra la acción en la tabla de auditoría con fecha, hora, evento `"BAJA_USUARIO_ARREPENTIMIENTO"` e ID de usuario anonimizado.
-
----
-
-## 🧪 4. Criterios de Aceptación y Verificación
-
-| Criterio de Aceptación | Estado | Evidencia / Ubicación |
-|---|---|---|
-| Textos redactados y listos antes de la integración de TK52 | ✅ CUMPLIDO | `app/src/main/res/raw/terminos_y_condiciones.txt`<br>`app/src/main/res/raw/politica_de_privacidad.txt`<br>`app/src/main/res/values/strings_legal.xml` |
-| Cita exclusiva de normas confirmadas con la cátedra de Ciberseguridad | ✅ CUMPLIDO | Ley 25.326 (LPDP/AAIP), RGPD UE 2016/679, Ley 24.240 & Res. 272/2020, Ley 26.388 |
-| Control de aceptación mediante casilla de verificación (Checkbox) | ✅ DISEÑADO | Definido contrato en `strings_legal.xml` para consumo en UI |
-| Opción "Darme de baja" con confirmación, anonimización y registro en auditoría | ✅ ESPECIFICADO | Especificado flujo técnico, anonimización e integración con #TK51 / #TK52 |
