@@ -1,0 +1,99 @@
+# ⚖️ Aspectos Legales, Protección de Datos Personales y Derecho de Arrepentimiento
+
+Responsable: **Octavio Arnaudo** (#TK105 - Sprint 2)  
+Consumo de textos en cliente Android: **#TK52**
+Integración de Auditoría Backend: **#TK51**
+
+---
+
+## 📑 1. Introducción y Marco Normativo
+En el marco del desarrollo de **TodoStock Mobile**, este documento establece las bases legales, políticas de privacidad, términos de uso y mecanismos de arrepentimiento/baja del servicio. 
+
+Las normas citadas a continuación han sido rigurosamente validadas y confirmadas con el programa de contenidos de la cátedra de **Ciberseguridad y Legislación**:
+
+1. **Ley N° 25.326 de Protección de Datos Personales (República Argentina):**
+   - Regula la protección integral de los datos personales asentados en archivos, registros, bancos de datos o medios técnicos.
+   - Otorga a los titulares los **Derechos ARCO** (Acceso, Rectificación, Cancelación y Oposición).
+   - Controlado por la **Agencia de Acceso a la Información Pública (AAIP)**.
+
+2. **Reglamento General de Protección de Datos (RGPD / GDPR - UE 2016/679):**
+   - Aplica los principios de ***Privacy by Design*** (Privacidad desde el Diseño) y ***Privacy by Default*** (Privacidad por Defecto).
+   - Principios de **Minimización de Datos** (recolectar únicamente lo strictly necesario) y **Derecho a la Supresión / Anonimización** (*Right to be Forgotten*).
+
+3. **Ley N° 24.240 de Defensa del Consumidor y Resolución SCI N° 272/2020:**
+   - Establece la obligación de incorporar el **Botón de Arrepentimiento / Opción de Revocación y Baja** en interfaces digitales y aplicaciones móviles.
+   - Permite la revocación rápida del servicio o baja de cuenta mediante una opción visible y directa.
+
+4. **Ley N° 26.388 de Delitos Informáticos (Modificatoria del Código Penal Argentino):**
+   - Tipifica el acceso indebido a sistemas informáticos, la alteración no autorizada de datos y el fraude informático.
+
+---
+
+## 📜 2. Textos Legales Incorporados a la App Móvil
+
+Los textos completos fueron redactados en formato plano y en recursos de cadenas para ser consumidos directamente por la tarea **#TK52** en la aplicación Android:
+
+- **Términos y Condiciones:** Ubicados en `app/src/main/res/raw/terminos_y_condiciones.txt`.
+- **Política de Privacidad:** Ubicada en `app/src/main/res/raw/politica_de_privacidad.txt`.
+- **Recursos XML:** Ubicados en `app/src/main/res/values/strings_legal.xml`.
+
+### 2.1. Puntos Clave de los Términos y Condiciones
+- **Aceptación Explícita:** Se controla mediante casilla de verificación (`CheckBox`) obligatoria en la pantalla de Registro.
+- **Formulario de Registro:** Requiere *Nombre completo, Email, DNI, Fecha de nacimiento y Contraseña*.
+- **Estado Pendiente:** Todo usuario registrado ingresa en estado `PENDIENTE_APROBACION` hasta que un Administrador le asigne su rol (*Administrador* o *Empleado*).
+- **Regla de Contraseña:** Mínimo **9 caracteres** con letras, números y al menos un carácter especial.
+
+### 2.2. Puntos Clave de la Política de Privacidad
+- **Cifrado de datos en tránsito:** Cifrado obligatorio vía `HTTPS / TLS 1.2+`.
+- **Cifrado en reposo:** Contraseñas hasheadas en backend y almacenamiento seguro de tokens JWT con `EncryptedSharedPreferences` en Android.
+- **Derechos ARCO:** Garantía de acceso gratuito a datos personales cada 6 meses (Art. 14 Ley 25.326) y canal de rectificación o supresión (Art. 16 Ley 25.326).
+
+---
+
+## 🔴 3. Adaptación del Botón de Arrepentimiento ("Darme de baja")
+
+Para cumplir con la **Resolución SCI N° 272/2020** y la **Ley 24.240** adaptada al entorno móvil de TodoStock:
+
+### 3.1. Ubicación y Flujo en la App
+1. El usuario accede a la opción **"Darme de baja (Arrepentimiento)"** desde el Menú Principal o la pantalla de Perfil.
+2. Se despliega un diálogo modal de confirmación informando el alcance de la baja y anonimización de datos.
+3. Tras la confirmación del usuario, la aplicación envía una solicitud al endpoint del backend.
+
+```
+[ Menú Principal / Perfil ] ──▶ Botón "Darme de baja"
+                                          │
+                                          ▼
+                         [ Diálogo Modal de Confirmación ]
+                                          │
+                        (Confirmar) ──────┴────── (Cancelar)
+                             │                       │
+                             ▼                       ▼
+                    [ POST /api/usuarios/me/baja/ ]   [ Ocultar Diálogo ]
+                             │
+                             ▼
+              [ Desactivar Cuenta + Anonimizar Datos + Log Audit ]
+                             │
+                             ▼
+                    [ Cerrar Sesión & Toast ]
+```
+
+### 3.2. Tratamiento Técnico de Datos: Desactivación, Eliminación y Anonimización
+Para preservar la integridad referencial de los registros históricos de movimientos de inventario sin violar la Ley 25.326:
+1. **Desactivación (`activo = False`):** La cuenta queda inhabilitada para iniciar sesión.
+2. **Anonimización Irreversible de Datos Personales:** Se sobrescriben los campos identificables del usuario en la base de datos:
+   - `nombre` ➔ `"Usuario Anonimizado"`
+   - `email` ➔ `"baja_anonima_<id>@todostock.deleted"`
+   - `dni` ➔ `0`
+   - `fecha_nacimiento` ➔ `NULL`
+3. **Registro en Bitácora de Auditoría (#TK51):** Se registra la acción en la tabla de auditoría con fecha, hora, evento `"BAJA_USUARIO_ARREPENTIMIENTO"` e ID de usuario anonimizado.
+
+---
+
+## 🧪 4. Criterios de Aceptación y Verificación
+
+| Criterio de Aceptación | Estado | Evidencia / Ubicación |
+|---|---|---|
+| Textos redactados y listos antes de la integración de TK52 | ✅ CUMPLIDO | `app/src/main/res/raw/terminos_y_condiciones.txt`<br>`app/src/main/res/raw/politica_de_privacidad.txt`<br>`app/src/main/res/values/strings_legal.xml` |
+| Cita exclusiva de normas confirmadas con la cátedra de Ciberseguridad | ✅ CUMPLIDO | Ley 25.326 (LPDP/AAIP), RGPD UE 2016/679, Ley 24.240 & Res. 272/2020, Ley 26.388 |
+| Control de aceptación mediante casilla de verificación (Checkbox) | ✅ DISEÑADO | Definido contrato en `strings_legal.xml` para consumo en UI |
+| Opción "Darme de baja" con confirmación, anonimización y registro en auditoría | ✅ ESPECIFICADO | Especificado flujo técnico, anonimización e integración con #TK51 / #TK52 |
