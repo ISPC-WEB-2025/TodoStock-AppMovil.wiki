@@ -101,16 +101,3 @@ En la carpeta [`Docs/`](https://github.com/ISPC-WEB-2025/TodoStock/tree/main/Doc
     * [DEPLOY_ALWAYSDATA.md](https://github.com/ISPC-WEB-2025/TodoStock/blob/main/Docs/DEPLOY_ALWAYSDATA.md) & [GUIA_DESPLIEGUE_DJANGO_ALWAYSDATA.md](https://github.com/ISPC-WEB-2025/TodoStock/blob/main/Docs/GUIA_DESPLIEGUE_DJANGO_ALWAYSDATA.md): Configuración de WSGI, MySQL y variables de entorno en servidor Alwaysdata.
     * [DEPLOY_VERCEL.md](https://github.com/ISPC-WEB-2025/TodoStock/blob/main/Docs/DEPLOY_VERCEL.md): Despliegue continuo del Frontend Web en Vercel.
     * [GUIA_TESTING_API.md](https://github.com/ISPC-WEB-2025/TodoStock/blob/main/Docs/GUIA_TESTING_API.md): Colecciones e instrucciones para pruebas de integración con Postman / cURL.
-
----
-
-## 📑 6. Índice de Documentación Académica y Legal en Wiki TodoStock-AppMovil
-
-Documentos formales elaborados por el equipo **CodeLab** en la [Wiki de TodoStock-AppMovil](https://github.com/ISPC-WEB-2025/TodoStock-AppMovil/wiki):
-
-1. 📋 **[Product Backlog](https://github.com/ISPC-WEB-2025/TodoStock-AppMovil/wiki/Product-Backlog)**: Historias de Usuario (#US), Tareas Técnicas (#TK) y estimaciones en Story Points.
-2. 🔄 **[Registro de Ceremonias Scrum](https://github.com/ISPC-WEB-2025/TodoStock-AppMovil/wiki/Registro-de-ceremonias-Scrum)**: Registros detallados de Sprint Planning, Daily Standups, Reviews y Retrospectivas.
-3. 🔒 **[Ciberseguridad](https://github.com/ISPC-WEB-2025/TodoStock-AppMovil/wiki/Ciberseguridad)**: Matriz de riesgos, políticas de almacenamiento seguro de tokens JWT (`EncryptedSharedPreferences`) y sanitización.
-4. ⚖️ **[Protección de Datos y Aspectos Legales](https://github.com/ISPC-WEB-2025/TodoStock-AppMovil/wiki/Proteccion-de-Datos)**: Cumplimiento Ley 25.326 (Habeas Data), RGPD, Términos y Condiciones, y Botón de Arrepentimiento (Ley 24.240 y Res. 272/2020).
-5. 🧪 **[Testing y Calidad (QA)](https://github.com/ISPC-WEB-2025/TodoStock-AppMovil/wiki/Testing-y-Calidad)**: Plan de pruebas, matriz de casos de prueba (#TC) y reporte de hallazgos.
-6. 📄 **[Documentación IEEE830 / SRS](https://github.com/ISPC-WEB-2025/TodoStock-AppMovil/wiki/Anexos-IEEE830)**: Especificación formal de Requerimientos de Software y anexos con capturas de pantalla.
