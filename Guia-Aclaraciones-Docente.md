@@ -33,12 +33,12 @@ Para la evaluación del sistema completo se provee la cuenta principal de SuperA
 Para responder a las observaciones sobre seguridad y niveles de acceso en Django:
 
 1. **Diferenciación entre SuperAdmin (`is_superuser`) y Admins Estándar:**
-    * **SuperAdmin (`is_superuser=True`)**: Cuenta raíz del sistema. Es la única cuenta habilitada para crear, editar, reasignar roles o desactivar a otros usuarios administradores.
-    * **Administrador Estándar**: Gestiona sucursales, inventario, productos y empleados, pero la API le bloquea el intento de modificar o resetear contraseñas de otros administradores (`HTTP 403 Forbidden`).
+   * **SuperAdmin (`is_superuser=True`)**: Cuenta raíz del sistema. Es la única cuenta habilitada para crear, editar, reasignar roles o desactivar a otros usuarios administradores.
+   * **Administrador Estándar**: Gestiona sucursales, inventario, productos y empleados, pero la API le bloquea el intento de modificar o resetear contraseñas de otros administradores (`HTTP 403 Forbidden`).
 2. **Exposición en API (`/api/usuarios/me/`)**:
-    * El payload del usuario autenticado expone los flags `is_superuser` y `es_empleado`, permitiendo que tanto la Web como la App Móvil muestren la distintiva insignia visual (**`Super Admin`** vs **`Administrador`** vs **`Empleado`**).
+   * El payload del usuario autenticado expone los flags `is_superuser` y `es_empleado`, permitiendo que tanto la Web como la App Móvil muestren la distintiva insignia visual (**`Super Admin`** vs **`Administrador`** vs **`Empleado`**).
 3. **Desacople de Gestión de Contraseñas**:
-    * Se eliminó el cambio de clave desde peticiones `PUT` generales. Se dispuso el endpoint de autoservicio `POST /api/usuarios/me/change-password/` (requiere `password_actual`) y el endpoint restringido `POST /api/usuarios/<id>/reset-password/` para reset administrativo de empleados.
+   * Se eliminó el cambio de clave desde peticiones `PUT` generales. Se dispuso el endpoint de autoservicio `POST /api/usuarios/me/change-password/` (requiere `password_actual`) y el endpoint restringido `POST /api/usuarios/<id>/reset-password/` para reset administrativo de empleados.
 
 ---
 
@@ -49,28 +49,42 @@ En la operatoria real de sucursales y depósitos, los colaboradores alternan con
 
 ### Solución Arquitectónica Implementada
 1. **Preservación Físico-Relacional en MySQL**:
-    * No se eliminaron ni fusionaron los roles en la base de datos. La tabla `roles` mantiene los registros independientes: `ADMINISTRADOR`, `VENTAS` y `DEPOSITO`. Esto evita migraciones de BD destructivas y pérdida de historial.
+   * No se eliminaron ni fusionaron los roles en la base de datos. La tabla `roles` mantiene los registros independientes: `ADMINISTRADOR`, `VENTAS` y `DEPOSITO`. Esto evita migraciones de BD destructivas y pérdida de historial.
 2. **Abstracción Lógica en la API (`es_empleado`)**:
-    * El backend Django expone una propiedad calculada `@property es_empleado` en los endpoints de autenticación:
-      ```python
-      @property
-      def es_empleado(self):
-          return self.rol is not None and self.rol.nombre.lower() in [
-              "empleado",
-              "ventas",
-              "deposito",
-          ]
-      ```
+   * El backend Django expone una propiedad calculada `@property es_empleado` en los endpoints de autenticación:
+     ```python
+     @property
+     def es_empleado(self):
+         return self.rol is not None and self.rol.nombre.lower() in [
+             "empleado",
+             "ventas",
+             "deposito",
+         ]
+     ```
 3. **Consumo Unificado en App Móvil**:
-    * La app Android evalúa `es_empleado` para habilitar el menú de herramientas operativas (búsqueda de catálogo, escáner, control de existencias y registro de traslados).
+   * La app Android evalúa `es_empleado` para habilitar el menú de herramientas operativas (búsqueda de catálogo, escáner, control de existencias y registro de traslados).
 4. **Preparación Transparente a Futuro**:
-    * Si en fases posteriores se decide activar permisos restrictivos (ej. alta de mercadería reservada solo a depósito), el cliente móvil simplemente evaluará el objeto `user.rol.nombre` directamente, sin requerir ningún cambio de esquema en MySQL.
+   * Si en fases posteriores se decide activar permisos restrictivos (ej. alta de mercadería reservada solo a depósito), el cliente móvil simplemente evaluará el objeto `user.rol.nombre` directamente, sin requerir ningún cambio de esquema en MySQL.
 
 ---
 
-## 📐 4. Referencias a Diagramas de Arquitectura y Diseño
+## ⚡ 4. Configuración de Throttling en Pruebas Automatizadas (CI/CD)
 
-Los diagramas del sistema se encuentran versionados en el repositorio del backend/web:
+### Contexto y Decisión Técnica
+Durante la validación automática de la suite de pruebas del backend en la integración continua (CI/CD ejecutado en **Python 3.12 y MySQL 8.0** ante cada Pull Request hacia `develop` o `main`), se identificó una falla por respuestas **`HTTP 429 Too Many Requests`**.
+
+1. **Causa Raíz**:
+   - La suite de pruebas ejecuta tests masivos e instantáneos de autenticación e inicio de sesión.
+   - La falla demostró que la política de limitación de tasa (*throttling*) de Django REST Framework en la API funciona correctamente al bloquear peticiones consecutivas en lapsos de tiempo cortos.
+2. **Evaluación de Alternativas**:
+   - *Opción A (Descartada)*: Introducir pausas temporales (`sleep`) entre intentos de login en las pruebas. Se descartó debido a que volvía las pruebas CI/CD extremadamente lentas.
+   - *Opción B (Adoptada)*: Configurar dinámicamente `DEFAULT_THROTTLE_RATES` para desactivar el *throttling* exclusivamente durante la ejecución de la suite de tests.
+3. **Conclusión**:
+   - Aunque no es el escenario ideal para el entorno de tests, se verificó primero que el mecanismo de protección *throttling* está completamente operativo en la API. Se optó por desactivarlo dinámicamente en los tests para evitar ejecuciones lentas y falsos negativos en el pipeline de GitHub Actions.
+
+---
+
+## 📐 5. Referencias a Diagramas de Arquitectura y Diseño
 
 * 📊 **Diagrama de Clases UML**:
     * Archivo de imagen: [diagrama_clases.png](https://github.com/ISPC-WEB-2025/TodoStock/blob/main/Docs/Diagrams/diagrama_clases.png)
@@ -82,22 +96,22 @@ Los diagramas del sistema se encuentran versionados en el repositorio del backen
 
 ---
 
-## 📚 5. Guía de Documentación Técnica en Repositorio TodoStock
+## 📚 6. Guía de Documentación Técnica en Repositorio TodoStock
 
 En la carpeta [`Docs/`](https://github.com/ISPC-WEB-2025/TodoStock/tree/main/Docs) de [TodoStock](https://github.com/ISPC-WEB-2025/TodoStock) se centralizan las especificaciones técnicas de la API REST y las guías de infraestructura:
 
 1. 📄 **[API_MOBILE.md](https://github.com/ISPC-WEB-2025/TodoStock/blob/main/Docs/API_MOBILE.md)**:
-    * Especificación detallada de endpoints consumidos por la aplicación Android, estructuras JSON de solicitud/respuesta, encabezados JWT y códigos de estado HTTP.
+   * Especificación detallada de endpoints consumidos por la aplicación Android, estructuras JSON de solicitud/respuesta, encabezados JWT y códigos de estado HTTP.
 2. 🏛️ **[Registros de Decisiones de Arquitectura (ADR)](https://github.com/ISPC-WEB-2025/TodoStock/tree/main/Docs/ADR)**:
-    * **ADR-0001**: Filtrado de movimientos en servidor.
-    * **ADR-0002**: Registro dual de traslados entre sucursales.
-    * **ADR-0003**: Desacople de operador en movimientos.
-    * **ADR-0004**: Enforcement global de autenticación JWT.
-    * **ADR-0005**: Sucursal central y distribución jerárquica.
-    * **ADR-0006**: Arquitectura de consumo de backend desde App Mobile.
-    * **ADR-0007**: Unificación operativa de roles Vendedor/Depósito en `es_empleado`.
-    * **ADR-0008**: Blindaje de jerarquía administrativa y SuperAdmin.
+   * **ADR-0001**: Filtrado de movimientos en servidor.
+   * **ADR-0002**: Registro dual de traslados entre sucursales.
+   * **ADR-0003**: Desacople de operador en movimientos.
+   * **ADR-0004**: Enforcement global de autenticación JWT.
+   * **ADR-0005**: Sucursal central y distribución jerárquica.
+   * **ADR-0006**: Arquitectura de consumo de backend desde App Mobile.
+   * **ADR-0007**: Unificación operativa de roles Vendedor/Depósito en `es_empleado`.
+   * **ADR-0008**: Blindaje de jerarquía administrativa y SuperAdmin.
 3. 🚀 **Guías de Despliegue y Pruebas**:
-    * [DEPLOY_ALWAYSDATA.md](https://github.com/ISPC-WEB-2025/TodoStock/blob/main/Docs/DEPLOY_ALWAYSDATA.md) & [GUIA_DESPLIEGUE_DJANGO_ALWAYSDATA.md](https://github.com/ISPC-WEB-2025/TodoStock/blob/main/Docs/GUIA_DESPLIEGUE_DJANGO_ALWAYSDATA.md): Configuración de WSGI, MySQL y variables de entorno en servidor Alwaysdata.
-    * [DEPLOY_VERCEL.md](https://github.com/ISPC-WEB-2025/TodoStock/blob/main/Docs/DEPLOY_VERCEL.md): Despliegue continuo del Frontend Web en Vercel.
-    * [GUIA_TESTING_API.md](https://github.com/ISPC-WEB-2025/TodoStock/blob/main/Docs/GUIA_TESTING_API.md): Colecciones e instrucciones para pruebas de integración con Postman / cURL.
+   * [DEPLOY_ALWAYSDATA.md](https://github.com/ISPC-WEB-2025/TodoStock/blob/main/Docs/DEPLOY_ALWAYSDATA.md) & [GUIA_DESPLIEGUE_DJANGO_ALWAYSDATA.md](https://github.com/ISPC-WEB-2025/TodoStock/blob/main/Docs/GUIA_DESPLIEGUE_DJANGO_ALWAYSDATA.md): Configuración de WSGI, MySQL y variables de entorno en servidor Alwaysdata.
+   * [DEPLOY_VERCEL.md](https://github.com/ISPC-WEB-2025/TodoStock/blob/main/Docs/DEPLOY_VERCEL.md): Despliegue continuo del Frontend Web en Vercel.
+   * [GUIA_TESTING_API.md](https://github.com/ISPC-WEB-2025/TodoStock/blob/main/Docs/GUIA_TESTING_API.md): Colecciones e instrucciones para pruebas de integración con Postman / cURL.
