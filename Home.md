@@ -15,9 +15,6 @@ Este espacio contiene la documentación técnica, legal y de gestión del proyec
 *   **Persistencia y Cifrado:** EncryptedSharedPreferences (JWT Tokens)
 *   **Backend:** Django REST Framework API (MySQL)
 
-## 🎓 Guía de Evaluación para la Cátedra
-*   👉 **[Guía de Aclaraciones Docente](Guia-Aclaraciones-Docente.md)**: Aclaraciones sobre SuperAdmin Django, Unificación de Roles (`es_empleado`), referencias a Diagramas y mapa de documentación técnica.
-
 ## 📑 Secciones de la Wiki
 1.  [Guía de Aclaraciones Docente](Guia-Aclaraciones-Docente.md): Orientación para la cátedra, credenciales y arquitectura.
 2.  [Product Backlog](Product-Backlog.md): Historias de Usuario, Tareas Técnicas y Estimaciones.
