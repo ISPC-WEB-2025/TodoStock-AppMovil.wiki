@@ -1,4 +1,4 @@
-# 🎓 Guía de Aclaraciones y Orientación de Evaluación para la Cátedra
+# 🎓 Guía de Aclaraciones para la Cátedra
 
 Este documento ha sido elaborado a solicitud del docente para sintetizar el funcionamiento integral, las decisiones de arquitectura, las credenciales de prueba y la localización de los principales artefactos del proyecto **TodoStock**, desarrollado por el equipo **CodeLab**.
 
