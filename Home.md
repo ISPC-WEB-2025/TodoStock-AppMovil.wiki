@@ -15,13 +15,17 @@ Este espacio contiene la documentación técnica, legal y de gestión del proyec
 *   **Persistencia y Cifrado:** EncryptedSharedPreferences (JWT Tokens)
 *   **Backend:** Django REST Framework API (MySQL)
 
+## 🎓 Guía de Evaluación para la Cátedra
+*   👉 **[Guía de Aclaraciones Docente](Guia-Aclaraciones-Docente.md)**: Aclaraciones sobre SuperAdmin Django, Unificación de Roles (`es_empleado`), referencias a Diagramas y mapa de documentación técnica.
+
 ## 📑 Secciones de la Wiki
-1.  [Product Backlog](Product-Backlog.md): Historias de Usuario, Tareas Técnicas y Estimaciones.
-2.  [Gestión Scrum](Registro-de-ceremonias-Scrum.md): Registros de Planning, Dailies, Reviews y Retrospectivas.
-3.  [Testing y Calidad](Testing-y-Calidad.md): Plan de pruebas, casos de uso y reporte de bugs.
-4.  [Ciberseguridad](Ciberseguridad.md): Plan de seguridad y gestión de JWT.
-5.  [Protección de Datos](Proteccion-de-Datos.md): Términos y Condiciones, Política de Privacidad (Ley 25.326 y RGPD) y Botón de Arrepentimiento (Ley 24.240 & Res. 272/2020).
-6.  [Documentación IEEE830](Anexos-IEEE830.md): Requerimientos y capturas de pantalla.
+1.  [Guía de Aclaraciones Docente](Guia-Aclaraciones-Docente.md): Orientación para la cátedra, credenciales y arquitectura.
+2.  [Product Backlog](Product-Backlog.md): Historias de Usuario, Tareas Técnicas y Estimaciones.
+3.  [Gestión Scrum](Registro-de-ceremonias-Scrum.md): Registros de Planning, Dailies, Reviews y Retrospectivas.
+4.  [Testing y Calidad](Testing-y-Calidad.md): Plan de pruebas, casos de uso y reporte de bugs.
+5.  [Ciberseguridad](Ciberseguridad.md): Plan de seguridad y gestión de JWT.
+6.  [Protección de Datos](Proteccion-de-Datos.md): Términos y Condiciones, Política de Privacidad (Ley 25.326 y RGPD) y Botón de Arrepentimiento (Ley 24.240 & Res. 272/2020).
+7.  [Documentación IEEE830](Anexos-IEEE830.md): Requerimientos y capturas de pantalla.
 
 ---
 
