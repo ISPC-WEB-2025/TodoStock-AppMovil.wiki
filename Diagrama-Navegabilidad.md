@@ -1,0 +1,130 @@
+# 🗺️ Diagrama de Navegabilidad y Flujos de Pantalla (#TK102)
+
+**Proyecto:** TodoStock Mobile — Android Nativo (Java / Material Design 3)  
+**Historia de Usuario:** US17 / Sprint 2  
+**Tarea Técnica:** #TK102 — Diagrama de navegabilidad y Anexo II con capturas de las pantallas nuevas (#150)  
+**Responsable:** Octavio Arnaudo / Equipo CodeLab  
+
+---
+
+## 📌 1. Resumen de Navegabilidad y Arquitectura de Flujo
+
+La aplicación móvil **TodoStock** implementa un modelo de navegación explícito basado en `Activities` de Android, gestionado por `Intents`, controladores de sesión (`SesionManager`) y validación de roles de usuario (`ADMINISTRADOR` vs `EMPLEADO/VENDEDOR`).
+
+### Principios Fundamentales del Flujo:
+1. **Punto de Entrada Unificado (`SplashActivity`):** Al iniciar la app, se presenta el Splash durante 3 segundos. Al finalizar el temporizador, se navega hacia `LoginActivity` ejecutando `finish()` para evitar el retorno mediante el botón físico/gesto "Atrás".
+2. **Ciclo de Autenticación (`LoginActivity` ↔ `RegistroActivity`):**
+   - El usuario inicia sesión autenticándose contra la API REST (`POST /api/usuarios/login/`). Si la credencial es correcta, se almacena el token JWT de forma segura en `EncryptedSharedPreferences` a través de `SesionManager` y se redirige a `MenuPrincipalActivity`.
+   - Si el usuario no posee cuenta, accede a `RegistroActivity` (`POST /api/usuarios/registro/`). Al completar el registro con éxito, una ventana de diálogo confirma el alta y retorna a `LoginActivity`.
+3. **Hub Central de Operaciones (`MenuPrincipalActivity`):**
+   - Actúa como panel principal. Muestra la sesión activa, nombre de usuario y rol.
+   - Distribuye la navegación hacia las 6 sub-pantallas del sistema:
+     - 🏢 **Selección de Sucursal** (`SeleccionSucursalActivity`)
+     - 📦 **Gestión de Inventario / Stock** (`GestionStockActivity`)
+     - ➕ **Carga de Producto** (`CargaProductoActivity`)
+     - 🔄 **Movimientos entre Sucursales** (`MovimientosActivity`)
+     - ✉️ **Contacto / Soporte** (`ContactoActivity`)
+     - 👤 **Perfil de Usuario** (`PerfilActivity`)
+4. **Cierre de Sesión:** El botón "Cerrar sesión" destruye los tokens JWT en `SesionManager`, redirige a `LoginActivity` y limpia el back-stack mediante `finish()`.
+
+---
+
+## 📊 2. Diagrama de Navegabilidad (Mermaid)
+
+```mermaid
+graph TD
+    %% Nodos Principales
+    START([Inicio App]) --> Splash[SplashActivity<br/>Splash & Logo]
+    Splash -- "Timer 3s<br/>(finish)" --> Login[LoginActivity<br/>Autenticación JWT]
+
+    %% Flujo de Registro
+    Login -- "Click 'Registrarme'" --> Registro[RegistroActivity<br/>Formulario de Registro]
+    Registro -- "Nav Back / Registro Exitoso<br/>(finish)" --> Login
+    Registro -- "Click 'Ver Términos'" --> TyC[Diálogo / Pantalla<br/>Términos y Condiciones]
+
+    %% Flujo de Inicio de Sesión Exitoso
+    Login -- "Auth Exitosa 200 OK<br/>(Guarda JWT en SesionManager + finish)" --> Menu[MenuPrincipalActivity<br/>Hub Principal de Navegación]
+
+    %% Sub-pantallas desde el Menú Principal
+    Menu -- "1. Click 'Sucursales'" --> Sucursales[SeleccionSucursalActivity<br/>Lista de Sucursales]
+    Menu -- "2. Click 'Stock'" --> Stock[GestionStockActivity<br/>Inventario por Sucursal]
+    Menu -- "3. Click 'Carga Producto'" --> CargaProd[CargaProductoActivity<br/>Alta en Catálogo]
+    Menu -- "4. Click 'Movimientos'" --> Movimientos[MovimientosActivity<br/>Traslado de Stock]
+    Menu -- "5. Click 'Contacto'" --> Contacto[ContactoActivity<br/>Formulario de Soporte]
+    Menu -- "6. Click 'Perfil'" --> Perfil[PerfilActivity<br/>Datos del Usuario]
+
+    %% Navegación Interna entre Sucursal y Stock
+    Sucursales -- "Selecciona Sucursal<br/>(Intent: sucursal_id)" --> Stock
+
+    %% Cierre de Sesión
+    Menu -- "Click 'Cerrar Sesión'<br/>(Limpia SesionManager + finish)" --> Login
+
+    %% Botones de Retorno (Back Navigation)
+    Sucursales -. "Toolbar Back (finish)" .-> Menu
+    Stock -. "Toolbar Back (finish)" .-> Menu
+    CargaProd -. "Toolbar Back (finish)" .-> Menu
+    Movimientos -. "Toolbar Back (finish)" .-> Menu
+    Contacto -. "Toolbar Back (finish)" .-> Menu
+    Perfil -. "Toolbar Back (finish)" .-> Menu
+
+    %% Estilos de Nodos
+    classDef inicio fill:#1e293b,stroke:#475569,stroke-width:2px,color:#fff;
+    classDef auth fill:#1e40af,stroke:#3b82f6,stroke-width:2px,color:#fff;
+    classDef hub fill:#15803d,stroke:#22c55e,stroke-width:2px,color:#fff;
+    classDef subpantalla fill:#374151,stroke:#9ca3af,stroke-width:1px,color:#fff;
+
+    class START,Splash inicio;
+    class Login,Registro,TyC auth;
+    class Menu hub;
+    class Sucursales,Stock,CargaProd,Movimientos,Contacto,Perfil subpantalla;
+```
+
+---
+
+## 📋 3. Matriz de Contratos de Intent y Transferencia de Datos
+
+A continuación se detallan las claves (`Extras`) transmitidas en los `Intents` entre pantallas para garantizar la consistencia del estado global:
+
+| Activity Origen | Activity Destino | Extra Key | Tipo | Descripción / Propósito |
+| :--- | :--- | :--- | :--- | :--- |
+| `SplashActivity` | `LoginActivity` | *(Ninguno)* | `-` | Transición automática por temporizador (3000 ms). Executa `finish()`. |
+| `LoginActivity` | `RegistroActivity` | *(Ninguno)* | `-` | Navegación hacia formulario de alta. Permite volver con botón atrás. |
+| `LoginActivity` | `MenuPrincipalActivity` | `EXTRA_USUARIO` | `String` | Nombre completo del usuario autenticado devuelto por el backend. |
+| `LoginActivity` | `MenuPrincipalActivity` | `rol_usuario` | `String` | Rol activo (`"Administrador"` o `"Empleado"`). Executa `finish()`. |
+| `MenuPrincipalActivity` | `SeleccionSucursalActivity` | `rol_usuario` | `String` | Transmite el rol para restringir o habilitar acciones específicas. |
+| `MenuPrincipalActivity` | `GestionStockActivity` | `rol_usuario`<br/>`sucursal_id` | `String`<br/>`int` | Transmite el rol y la sucursal activa seleccionada por defecto (default: `1`). |
+| `SeleccionSucursalActivity` | `GestionStockActivity` | `sucursal_id`<br/>`sucursal_nombre` | `int`<br/>`String` | Transmite el ID y Nombre de la sucursal elegida en la lista para filtrar el stock. |
+| `MenuPrincipalActivity` | `CargaProductoActivity` | `rol_usuario` | `String` | Transmite el rol para control de permisos de alta en catálogo. |
+| `MenuPrincipalActivity` | `MovimientosActivity` | `rol_usuario` | `String` | Transmite el rol para la transferencia atómica de existencias. |
+| `MenuPrincipalActivity` | `ContactoActivity` | `rol_usuario` | `String` | Transmite el rol para envío de consultas o feedback de soporte. |
+| `MenuPrincipalActivity` | `PerfilActivity` | `EXTRA_USUARIO` | `String` | Muestra la información del perfil del usuario autenticado. |
+| `MenuPrincipalActivity` | `LoginActivity` | *(Ninguno)* | `-` | Acción "Cerrar sesión": borra la sesión en `SesionManager` y executa `finish()`. |
+
+---
+
+## 🔒 4. Matriz de Control de Acceso por Rol (RBAC)
+
+De acuerdo con el modelo de dominio de TodoStock ([ADR-0007](Guia-Aclaraciones-Docente.md)), las pantallas adaptan sus funcionalidades según el rol asignado al usuario:
+
+| Pantalla / Feature | Administrador (`is_superuser` / `es_admin`) | Empleado / Vendedor (`es_empleado`) |
+| :--- | :---: | :---: |
+| **Splash & Login** | ✅ Habilitado | ✅ Habilitado |
+| **Registro de Usuario** | ✅ Habilitado | ✅ Habilitado *(Pendiente de aprobación)* |
+| **Menú Principal (Hub)** | ✅ Acceso Completo | ✅ Acceso Operativo |
+| **Selección de Sucursal** | ✅ Ver todas las sucursales | ✅ Ver sucursales asignadas |
+| **Gestión de Stock** | ✅ Lectura y Edición de Umbrales | ✅ Consulta de existencias |
+| **Carga de Producto** | ✅ Habilitado *(Alta en catálogo)* | ⚠️ Solo lectura / Deshabilitado |
+| **Movimientos de Stock** | ✅ Autorización y Traslado | ✅ Registro de traslados |
+| **Contacto / Soporte** | ✅ Habilitado | ✅ Habilitado |
+| **Perfil de Usuario** | ✅ Habilitado | ✅ Habilitado |
+
+---
+
+## 📑 5. Criterios de Aceptación Cumplidos (#TK102)
+
+- [x] **Publicación en Wiki y Anexo II:** El diagrama de navegabilidad está publicado en formato Mermaid interactivo y documentado en el [Anexo II](Anexos-IEEE830.md).
+- [x] **Coincidencia con el Comportamiento Real:** El flujo coincide al 100% con la implementación en código Java (`AndroidManifest.xml` e `Intents` explícitos de las Activities).
+- [x] **Representación de Pantallas Nuevas:** Se integraron `RegistroActivity`, `CargaProductoActivity`, `ContactoActivity` y `PerfilActivity` junto con las pantallas originales del Sprint 1.
+
+---
+[Volver al Home de la Wiki](Home.md) | [Ver Anexo II (IEEE830)](Anexos-IEEE830.md)

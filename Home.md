@@ -22,7 +22,8 @@ Este espacio contiene la documentación técnica, legal y de gestión del proyec
 4.  [Testing y Calidad](Testing-y-Calidad.md): Plan de pruebas, casos de uso y reporte de bugs.
 5.  [Ciberseguridad](Ciberseguridad.md): Plan de seguridad y gestión de JWT.
 6.  [Protección de Datos](Proteccion-de-Datos.md): Términos y Condiciones, Política de Privacidad (Ley 25.326 y RGPD) y Botón de Arrepentimiento (Ley 24.240 & Res. 272/2020).
-7.  [Documentación IEEE830](Anexos-IEEE830.md): Requerimientos y capturas de pantalla.
+7.  [Documentación IEEE830 y Anexo II](Anexos-IEEE830.md): Requerimientos, diagrama de navegabilidad y capturas de pantalla.
+8.  [Diagrama de Navegabilidad](Diagrama-Navegabilidad.md): Flujo entre Activities, mapa de navegación por roles y matriz de Intents (#TK102).
 
 ---
 
