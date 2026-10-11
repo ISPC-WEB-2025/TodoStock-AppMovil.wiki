@@ -4,12 +4,22 @@ Responsable de Calidad: **Octavio Arnaudo**
 
 Enlace de Referencia: **https://docs.google.com/spreadsheets/d/1W3yR2TZJiWFqeGJ7NlSx_uIQXClxOI8k/edit?usp=drive_link&ouid=117911484956406576165&rtpof=true&sd=true**
 
-## 🎯 Estrategia de Testing (Shift-Left)
+## Estrategia de Testing (Shift-Left)
 Se aplican pruebas desde las fases tempranas del desarrollo para reducir costes de corrección.
 
 ---
+## Aclaración sobre la ejecución de los casos de prueba
 
-## 📋 Casos de Prueba (#TK30)
+Algunos casos del Sprint 1 y del Sprint 2 fueron ejecutados por la misma persona que desarrolló la funcionalidad, por falta de tiempo. Cada uno lo indica en la columna Comentarios de la planilla de test cases.
+
+Casos alcanzados: TC-L-03, TC-L-04 (Login), TC-SSUC-01, TC-SSUC-02 (Selección de sucursal), TC-MOV-001 a TC-MOV-007 (Movimientos), TC-CP-01 (Carga de producto), TC-C-01 (Contacto), TC-STK-001 (Stock), TC-REG-EDAD-01, TC-REG-EDAD-02 (Registro) y TC-SEG-05 (Seguridad). El bug #183 (TC-MOV-007) fue corregido y cerrado por la misma persona que lo reportó.
+
+Para el resto del Sprint 2, las ejecuciones (TK85 a TK89) se reasignaron para que nadie ejecute casos de una funcionalidad que programó. Los casos nuevos del Registro (TC-REG-01 a 04) los diseñan y ejecutan personas distintas de quien lo programó.
+
+Los tests automatizados (ValidadoresTest) los escribe y ejecuta quien desarrolló el código, como es habitual en las pruebas unitarias.
+---
+
+## Casos de Prueba (#TK30)
 *Total: 12 casos (2 por integrante).*
 
 ### TC-L-01: Validación de campos obligatorios vacíos en Login
@@ -55,7 +65,7 @@ Se aplican pruebas desde las fases tempranas del desarrollo para reducir costes 
 * **#Etiquetas:** #Smoke #Funcionales #Navegacion
 * **Evidencia:**
   <details>
-    <summary>📷 Ver captura del emulador</summary>
+    <summary>Ver captura del emulador</summary>
     <br>
     <img width="215" height="450" alt="test2" src="https://github.com/user-attachments/assets/b4e33ae3-b5c4-40c4-941f-651362df0bbb" />
   </details>
@@ -83,7 +93,7 @@ Se aplican pruebas desde las fases tempranas del desarrollo para reducir costes 
 * **#Etiquetas:** #Navegacion #CicloDeVida #Seguridad #TK03
 * **Evidencia:**
   <details>
-    <summary>🎥 Ver video del emulador</summary>
+    <summary>Ver video del emulador</summary>
     <br>
     <a href="https://drive.google.com/file/d/1EAmxpG_dHSY0JdnZSb5zwzKDPnxPoAVu/view?usp=drive_link">
       <img width="225" height="465" src="https://drive.google.com/file/d/1EAmxpG_dHSY0JdnZSb5zwzKDPnxPoAVu/view?usp=drive_link" alt="Ver video del emulador" />
@@ -113,7 +123,7 @@ Se aplican pruebas desde las fases tempranas del desarrollo para reducir costes 
 * **#Etiquetas:** #Seguridad #Ciberseguridad #Bug #Validacion #TK31
 * **Evidencia:**
   <details>
-    <summary>🎥 Ver video del emulador</summary>
+    <summary>Ver video del emulador</summary>
     <br>
     <a href="https://drive.google.com/file/d/1vv-mHiJmwjuF-f2AvKcQpU_wgTZcLfxq/view?usp=drive_link">
       <img width="225" height="465" src="https://drive.google.com/file/d/1vv-mHiJmwjuF-f2AvKcQpU_wgTZcLfxq/view?usp=drive_link" alt="Ver video del emulador" />
@@ -145,7 +155,7 @@ Se aplican pruebas desde las fases tempranas del desarrollo para reducir costes 
 * **#Etiquetas:** #Funcionales #UI #Stock #TK13 #TK14
 * **Evidencia:**
   <details>
-    <summary>📷 Ver captura del emulador</summary>
+    <summary>Ver captura del emulador</summary>
     <br>
     <em><img width="215" height="450" alt="test3-1-vir" src="https://github.com/user-attachments/assets/0620626d-36b6-46af-8092-5aad2092f12f" /></em>
   </details>
@@ -175,7 +185,7 @@ Se aplican pruebas desde las fases tempranas del desarrollo para reducir costes 
 * **#Etiquetas:** #Funcionales #Integracion #Stock #TK15
 * **Evidencia:**
   <details>
-    <summary>📷 Ver captura del emulador</summary>
+    <summary>Ver captura del emulador</summary>
     <br>
     <em><img width="215" height="450" alt="test3-2-vir" src="https://github.com/user-attachments/assets/a8e1ac33-f3a0-4e99-9e52-2c527fc49c57" /></em>
   </details>
@@ -210,7 +220,7 @@ https://docs.google.com/spreadsheets/d/1W3yR2TZJiWFqeGJ7NlSx_uIQXClxOI8k/edit?gi
 
 ---
 
-## 🛠️ Reporte de Defectos (#BUG)
+## Reporte de Defectos (#BUG)
 Utilice esta plantilla para reportar errores en GitHub Issues:
 
 ```markdown
