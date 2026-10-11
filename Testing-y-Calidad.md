@@ -4,10 +4,7 @@ Responsable de Calidad: **Octavio Arnaudo**
 
 Enlace de Referencia: **https://docs.google.com/spreadsheets/d/1W3yR2TZJiWFqeGJ7NlSx_uIQXClxOI8k/edit?usp=drive_link&ouid=117911484956406576165&rtpof=true&sd=true**
 
-## Estrategia de Testing (Shift-Left)
-Se aplican pruebas desde las fases tempranas del desarrollo para reducir costes de corrección.
 
----
 ## Aclaración sobre la ejecución de los casos de prueba
 
 Algunos casos del Sprint 1 y del Sprint 2 fueron ejecutados por la misma persona que desarrolló la funcionalidad, por falta de tiempo. Cada uno lo indica en la columna Comentarios de la planilla de test cases.
@@ -19,7 +16,10 @@ Para el resto del Sprint 2, las ejecuciones (TK85 a TK89) se reasignaron para qu
 Los tests automatizados (ValidadoresTest) los escribe y ejecuta quien desarrolló el código, como es habitual en las pruebas unitarias.
 
 ---
+## Estrategia de Testing (Shift-Left)
+Se aplican pruebas desde las fases tempranas del desarrollo para reducir costes de corrección.
 
+---
 ## Casos de Prueba (#TK30)
 *Total: 12 casos (2 por integrante).*
 
