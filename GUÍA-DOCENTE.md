@@ -1,4 +1,4 @@
-# 🎓 Guía de Aclaraciones para la Cátedra
+# 🎓 Guía de aclaraciones
 
 Este documento ha sido elaborado a solicitud del docente para sintetizar el funcionamiento integral, las decisiones de arquitectura, las credenciales de prueba y la localización de los principales artefactos del proyecto **TodoStock**, desarrollado por el equipo **CodeLab**.
 
@@ -115,3 +115,16 @@ En la carpeta [`Docs/`](https://github.com/ISPC-WEB-2025/TodoStock/tree/main/Doc
    * [DEPLOY_ALWAYSDATA.md](https://github.com/ISPC-WEB-2025/TodoStock/blob/main/Docs/DEPLOY_ALWAYSDATA.md) & [GUIA_DESPLIEGUE_DJANGO_ALWAYSDATA.md](https://github.com/ISPC-WEB-2025/TodoStock/blob/main/Docs/GUIA_DESPLIEGUE_DJANGO_ALWAYSDATA.md): Configuración de WSGI, MySQL y variables de entorno en servidor Alwaysdata.
    * [DEPLOY_VERCEL.md](https://github.com/ISPC-WEB-2025/TodoStock/blob/main/Docs/DEPLOY_VERCEL.md): Despliegue continuo del Frontend Web en Vercel.
    * [GUIA_TESTING_API.md](https://github.com/ISPC-WEB-2025/TodoStock/blob/main/Docs/GUIA_TESTING_API.md): Colecciones e instrucciones para pruebas de integración con Postman / cURL.
+
+
+---
+
+## 7. Aclaración sobre la ejecución de los casos de prueba
+
+Algunos casos del Sprint 1 y del Sprint 2 fueron ejecutados por la misma persona que desarrolló la funcionalidad, por falta de tiempo. Cada uno lo indica en la columna Comentarios de la planilla de test cases.
+
+Casos alcanzados: TC-L-03, TC-L-04 (Login), TC-SSUC-01, TC-SSUC-02 (Selección de sucursal), TC-MOV-001 a TC-MOV-007 (Movimientos), TC-CP-01 (Carga de producto), TC-C-01 (Contacto), TC-STK-001 (Stock), TC-REG-EDAD-01, TC-REG-EDAD-02 (Registro) y TC-SEG-05 (Seguridad). El bug #183 (TC-MOV-007) fue corregido y cerrado por la misma persona que lo reportó.
+
+Para el resto del Sprint 2, las ejecuciones (TK85 a TK89) se reasignaron para que nadie ejecute casos de una funcionalidad que programó. Los casos nuevos del Registro (TC-REG-01 a 04) los diseñan y ejecutan personas distintas de quien lo programó.
+
+Los tests automatizados (ValidadoresTest) los escribe y ejecuta quien desarrolló el código, como es habitual en las pruebas unitarias.
