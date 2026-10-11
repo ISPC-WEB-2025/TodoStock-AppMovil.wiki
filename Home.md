@@ -29,19 +29,19 @@ Este espacio contiene la documentación técnica, legal y de gestión del proyec
 ---
 
 ## 📂 Repositorio Abierto de Evidencias y Bitácora (Acceso Docente)
-👉 **[Acceso Abierto a la Carpeta de Evidencias en Google Drive (Permisos de Comentador / Lectura sin Restricción)](https://drive.google.com/drive/folders/1NjZSN8N1NKoZHLnUN2Um1jtA62Ap6t2b)**
+👉 **[Acceso Abierto a la Carpeta de Evidencias en Google Drive](https://drive.google.com/drive/folders/1NjZSN8N1NKoZHLnUN2Um1jtA62Ap6t2b)**
 
 ---
 
-## 📱 Demostraciones en Video (MVP Sprint 1 y Sprint 2)
+## 📱 Demostraciones en Video (MVP)
 
 ### 🔹 MVP Sprint 1
 > 📹 [Ver Video Demostrativo - MVP Sprint 1](https://drive.google.com/file/d/102aFGp2bT5qpjoBdvAve6w-1SrNy6dgX/view?usp=sharing)
 > *(Demostración del flujo de navegación base, autenticación y visualización de las 7 pantallas en emulador / dispositivo físico).*
 
-### 🔹 MVP Sprint 2 (Incremento v2.0)
+### 🔹 MVP Sprint 2
 > 📹 [Ver Video Demostrativo - MVP Sprint 2](https://drive.google.com/file/d/102aFGp2bT5qpjoBdvAve6w-1SrNy6dgX/view?usp=sharing)
-> *(Demostración del incremento completo v2.0: autenticación JWT con SesionManager, registro de usuarios con validaciones +18, perfil y baja voluntaria, gestión de stock en tiempo real, traslados entre sucursales, contacto y suite de pruebas unitarias).*
+> *(Demostración del incremento: autenticación JWT con SesionManager, registro de usuarios con validaciones +18, perfil y baja voluntaria, gestión de stock en tiempo real, traslados entre sucursales, contacto y suite de pruebas unitarias).*
 
 ---
 > [!TIP]
