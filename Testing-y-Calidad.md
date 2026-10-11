@@ -243,3 +243,34 @@ Utilice esta plantilla para reportar errores en GitHub Issues:
 *   [ ] Revisión por pares (Code Review) aprobada.
 *   [ ] Pasa los casos de prueba definidos arriba.
 *   [ ] Sin secretos expuestos (Security Audit).
+
+---
+
+## 🔬 8. Informe Consolidado de Calidad, Pruebas Automatizadas y Matriz de Bugs (lib/ + issues.md)
+
+### 🧪 8.1 Cobertura de Pruebas Unitarias Android (`app/src/test/`)
+En el cliente Android nativo se implementó la suite automatizada `ValidadoresTest.java` (desarrollada en ramas `feature/aylen_bartolino_luna-TK60` y `TK60-AAA`, integradas mediante PRs #213 y #226):
+- **Patrón de Diseño:** Arrange-Act-Assert (AAA).
+- **Casos Cobertura Unitarios:**
+  - `validarEmail_formatoCorrecto_retornaTrue()`
+  - `validarEmail_formatoIncorrecto_retornaFalse()`
+  - `validarPassword_cumpleRequisitos_retornaTrue()` (mínimo 9 caracteres, mayúscula, número y especial).
+  - `validarPassword_muyCorta_retornaFalse()`
+  - `validarEdad_mayor18_retornaTrue()`
+  - `validarEdad_menor18_retornaFalse()`
+  - `validarDni_formatoValido_retornaTrue()`
+
+### 🐍 8.2 Cobertura de Pruebas Backend Django REST (`lib/Backend/`)
+El submódulo backend en `lib/` cuenta con suites automatizadas integradas en el pipeline de GitHub Actions (`.github/workflows/django-tests.yml`):
+- **`lib/Backend/usuarios/tests.py` (729 líneas):** Pruebas de autenticación JWT, creación de SuperUser, permisos RBAC, cambio de clave y desactivación de cuenta.
+- **`lib/Backend/inventario/test_mobile_api.py` (226 líneas):** Pruebas específicas para el consumo de la app móvil (Endpoints `/api/inventario/productos/`, `/api/inventario/sucursales/`, `/api/inventario/movimientos/`).
+- **`lib/Backend/inventario/test_traslados.py` (177 líneas):** Verificación de transacciones ACID en transferencias duales de stock entre sucursales.
+
+### 🐛 8.3 Ciclo de Vida y Resolución de Defectos (Issues #167, #168, #169, #183, #184)
+| Bug ID | Módulo / Componente | Descripción del Defecto | Severidad | PR Corrección (`issues.md`) | Verificación |
+| :--- | :--- | :--- | :---: | :--- | :--- |
+| **#167** | Registro / API | El registro aceptaba contraseñas débiles | Alta | PR #171, PR #223 | `ValidadoresTest.java` & API HTTP 400 |
+| **#168** | Registro / API | Retornaba HTTP 500 al enviar DNI repetido | Alta | PR #173 | API HTTP 409 Conflict |
+| **#169** | Registro / API | Aceptaba DNI con letras o longitud inválida | Media | PR #171 | `ValidadoresTest.java` |
+| **#183** | Movimientos Stock | TC-MOV-007: Fallaba validación de stock origen | Alta | PR #185 | Peer Testing y log de API |
+| **#184** | Perfil Usuario | Excepción visual al editar datos en nulo | Media | PR #180 | `EditarPerfilActivity` |

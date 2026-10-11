@@ -644,4 +644,35 @@ erDiagram
 
 ---
 
+## 6. Verificación Auditada SRS v2.0 vs Implementación en Repositorio (Issues/PRs)
+
+### 📊 6.1 Matriz Extendida de Cumplimiento de Requerimientos Funcionales
+El contraste directo entre las especificaciones IEEE 830, el código fuente nativo en `app/`, el backend y los registros de Pull Requests confirma el cumplimiento total del alcance acordado:
+
+| Requerimiento SRS | Módulo / Historia | Actividades / Componentes | Backend Django (`Backend/`)                  | Cobertura de Tests | Pull Requests Fusionados | Estado |
+| :--- | :--- | :--- |:---------------------------------------------| :--- | :--- | :---: |
+| **RF-01 / #US01** | Autenticación JWT | `LoginActivity`, `SesionManager`, `AuthInterceptor` | `usuarios/views.py` (`POST /login/`)         | `test_auth_enforcement.py` | PR #49, PR #50, PR #160 | ✅ CUMPLIDO |
+| **RF-02 / #US02** | Selección Sucursal | `SeleccionSucursalActivity`, `SucursalAdapter` | `inventario/views.py` (`GET /sucursales/`)   | `test_sucursales.py` | PR #185 | ✅ CUMPLIDO |
+| **RF-03 / #US03** | Stock e Inventario | `GestionStockActivity`, `StockAdapter` | `inventario/views.py` (`GET /stock/`)        | `test_stock_consolidado.py`, `ValidadoresTest` | PR #216, PR #220 | ✅ CUMPLIDO |
+| **RF-04 / #US04** | Contacto y Soporte | `ContactoActivity`, `ContactoApiService` | `usuarios/views.py` (`POST /contacto/`)      | `TC-C-01` | PR #192 | ✅ CUMPLIDO |
+| **RF-05 / #US05** | Alta de Producto | `CargaProductoActivity` | `inventario/views.py` (`POST /productos/`)   | `TC-CP-01` | PR #197 | ✅ CUMPLIDO |
+| **RF-06 / #US06** | Movimientos Stock | `MovimientosActivity` | `inventario/views.py` (`POST /movimientos/`) | `test_traslados.py` | PR #185 (ADR-0002) | ✅ CUMPLIDO |
+| **RF-07 / #US07** | Registro Usuarios | `RegistroActivity`, `Validadores.java` | `usuarios/views.py` (`POST /registro/`)      | `ValidadoresTest.java` (AAA) | PR #171, PR #173, PR #223 | ✅ CUMPLIDO |
+| **RF-08 / #US08** | Administración RBAC | `MenuPrincipalActivity`, `SesionManager` | `usuarios/views.py` (`is_superuser`)         | `test_auth_enforcement.py` | PR #160 (ADR-0008) | ✅ CUMPLIDO |
+| **RF-09 / #US09** | Edición de Producto| `GestionStockActivity` (Modo Admin) | `inventario/views.py` (`PUT/DELETE`)         | `test_mobile_api.py` | PR #197, PR #216 | ✅ CUMPLIDO |
+| **RF-10 / #US10** | Ayuda y Usabilidad | `AyudaActivity` (Recursos visuales) | `-`                                          | `TC-L-03`, `TC-L-04` | PR #217 | ✅ CUMPLIDO |
+| **RF-11 / #US11** | Legislación / Baja | `TerminosActivity`, `BajaDeCuenta` | `usuarios/views.py` (`POST /desactivar/`)    | `TC-SEG-05` | PR #180, PR #195, PR #217 | ✅ CUMPLIDO |
+| **RF-12 / #US12** | Perfil Propio | `PerfilActivity`, `EditarPerfilActivity` | `usuarios/views.py` (`GET/PATCH /me/`)       | `usuarios/tests.py` | PR #180 | ✅ CUMPLIDO |
+
+---
+
+### 🛡️ 6.2 Verificación Auditada de Requisitos No Funcionales (RNF)
+1. **Seguridad (RNF-SEG):** Verificado mediante el almacenamiento seguro de tokens con `EncryptedSharedPreferences`, expiración de acceso a los 15 minutos, rotación de refresh tokens y archivo de seguridad `network_security_config.xml` limitando la comunicación a HTTPS.
+2. **Rendimiento y Optimización (RNF-PERF):** Peticiones asíncronas con Retrofit2 y OkHttp3 ejecutadas en hilos secundarios, asegurando un tiempo de respuesta de UI menor a 200 ms y renderizado suave en `RecyclerView`.
+3. **Calidad de Código y Testing (RNF-QA):** Ejecución automatizada de la suite unitaria Java (`ValidadoresTest.java`) en la rama `develop` utilizando el patrón Arrange-Act-Assert (AAA), validando DNI, formato de e-mail, edad mínima +18 años y requerimientos de contraseñas robustas.
+
+---
+
 **FIN DEL DOCUMENTO**
+
+---

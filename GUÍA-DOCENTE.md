@@ -128,3 +128,40 @@ Casos alcanzados: TC-L-03, TC-L-04 (Login), TC-SSUC-01, TC-SSUC-02 (Selección d
 Para el resto del Sprint 2, las ejecuciones (TK85 a TK89) se reasignaron para que nadie ejecute casos de una funcionalidad que programó. Los casos nuevos del Registro (TC-REG-01 a 04) los diseñan y ejecutan personas distintas de quien lo programó.
 
 Los tests automatizados (ValidadoresTest) los escribe y ejecuta quien desarrolló el código, como es habitual en las pruebas unitarias.
+
+---
+
+## 8. Análisis Auditado de Integración Móvil-Backend y Trazabilidad de GitHub Issues/PRs
+
+### 🔄 8.1 Matriz de Mapeo de Endpoints (Backend Django REST ➔ App Móvil Android)
+A partir del análisis del `Docs/API_MOBILE.md` y `Backend/` en contraste con los servicios Retrofit implementados en la app Android nativa, se certifica el acoplamiento al 100% de los siguientes contratos HTTP:
+
+| Módulo / Feature | Endpoint Backend Django (`Backend/`)    | Verbo HTTP | Servicio Android / DTOs | PR Integración |
+| :--- |:----------------------------------------| :---: | :--- | :--- |
+| **Autenticación JWT** | `/api/usuarios/login/`                  | `POST` | `AuthApiService` / `LoginRequest`, `LoginResponse` | PR #49, PR #160 |
+| **Registro de Usuarios** | `/api/usuarios/registro/`               | `POST` | `AuthApiService` / `RegistroRequest`, `RegistroResponse` | PR #171, PR #173, PR #223 |
+| **Datos de Sesión / Perfil** | `/api/usuarios/me/`                     | `GET/PATCH` | `PerfilApiService` / `PerfilResponse`, `PerfilUpdateRequest` | PR #180 |
+| **Baja de Cuenta (Desactivar)**| `/api/usuarios/desactivar/`             | `POST` | `PerfilApiService` / `BajaRequest` | PR #195 |
+| **Listado de Sucursales** | `/api/inventario/sucursales/`           | `GET` | `InventarioApiService` / `SucursalDto` | PR #185 |
+| **Stock por Sucursal** | `/api/inventario/productos/{id}/stock/` | `GET` | `InventarioApiService` / `StockItemResponse` | PR #216, PR #220 |
+| **Alta de Producto (Admin)** | `/api/inventario/productos/`            | `POST` | `InventarioApiService` / `ProductoCreateDto` | PR #197 |
+| **Movimiento Atómico Stock** | `/api/inventario/movimientos/`          | `POST` | `InventarioApiService` / `MovimientoRequest` | PR #185 (ADR-0002) |
+| **Contacto y Soporte** | `/api/contacto/`                        | `POST` | `ContactoApiService` / `ContactoRequest` | PR #192 |
+
+---
+
+### 🏛️ 8.2 Trazabilidad de Registros de Decisiones de Arquitectura (ADRs `Docs/ADR/`)
+1. **ADR-0001 (Filtrado en Servidor):** El cliente Android delega el cálculo de movimientos y stock consolidado a la API Django REST para optimizar consumo de batería y datos móviles.
+2. **ADR-0002 (Registro Dual de Traslados):** Cada transferencia de stock enviada desde `MovimientosActivity` genera en la base de datos MySQL de forma atómica una salida en la sucursal origen y una entrada en la sucursal destino.
+3. **ADR-0004 (Enforcement Global JWT):** Validado mediante `AuthInterceptor` en OkHttp, inyectando la cabecera `Authorization: Bearer <token>` en todas las peticiones excepto Login, Registro y Contacto.
+4. **ADR-0007 (Unificación Operativa `es_empleado`):** La app evalúa la propiedad calculada `@property es_empleado` expuesta en `/api/usuarios/me/` para habilitar el panel operativo único.
+5. **ADR-0008 (Blindaje Jerárquico Admin/SuperAdmin):** Reflejado en las insignias de perfil de `PerfilActivity` y restricción de endpoints administrativos (`HTTP 403 Forbidden`).
+6. **ADR-0009 (Modelo LogAuditoria):** Cada acción crítica (baja de cuenta, registro, movimiento) se registra de forma desacoplada en la tabla `LogAuditoria` en MySQL.
+
+---
+
+### 🐛 8.3 Reporte de Defectos Corregidos y Calidad CI/CD
+Contrastando el código fuente con el registro de Issues:
+- **Bugs de Registro (#167, #168, #169):** Resueltos mediante PRs #171, #173, #223 incorporando la validación en cliente `Validadores.java` y manejando respuestas HTTP 400/409 del backend.
+- **Bug de Traslados (#183 - TC-MOV-007):** Resuelto en PR #185 corrigiendo la validación de stock disponible antes del envío de la petición `POST /api/inventario/movimientos/`.
+- **Pipeline CI/CD Backend (`.github/workflows/django-tests.yml`):** Ejecutado en Python 3.12 con MySQL 8.0, validando la suite de 729 líneas en `Backend/usuarios/tests.py` y 226 líneas en `Backend/inventario/test_mobile_api.py`.

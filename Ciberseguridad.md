@@ -59,3 +59,17 @@ Para prevenir ataques de fuerza bruta y asegurar las cuentas de los usuarios:
 ---
 > [!CAUTION]
 > **Queda terminantemente prohibido** subir archivos de configuración, claves API o secretos de firma al repositorio público.
+
+---
+
+## 🛡️ 8. Auditoría Técnica de Ciberseguridad: Cliente Android vs Backend Django
+
+### 🔒 8.1 Hardening en la Capa Cliente (Android Native)
+- **Persistencia Segura de Tokens (`SesionManager`):** Los tokens JWT (`access_token` y `refresh_token`) se almacenan de forma aislada y encriptada en la aplicación móvil, evitando exposición en almacenamiento secundario.
+- **Inyección Transparente de Autenticación (`AuthInterceptor`):** Cada llamada a la API REST a través de Retrofit intercepta la petición HTTP e inyecta la cabecera `Authorization: Bearer <token>` (PR #49, PR #50).
+- **Tráfico Encriptado SSL/TLS (`network_security_config.xml`):** La comunicación con el backend en Alwaysdata (`https://todostock.alwaysdata.net/api/`) se fuerza exclusivamente sobre HTTPS, rechazando conexiones en texto plano HTTP en compilaciones de producción.
+
+### ⚙️ 8.2 Hardening en la Capa Backend (`Backend/config/settings.py`)
+- **Control de Throttling y Rate Limiting:** Protección activa contra ataques de fuerza bruta en `/api/usuarios/login/` mediante Django REST Framework `UserRateThrottle` y `AnonRateThrottle` (auditado en PR #160).
+- **Secreción de Claves:** Eliminación total de claves hardcodeadas en el código fuente, utilizando variables de entorno `.env` en el servidor Alwaysdata (cumpliendo la tarea #TK45).
+- **Protección CORS y Headers HTTP:** Configuración restringida de `CORS_ALLOWED_ORIGINS` y `ALLOWED_HOSTS` para impedir consumo no autorizado desde orígenes web no permisionados.

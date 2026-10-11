@@ -96,3 +96,22 @@ Para preservar la integridad referencial de los registros históricos de movimie
    - `dni` ➔ `0`
    - `fecha_nacimiento` ➔ `NULL`
 3. **Registro en Bitácora de Auditoría (#TK51):** Se registra la acción en la tabla de auditoría con fecha, hora, evento `"BAJA_USUARIO_ARREPENTIMIENTO"` e ID de usuario anonimizado.
+
+---
+
+## ⚖️ 4. Matriz Auditada de Protección de Datos Personales y Auditoría Backend
+
+### 📋 4.1 Matriz de Derechos ARCO y Mecanismos de Ejercicio
+| Derecho ARCO | Concepto Normativo (Ley 25.326) | Implementación en App Android | Endpoint Backend Django (`Backend/`) | PR Integración   |
+| :--- | :--- | :--- |:-------------------------------------|:-----------------|
+| **Acceso** | Consultar datos personales almacenados | `PerfilActivity` | `GET /api/usuarios/me/`              | PR #180          |
+| **Rectificación**| Modificar datos incorrectos o desactualizados | `EditarPerfilActivity` | `PATCH /api/usuarios/me/`            | PR #180          |
+| **Cancelación** | Solicitar la baja y eliminación/anonimización | `BajaDeCuenta` en Perfil | `POST /api/usuarios/desactivar/`     | PR #195          |
+| **Oposición** | Revocar consentimiento de uso de información | `TerminosActivity` | `POST /api/usuarios/desactivar/`     | PR #180, PR #217 |
+
+---
+
+### 🛡️ 4.2 Trazabilidad de Auditoría y Modelo `LogAuditoria` (`Backend/usuarios/models.py`)
+En alineación con el **ADR-0009** (desacople de auditoría) y la tarea **#TK51**:
+- Cada baja voluntaria o cambio crítico de perfil ejecutado en la aplicación móvil desencadena la creación de una instancia `LogAuditoria` en MySQL con los campos: `usuario_id`, `ip_origen`, `accion_realizada`, `timestamp_utc` y `detalles_json`.
+- La auditoría backend garantiza irrefutabilidad sin violar los principios de minimización de datos del RGPD.

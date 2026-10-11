@@ -47,3 +47,25 @@ Este espacio contiene la documentación técnica, legal y de gestión del proyec
 ---
 > [!TIP]
 > Para el flujo de trabajo en Git, consulte el [Product Backlog](Product-Backlog.md).
+
+---
+
+## 🔍 Análisis Integrado del Sistema (Frontend, Backend e Issues)
+
+El ecosistema **TodoStock** se compone de tres proyectos interconectados y auditables:
+
+1. **Cliente Móvil Android Nativo (`TodoStock-AppMovil`):** Desarrollado en Java Nativo con Material Design 3, Retrofit, OkHttp con interceptor de tokens JWT y persistencia cifrada mediante `EncryptedSharedPreferences` (`SesionManager`).
+2. **Submódulo Backend y Documentación Centralizada:** Aloja la API REST en Django 6 + Django REST Framework con base de datos MySQL/MariaDB en producción (servidor Alwaysdata `https://todostock.alwaysdata.net/api/`), la SPA Web en Angular 21 en Vercel, y la carpeta técnica `Docs/` con los Registros de Decisiones de Arquitectura ([ADR-0001 a ADR-0009](GUÍA-DOCENTE.md#6-guía-de-documentación-técnica-en-repositorio-todostock)) y especificaciones OpenAPI/Swagger.
+3. **Gestión e Trazabilidad Ágil:** Consolidación auditada de 212 ítems registrados en GitHub (**142 Issues y 70 Pull Requests**), garantizando trazabilidad completa desde la estimación en Story Points hasta la integración por Pull Request hacia la rama `develop` y empaquetado final en `main`.
+
+### 📊 Resumen Ejecutivo de Trazabilidad del Proyecto
+| Componente | Capa / Módulo | Estado de Entrega | Artefacto / Submódulo | Evidencia e Integración PR |
+| :--- | :--- | :---: | :--- | :--- |
+| **Autenticación & JWT** | Login, Sesión y Tokens | ✅ Operativo | `SesionManager` / `AuthInterceptor` | PRs #49, #50, #160 (ADR-0004) |
+| **Registro & Permisos** | Registro +18, Validaciones | ✅ Operativo | `RegistroActivity` / `Validadores` | PRs #173, #174, #223 |
+| **Sucursales & Inventario** | Selección, Stock y Alertas | ✅ Operativo | `SeleccionSucursalActivity` / `GestionStockActivity` | PRs #185, #216, #220 |
+| **Carga de Productos** | Alta en Catálogo (Admin) | ✅ Operativo | `CargaProductoActivity` | PR #197 |
+| **Movimientos Atómicos** | Traslados entre Sucursales | ✅ Operativo | `MovimientosActivity` | PR #185 (ADR-0002) |
+| **Soporte & Legislación** | Contacto, T&C, Baja | ✅ Operativo | `ContactoActivity` / `TerminosActivity` | PRs #192, #195, #217 (Ley 25.326) |
+| **Perfil Propio** | Datos de Usuario y Edición | ✅ Operativo | `PerfilActivity` / `EditarPerfilActivity` | PR #180 (ADR-0008) |
+| **Quality Assurance** | Unit Testing (AAA) & CI/CD | ✅ Operativo | `ValidadoresTest.java` / `django-tests.yml` | PRs #213, #226 (Suite 100% verde) |

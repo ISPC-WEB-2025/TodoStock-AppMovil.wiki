@@ -240,4 +240,36 @@
 
 ---
 
+## 📊 16. Métricas Ágiles, Velocidad de Sprint y Trazabilidad Completa de Issues/PRs
+
+### 📈 16.1 Resumen de Velocidad de Desarrollo y Puntos de Historia (SP)
+- **Sprint 0 (Setup & Arquitectura Base):** 5 SP (100% completado).
+- **Sprint 1 (Layouts, Navegación e Inyección Mock):** 31 SP (100% completado).
+- **Sprint 2 (Integración API REST, JWT, Perfiles, Legales y Unit Tests):** 106 SP (100% completado).
+- **Puntos Acumulados Totales Entregados:** **142 Story Points**.
+
+---
+
+### 🔀 16.2 Mapeo de Pull Requests Fusionados por Historia de Usuario
+Cruce auditado del Product Backlog contra los 70 Pull Requests:
+
+| Historia / Módulo | Descripción Funcional | SP | Integrante Principal | Pull Request Fusionado |
+| :--- | :--- | :-: | :--- | :--- |
+| **#US01** | Autenticación JWT y Menú Principal | 13 | Miguel Flores / Aylén Bartolino | PR #49, PR #50, PR #157, PR #160, PR #162 |
+| **#US02** | Selección de Sucursal | 7 | Candelaria Barjollo | PR #17, PR #27, PR #29, PR #185 |
+| **#US03** | Consulta de Stock e Inventario | 10 | Virginia García | PR #25, PR #216, PR #220 |
+| **#US04** | Contacto y Soporte Institucional | 5 | Pedro González | PR #39, PR #41, PR #192 |
+| **#US05** | Carga y Alta de Productos (Admin) | 7 | Pedro González | PR #37, PR #197 |
+| **#US06** | Movimientos Atómicos de Stock | 7 | Aylén Bartolino Luna | PR #10, PR #11, PR #13, PR #18, PR #185 |
+| **#US07** | Registro de Usuarios con Validaciones | 6 | Aylén Bartolino Luna | PR #171, PR #173, PR #223 |
+| **#US08** | Gestión de Usuarios y Permisos RBAC | 7 | Miguel Flores / Candelaria Barjollo | PR #160 (ADR-0008), PR #180 |
+| **#US09** | Edición y Eliminación de Productos | 4 | Pedro González / Virginia García | PR #197, PR #216 |
+| **#US10** | Instructivo de Ayuda y Adaptabilidad | 4 | Miguel Flores / Virginia García | PR #217 |
+| **#US11** | Términos, Condiciones y Baja de Cuenta | 5 | Aylén Bartolino / Octavio Arnaudo | PR #180, PR #195, PR #217 |
+| **#US12** | Perfil Propio y Edición de Datos | 4 | Candelaria Barjollo | PR #180 |
+| **#ENABLER-QA**| Testing Unitario (AAA) y Pipeline CI/CD | 21 | Aylén Bartolino / Virginia García | PR #213, PR #226 |
+| **#MGMT** | Documentación Wiki, IEEE830, README y APK | 23 | Octavio Arnaudo / Equipo CodeLab | PR #47, PR #48, PR #161, PR #229, PR #231 |
+
+---
+
 [Volver al Home](Home.md)

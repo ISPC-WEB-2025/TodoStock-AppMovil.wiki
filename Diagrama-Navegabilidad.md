@@ -127,4 +127,17 @@ De acuerdo con el modelo de dominio de TodoStock ([ADR-0007](GUÍA-DOCENTE.md)),
 - [x] **Representación de Pantallas Nuevas:** Se integraron `RegistroActivity`, `CargaProductoActivity`, `ContactoActivity` y `PerfilActivity` junto con las pantallas originales del Sprint 1.
 
 ---
+
+## 🔄 6. Máquina de Estados de Navegación, Contratos de Intent y Seguridad de Rutas
+
+### 🚀 6.1 Ciclo de Vida del Estado de Navegación en Android (`app/src/main/`)
+1. **Evaluación de Sesión Inicial (`SplashActivity`):** Al lanzar la app, `SplashActivity` consulta `SesionManager.isLoggedIn()`. Si el JWT es válido y no ha expirado, redirige directamente a `MenuPrincipalActivity` suprimiendo la pantalla de Login mediante `finish()`.
+2. **Transferencia de Estado entre Activities:** La selección de sucursal en `SeleccionSucursalActivity` almacena el ID activo en `SesionManager.setSucursalActiva(sucursalId)` y transmite el parámetro `sucursal_id` como extra de `Intent` hacia `GestionStockActivity` y `MovimientosActivity`.
+3. **Cierre Seguro de Sesión (`MenuPrincipalActivity`):** Al pulsar "Cerrar sesión", `SesionManager.clearSession()` destruye los tokens JWT e inscribe el flag `is_logged_out`, limpiando el backstack con `Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK`.
+
+### 🔒 6.2 Doble Capa de Validación de Roles (Android UI vs Backend)
+- **Capa Cliente (UI Android):** `MenuPrincipalActivity` deshabilita o visibiliza botones como "Carga de Producto" evaluando los flags de perfil `is_superuser` y `es_empleado`.
+- **Capa Servidor (API REST Django):** Si un cliente modificado intenta forzar una petición `POST /api/inventario/productos/` o `PATCH /api/usuarios/me/` con un token de rol inadecuado, las vistas decoradas con `@permission_classes([IsAdminUser])` en `Backend/inventario/views.py` rechazan la solicitud con `HTTP 403 Forbidden`.
+
+---
 [Volver al Home de la Wiki](Home.md) | [Ver Anexo II (IEEE830)](Anexos.md)
