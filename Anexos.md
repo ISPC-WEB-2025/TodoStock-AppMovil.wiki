@@ -6,68 +6,7 @@
 
 ---
 
-## 🔗 1. Documentación Externa (#TK29)
-
-*   📄 **[IEEE830 - Especificación de Requerimientos de Software (Google Docs)](https://docs.google.com/document/d/1HbluHEWvB1vePiBP5ZH2-KTT44yN-akaJDhwbSjchsc/edit?usp=drive_link)**
-*   *Nota: Solicitar acceso al administrador si el enlace externo requiere permisos.*
-
----
-
-## 🗺️ 2. Diagrama de Navegabilidad de la Aplicación Móvil (#TK102)
-
-*El siguiente mapa ilustra el flujo de interacción entre las 10 `Activities` del sistema nativo Android, respetando el ciclo de autenticación JWT, paso de parámetros por `Intent` y control de acceso basado en roles (`ADMINISTRADOR` vs `EMPLEADO/VENDEDOR`).*
-
-```mermaid
-graph TD
-    %% Nodos Principales
-    START([Inicio App]) --> Splash[SplashActivity<br/>Splash & Logo]
-    Splash -- "Timer 3s (finish)" --> Login[LoginActivity<br/>Autenticación JWT]
-
-    %% Flujo de Registro
-    Login -- "Click 'Registrarme'" --> Registro[RegistroActivity<br/>Formulario de Registro]
-    Registro -- "Nav Back / Registro Exitoso (finish)" --> Login
-    Registro -- "Click 'Ver Términos'" --> TyC[Diálogo / Pantalla<br/>Términos y Condiciones]
-
-    %% Flujo de Inicio de Sesión Exitoso
-    Login -- "Auth Exitosa 200 OK<br/>(Guarda JWT en SesionManager + finish)" --> Menu[MenuPrincipalActivity<br/>Hub Principal de Navegación]
-
-    %% Sub-pantallas desde el Menú Principal
-    Menu -- "1. Click 'Sucursales'" --> Sucursales[SeleccionSucursalActivity<br/>Lista de Sucursales]
-    Menu -- "2. Click 'Stock'" --> Stock[GestionStockActivity<br/>Inventario por Sucursal]
-    Menu -- "3. Click 'Carga Producto'" --> CargaProd[CargaProductoActivity<br/>Alta en Catálogo]
-    Menu -- "4. Click 'Movimientos'" --> Movimientos[MovimientosActivity<br/>Traslado de Stock]
-    Menu -- "5. Click 'Contacto'" --> Contacto[ContactoActivity<br/>Formulario de Soporte]
-    Menu -- "6. Click 'Perfil'" --> Perfil[PerfilActivity<br/>Datos del Usuario]
-
-    %% Navegación Interna entre Sucursal y Stock
-    Sucursales -- "Selecciona Sucursal (Intent: sucursal_id)" --> Stock
-
-    %% Cierre de Sesión
-    Menu -- "Click 'Cerrar Sesión' (Limpia SesionManager + finish)" --> Login
-
-    %% Botones de Retorno (Back Navigation)
-    Sucursales -. "Toolbar Back (finish)" .-> Menu
-    Stock -. "Toolbar Back (finish)" .-> Menu
-    CargaProd -. "Toolbar Back (finish)" .-> Menu
-    Movimientos -. "Toolbar Back (finish)" .-> Menu
-    Contacto -. "Toolbar Back (finish)" .-> Menu
-    Perfil -. "Toolbar Back (finish)" .-> Menu
-
-    %% Estilos de Nodos
-    classDef inicio fill:#1e293b,stroke:#475569,stroke-width:2px,color:#fff;
-    classDef auth fill:#1e40af,stroke:#3b82f6,stroke-width:2px,color:#fff;
-    classDef hub fill:#15803d,stroke:#22c55e,stroke-width:2px,color:#fff;
-    classDef subpantalla fill:#374151,stroke:#9ca3af,stroke-width:1px,color:#fff;
-
-    class START,Splash inicio;
-    class Login,Registro,TyC auth;
-    class Menu hub;
-    class Sucursales,Stock,CargaProd,Movimientos,Contacto,Perfil subpantalla;
-```
-
----
-
-## 📸 3. Evidencia Visual e Interfaces del Sistema (#TK32 / #TK102)
+## 📸 Evidencia Visual e Interfaces del Sistema (#TK32 / #TK102)
 
 ### 🔹 Sprint 1 — Interfaces Base del MVP
 
