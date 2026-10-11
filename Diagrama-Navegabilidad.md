@@ -104,7 +104,7 @@ A continuación se detallan las claves (`Extras`) transmitidas en los `Intents` 
 
 ## 🔒 4. Matriz de Control de Acceso por Rol (RBAC)
 
-De acuerdo con el modelo de dominio de TodoStock ([ADR-0007](Guia-Docente.md)), las pantallas adaptan sus funcionalidades según el rol asignado al usuario:
+De acuerdo con el modelo de dominio de TodoStock ([ADR-0007](GUÍA-DOCENTE.md)), las pantallas adaptan sus funcionalidades según el rol asignado al usuario:
 
 | Pantalla / Feature | Administrador (`is_superuser` / `es_admin`) | Empleado / Vendedor (`es_empleado`) |
 | :--- | :---: | :---: |

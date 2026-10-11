@@ -236,7 +236,7 @@
 | **#TK106**| README del repositorio actualizado | 1 | Sprint 2 | `feature/octavio_arnaudo_TK106` |
 | **#TK107**| Guion y coordinación del video demo grupal | 1 | Sprint 2 | Guion Demo |
 | **#TK108**| Commit en `main` con el backlog y plantillas de Issues/PR | 1 | Sprint 2 | Repositorio |
-| **#TK111**| Guía de Aclaraciones para Evaluación Docente | 1 | Sprint 2 | `Guia-Docente.md` |
+| **#TK111**| Guía de Aclaraciones para Evaluación Docente | 1 | Sprint 2 | `GUÍA-DOCENTE.md` |
 
 ---
 

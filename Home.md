@@ -7,6 +7,7 @@ Este espacio contiene la documentación técnica, legal y de gestión del proyec
 *   **Candelaria Jazmín Barjollo** - Desarrollo Android
 *   **Miguel Angel Flores Meehan** - Desarrollo Android
 *   **Pedro González** - Desarrollo Android
+*   **Virginia García** - Desarrollo Android
 *   **Octavio Javier Arnaudo García Molina** - Documentación, Legales y Testing (QA)
 
 ## 🛠️ Infraestructura Técnica
@@ -16,7 +17,7 @@ Este espacio contiene la documentación técnica, legal y de gestión del proyec
 *   **Backend:** Django REST Framework API (MySQL)
 
 ## 📑 Secciones de la Wiki
-1.  [Guía de Aclaraciones Docente](Guia-Docente.md): Orientación para la cátedra, credenciales y arquitectura.
+1.  [Guía de Aclaraciones Docente](GUÍA-DOCENTE.md): Orientación para la cátedra, credenciales y arquitectura.
 2.  [Product Backlog](Product-Backlog.md): Historias de Usuario, Tareas Técnicas y Estimaciones (Sprint 1 y Sprint 2).
 3.  [Gestión Scrum y Ceremonias](Ceremonias-Scrum.md): Registros de Planning, Dailies, Reviews y Retrospectivas del Sprint 1 y Sprint 2.
 4.  [Especificación IEEE830](IEEE830.md): Requerimientos funcionales y no funcionales (Usuarios, Productos, Multimedia y Legislación).

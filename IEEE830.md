@@ -154,7 +154,7 @@ El sistema permite realizar las siguientes acciones críticas:
 Se proporcionará:
 - Wiki técnica en el repositorio de GitHub.
 - Manual de usuario e instructivos en la sección de Ayuda de la app.
-- Guía de Aclaraciones Docente (`Guia-Docente.md`).
+- Guía de Aclaraciones Docente (`GUÍA-DOCENTE.md`).
 
 ---
 
@@ -499,7 +499,7 @@ Se proporcionará:
 | **TK29** | Vincular documentación IEEE830 desde la Wiki. | Octavio Arnaudo | Sprint 0 | 1 | Media | Wiki IEEE830 |
 | **TK30** | Consolidar plan de pruebas y los 12 test cases en la Wiki. | Octavio Arnaudo | Sprint 1 | 2 | Alta | `Testing-y-Calidad.md` |
 | **TK31** | Redactar borrador del plan de ciberseguridad y JWT. | Octavio Arnaudo | Sprint 1 | 2 | Alta | `Ciberseguridad.md` |
-| **TK32** | Cargar Anexo II del IEEE830 con capturas de pantalla. | Octavio Arnaudo | Sprint 1 | 1 | Media | `Anexos-IEEE830.md` |
+| **TK32** | Cargar Anexo II del IEEE830 con capturas de pantalla. | Octavio Arnaudo | Sprint 1 | 1 | Media | `Anexos.md` |
 | **TK33** | GitHub Action para notificaciones de merges a `develop`. | Miguel Flores | Sprint 1 | 1 | Media | `.github/workflows/` |
 | **TK43** | Deploy del backend en Alwaysdata y baseUrl de release. | Miguel Flores | Sprint 2 | 1 | Alta | Backend Deployment |
 | **TK44** | APK release en `main` e instrucciones de instalación. | Miguel Flores | Sprint 2 | 1 | Alta | Release APK |
@@ -514,7 +514,7 @@ Se proporcionará:
 | **TK106**| README del repositorio actualizado. | Octavio Arnaudo | Sprint 2 | 1 | Alta | `README.md` |
 | **TK107**| Guion y coordinación del video demo grupal. | Aylén Bartolino | Sprint 2 | 1 | Media | Guion Demo |
 | **TK108**| Commit en `main` con el backlog y plantillas de Issues/PR. | Miguel Flores | Sprint 2 | 1 | Alta | Repositorio |
-| **TK111**| Guía de Aclaraciones para Evaluación Docente. | Octavio Arnaudo | Sprint 2 | 1 | Alta | `Guia-Docente.md` |
+| **TK111**| Guía de Aclaraciones para Evaluación Docente. | Octavio Arnaudo | Sprint 2 | 1 | Alta | `GUÍA-DOCENTE.md` |
 
 ---
 
