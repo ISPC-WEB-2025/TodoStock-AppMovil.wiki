@@ -195,7 +195,7 @@
 
 ## 🧪 Módulo 14: Pruebas Automatizadas y Accesibilidad
 ### #ENABLER-QA: Suite de Testing Unitario, Integración y Accesibilidad
-*   **Responsables:** Aylén Bartolino Luna / Octavio Arnaudo / Equipo
+*   **Responsables:** Aylén Bartolino Luna / Equipo
 *   **Prioridad:** Alta | **SP:** 21 (Sprint 2: 21 SP)
 
 | Tarea | Descripción | SP | Sprint | Rama |
