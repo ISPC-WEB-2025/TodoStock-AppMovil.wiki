@@ -142,14 +142,15 @@ Los tests automatizados (ValidadoresTest) los escribe y ejecuta quien desarroll�
 * **ID #:** TC-STK-01
 * **Título:** Visualización de lista de productos con stock destacando ítems por debajo del umbral mínimo
 * **Descripción:** Verificar que la pantalla de Gestión de Stock muestre la lista de productos (mock) con nombre y cantidad, y que los productos con stock por debajo del umbral mínimo se resalten visualmente respecto al resto.
-* **Precondiciones:** App instalada. Usuario logueado como Administrador o Vendedor. Sucursal ya seleccionada en US02 (`sucursal_id` disponible).
-* **Datos de Prueba:** Lista mock con al menos 5 productos, incluyendo al menos 2 con cantidad por debajo del umbral mínimo definido (ej. `Producto A: 2` | `Producto B: 15` | `Producto C: 0` | `Producto D: 40` | `Producto E: 3`)
+* **Precondiciones:** App instalada. Usuario logueado como Administrador o Empleado. Sucursal ya seleccionada en US02 (`sucursal_id` disponible).
+* **Datos de Prueba:** Lista mock con al menos 5 productos, incluyendo al menos 2 con cantidad por debajo del umbral mínimo definido. Por ejemplo: `Producto A: 2`.
 * **Pasos:**
-  1. Ingresar a la app con rol Administrador (o Vendedor) y seleccionar una sucursal en US02.
-  2. Navegar a la pantalla `activity_gestion_stock`.
-  3. Observar la lista renderizada en el `RecyclerView`.
-  4. Identificar visualmente los productos con cantidad baja y compararlos con los de cantidad normal.
-  5. Hacer scroll a lo largo de toda la lista.
+  1. Iniciar sesión con rol Administrador o Empleado.
+  2. Navegar a la opción Seleccionar sucursal.
+  3. Seleccionar una sucursal.
+  4. Observar la lista renderizada.
+  5. Identificar visualmente los productos con cantidad baja y compararlos con los de cantidad normal.
+  6. Hacer scroll a lo largo de toda la lista.
 * **Resultado Esperado:** La lista muestra los productos con nombre y cantidad en cada `item_stock`. Los productos con stock por debajo del umbral mínimo se destacan visualmente (CON COLOR ROJO) respecto a los demás.
 * **Status:** PASS
 * **Prioridad:** Alta
@@ -161,26 +162,26 @@ Los tests automatizados (ValidadoresTest) los escribe y ejecuta quien desarroll�
     <em><img width="215" height="450" alt="test3-1-vir" src="https://github.com/user-attachments/assets/0620626d-36b6-46af-8092-5aad2092f12f" /></em>
   </details>
 * **Diseñado por:** Virginia Garcia
-* **Ejecutado por:** Miguel Flores
-* **Fecha de Ejecución:** 15/09/2024
-* **Resultado Obtenido:** Se observan productos con stock mínimo en color rojo
-* **Comentarios:** Validar con el equipo cuál es el umbral mínimo exacto configurado, para asegurar que el mock incluya casos límite (justo en el umbral, justo debajo y justo arriba).
-
+* **Ejecutado por:** 
+* **Fecha de Ejecución:** 
+* **Resultado Obtenido:** 
 ---
 
 ### TC-STK-02: Filtrado de lista de stock al recibir `sucursal_id` distinto desde US02
 * **ID #:** TC-STK-02
 * **Título:** Filtrado de lista de stock al recibir `sucursal_id` distinto desde US02
-* **Descripción:** Verificar que al cambiar la sucursal seleccionada en US02, la pantalla de Gestión de Stock reciba el nuevo `sucursal_id` por Intent y actualice la lista mostrada acorde a esa sucursal (aunque los datos sean mock).
-* **Precondiciones:** App instalada. Usuario logueado como Administrador o Vendedor. Existen al menos 2 sucursales disponibles para seleccionar en US02, cada una con su propio set de datos mock asociado.
-* **Datos de Prueba:** `sucursal_id: 1` (Sucursal Centro) → lista mock A | `sucursal_id: 2` (Sucursal Norte) → lista mock B, con productos y/o cantidades diferentes entre ambas.
+* **Descripción:** Verificar que al cambiar de sucursal seleccionada desde US02, la pantalla de Gestión de Stock reciba el nuevo `sucursal_id`.
+* **Precondiciones:** App instalada. Usuario logueado como Administrador o Empleado. Existen al menos 2 sucursales para seleccionar en US02, cada una con su propio set de datos mock asociado.
+* **Datos de Prueba:** `sucursal_id: 1` (Fábrica Principal) → lista mock A | `sucursal_id: 2` (Sucursal Depósito Zona Sur) → lista mock B, con productos y/o cantidades diferentes entre ambas.
 * **Pasos:**
-  1. Seleccionar "Sucursal Centro" (`sucursal_id: 1`) en la pantalla de US02.
-  2. Navegar a `GestionStockActivity` y registrar los productos/cantidades mostrados.
-  3. Volver a la pantalla de selección de sucursal (US02).
-  4. Seleccionar "Sucursal Norte" (`sucursal_id: 2`).
-  5. Navegar nuevamente a `GestionStockActivity` y comparar la lista mostrada con la del paso 2.
-* **Resultado Esperado:** El `sucursal_id` correspondiente se recibe correctamente por Intent en ambos casos. La lista de productos mostrada en el paso 5 es distinta (o refleja el filtro esperado) respecto a la del paso 2, evidenciando que la pantalla filtra los datos mock según la sucursal recibida.
+  1. Navegar a Seleccionar sucursal.
+  2. Seleccionar "Fábrica Principal" (`sucursal_id: 1`).
+  3. Visualizar los productos en Gestión de Stock.
+  4. Volver con la flecha hacia atrás.
+  5. Navegar a Seleccionar sucursal.
+  6. Seleccionar "Depósito Zona Sur" (`sucursal_id: 2`).
+  7. Comparar la lista con la del paso 3, verificando que recibe el nuevo `sucursal_id`.
+* **Resultado Esperado:** El `sucursal_id` correspondiente se recibe correctamente por Intent en ambos casos. La lista de productos mostrada en el paso 7 es distinta (o refleja el filtro esperado) respecto a la del paso 3, evidenciando que la pantalla filtra los datos mock según la sucursal recibida.
 * **Status:** PASS
 * **Prioridad:** Media
 * **#Etiquetas:** #Funcionales #Integracion #Stock #TK15
@@ -191,35 +192,11 @@ Los tests automatizados (ValidadoresTest) los escribe y ejecuta quien desarroll�
     <em><img width="215" height="450" alt="test3-2-vir" src="https://github.com/user-attachments/assets/a8e1ac33-f3a0-4e99-9e52-2c527fc49c57" /></em>
   </details>
 * **Diseñado por:** Virginia Garcia
-* **Ejecutado por:** Miguel Flores
-* **Fecha de Ejecución:** 15/09/2026
-* **Resultado Obtenido:** Se observan 3 sucursales y stocks diferentes al seleccionar cada sucursal.
-* **Comentarios:** Si en Sprint 1 solo hay un set de datos mock fijo (sin variación real por sucursal), documentar como limitación conocida y validar que al menos el extra `sucursal_id` se reciba sin errores (crash) al cambiar de sucursal.
+* **Ejecutado por:** 
+* **Fecha de Ejecución:** 
+* **Resultado Obtenido:**.
+* **Comentarios:** 
 
----
-
-### TC-SSUC-01 & TC-SSUC-02 - Seleccion Sucursales
-* **Diseñados por:** Candelaria Barjollo
-https://docs.google.com/spreadsheets/d/1W3yR2TZJiWFqeGJ7NlSx_uIQXClxOI8k/edit?gid=1797528588#gid=1797528588
-
----
-
-### TC-SSUC-01 & TC-SSUC-02 - Movimientos Sucursales
-* **Diseñados por:** Aylen Bartolino Luna
-https://docs.google.com/spreadsheets/d/1W3yR2TZJiWFqeGJ7NlSx_uIQXClxOI8k/edit?gid=1940159724#gid=1940159724
-
----
-
-### TC-CP-01 Carga de Producto
-* **Diseñados por:** Pedro Gonzalez
-https://docs.google.com/spreadsheets/d/1W3yR2TZJiWFqeGJ7NlSx_uIQXClxOI8k/edit?gid=832156876#gid=832156876
----
-
-### TC-C-01 Contacto
-* **Diseñados por:** Pedro Gonzalez
-https://docs.google.com/spreadsheets/d/1W3yR2TZJiWFqeGJ7NlSx_uIQXClxOI8k/edit?gid=2053023542#gid=2053023542
-
----
 
 ## Reporte de Defectos (#BUG)
 Utilice esta plantilla para reportar errores en GitHub Issues:
