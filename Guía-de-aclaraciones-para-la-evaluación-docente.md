@@ -1,4 +1,4 @@
-## Aclaración sobre la ejecución de los casos de prueba
+## Aclaración sobre la ejecución de los casos de prueba (testing)
 
 Algunos casos del Sprint 1 y del Sprint 2 fueron ejecutados por la misma persona que desarrolló la funcionalidad, por falta de tiempo. Cada uno lo indica en la columna Comentarios de la planilla de test cases.
 
