@@ -4,7 +4,7 @@
 
 **Estándar:** IEEE Std 830-1998  
 **Versión:** 2.0 | **Fecha:** 14 de Octubre de 2026  
-**Estado:** Documento Final Consolidado
+**Estado:** Documento en Producción
 
 ---
 
@@ -43,8 +43,13 @@
    4. [Restricciones de Diseño](#34-restricciones-de-diseño)
    5. [Atributos del Sistema y Requisitos No Funcionales (RNF-SEG, ENABLER-QA)](#35-atributos-del-sistema)
    6. [Requisitos de Base de Datos](#36-requisitos-de-base-de-datos)
-4. [Verificación y Trazabilidad de Requisitos](#4-verificación-y-trazabilidad)
-5. [Anexos y Tareas Transversales](#5-anexos)
+4. [Verificación y Trazabilidad de Requisitos](#4-verificación-y-trazabilidad-de-requisitos)
+   1. [Matriz Base de Casos de Prueba y Métodos](#41-matriz-base-de-casos-de-prueba-y-métodos)
+   2. [Auditoría vs Implementación en Repositorio (Issues/PRs)](#42-auditoría-vs-implementación-en-issuesprs)
+      1. [Matriz Extendida de Cumplimiento Funcional](#-421-matriz-extendida-de-cumplimiento-de-requerimientos-funcionales)
+      2. [Evaluación Auditada de Requisitos No Funcionales](#-422-evaluación-auditada-de-requisitos-no-funcionales-rnf)
+5. [Anexos y Tareas Transversales](#5-anexos-y-tareas-transversales)
+   1. [Glosario de Códigos de Error](#51-glosario-de-códigos-de-error)
 
 ---
 
@@ -616,6 +621,7 @@ erDiagram
 
 ## 4. Verificación y Trazabilidad de Requisitos
 
+### 4.1 Matriz Base de Casos de Prueba y Métodos
 | ID Requisito | Caso de Prueba (Wiki) | Método |
 | :--- | :--- | :--- |
 | **FR-AUTH-01 / #US01** | TC-L-01 al TC-L-04 (Login, Validaciones y Sesión) | Automatizado / Unitario (`ValidadoresTest`) |
@@ -635,18 +641,9 @@ erDiagram
 
 ---
 
-## 5. Anexos y Tareas Transversales
+### 4.2 Auditoría vs Implementación en Repositorio (Issues/PRs)
 
-### 5.1 Glosario de Códigos de Error
-- **401 Unauthorized:** El JWT ha expirado o es inválido.
-- **403 Forbidden:** El rol del usuario no tiene permisos para la acción (ej. Empleado intentando acción de Administrador).
-- **422 Unprocessable Entity / 400 Bad Request:** Error de validación (ej. campos vacíos, contraseñas fuera de norma o DNI/email duplicado).
-
----
-
-## 6. Verificación Auditada SRS v2.0 vs Implementación en Repositorio (Issues/PRs)
-
-### 📊 6.1 Matriz Extendida de Cumplimiento de Requerimientos Funcionales
+#### 📊 4.2.1 Matriz Extendida de Cumplimiento de Requerimientos Funcionales
 El contraste directo entre las especificaciones IEEE 830, el código fuente nativo en `app/`, el backend y los registros de Pull Requests confirma el cumplimiento total del alcance acordado:
 
 | Requerimiento SRS | Módulo / Historia | Actividades / Componentes | Backend Django (`Backend/`)                  | Cobertura de Tests | Pull Requests Fusionados | Estado |
@@ -666,10 +663,19 @@ El contraste directo entre las especificaciones IEEE 830, el código fuente nati
 
 ---
 
-### 🛡️ 6.2 Verificación Auditada de Requisitos No Funcionales (RNF)
+#### 🛡️ 4.2.2 Evaluación Auditada de Requisitos No Funcionales (RNF)
 1. **Seguridad (RNF-SEG):** Verificado mediante el almacenamiento seguro de tokens con `EncryptedSharedPreferences`, expiración de acceso a los 15 minutos, rotación de refresh tokens y archivo de seguridad `network_security_config.xml` limitando la comunicación a HTTPS.
 2. **Rendimiento y Optimización (RNF-PERF):** Peticiones asíncronas con Retrofit2 y OkHttp3 ejecutadas en hilos secundarios, asegurando un tiempo de respuesta de UI menor a 200 ms y renderizado suave en `RecyclerView`.
 3. **Calidad de Código y Testing (RNF-QA):** Ejecución automatizada de la suite unitaria Java (`ValidadoresTest.java`) en la rama `develop` utilizando el patrón Arrange-Act-Assert (AAA), validando DNI, formato de e-mail, edad mínima +18 años y requerimientos de contraseñas robustas.
+
+---
+
+## 5. Anexos y Tareas Transversales
+
+### 5.1 Glosario de Códigos de Error
+- **401 Unauthorized:** El JWT ha expirado o es inválido.
+- **403 Forbidden:** El rol del usuario no tiene permisos para la acción (ej. Empleado intentando acción de Administrador).
+- **422 Unprocessable Entity / 400 Bad Request:** Error de validación (ej. campos vacíos, contraseñas fuera de norma o DNI/email duplicado).
 
 ---
 
