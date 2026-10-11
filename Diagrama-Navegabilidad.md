@@ -104,7 +104,7 @@ A continuación se detallan las claves (`Extras`) transmitidas en los `Intents` 
 
 ## 🔒 4. Matriz de Control de Acceso por Rol (RBAC)
 
-De acuerdo con el modelo de dominio de TodoStock ([ADR-0007](Guia-Aclaraciones-Docente.md)), las pantallas adaptan sus funcionalidades según el rol asignado al usuario:
+De acuerdo con el modelo de dominio de TodoStock ([ADR-0007](Guia-Docente.md)), las pantallas adaptan sus funcionalidades según el rol asignado al usuario:
 
 | Pantalla / Feature | Administrador (`is_superuser` / `es_admin`) | Empleado / Vendedor (`es_empleado`) |
 | :--- | :---: | :---: |
@@ -122,9 +122,9 @@ De acuerdo con el modelo de dominio de TodoStock ([ADR-0007](Guia-Aclaraciones-D
 
 ## 📑 5. Criterios de Aceptación Cumplidos (#TK102)
 
-- [x] **Publicación en Wiki y Anexo II:** El diagrama de navegabilidad está publicado en formato Mermaid interactivo y documentado en el [Anexo II](Anexos-IEEE830.md).
+- [x] **Publicación en Wiki y Anexo II:** El diagrama de navegabilidad está publicado en formato Mermaid interactivo y documentado en el [Anexo II](Anexos.md).
 - [x] **Coincidencia con el Comportamiento Real:** El flujo coincide al 100% con la implementación en código Java (`AndroidManifest.xml` e `Intents` explícitos de las Activities).
 - [x] **Representación de Pantallas Nuevas:** Se integraron `RegistroActivity`, `CargaProductoActivity`, `ContactoActivity` y `PerfilActivity` junto con las pantallas originales del Sprint 1.
 
 ---
-[Volver al Home de la Wiki](Home.md) | [Ver Anexo II (IEEE830)](Anexos-IEEE830.md)
+[Volver al Home de la Wiki](Home.md) | [Ver Anexo II (IEEE830)](Anexos.md)
