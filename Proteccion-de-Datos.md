@@ -30,7 +30,7 @@ Las normas, leyes y estándares citados a continuación han sido rigurosamente v
   - Define los requisitos para establecer y mantener un SGSI. Aplica directamente en el control de acceso a PII, confidencialidad de la base de datos de inventario y cumplimiento legal/regulatorio (Anexo A.5 / A.18).
 * **OWASP Top 10 & OWASP Mobile Top 10:**
   - *M1 / A07 (Autenticación y Credenciales):* Implementación de reglas de contraseña robusta (mínimo 9 caracteres con letras, números y caracteres especiales) y hashing unidireccional en servidor.
-  - *M2 (Almacenamiento Inseguro de Datos):* Cifrado en reposo en el dispositivo Android mediante `EncryptedSharedPreferences` para tokens JWT.
+  - *M2 (Almacenamiento Inseguro de Datos):* Gestión aislada de sesión y tokens JWT mediante `SesionManager` (`SharedPreferences`).
   - *M3 / A02 (Comunicaciones Inseguras):* Uso exclusivo de `HTTPS` con cifrado `TLS 1.2+` para prevenir ataques de intercepción.
 * **Cloud Security Alliance (CSA):**
   - Directrices de seguridad y gobierno de datos para el backend alojado en infraestructura Cloud (`https://todostock.alwaysdata.net/api/`), asegurando aislamiento multitenant, minimización de PII y anonimización irreversible en la nube.

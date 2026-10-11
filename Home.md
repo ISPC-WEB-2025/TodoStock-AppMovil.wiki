@@ -16,14 +16,20 @@ Este espacio contiene la documentación técnica, legal y de gestión del proyec
 *   **Backend:** Django REST Framework API (MySQL)
 
 ## 📑 Secciones de la Wiki
-1.  [Guía de Aclaraciones Docente](Guia-Aclaraciones-Docente.md): Orientación para la cátedra, credenciales y arquitectura.
-2.  [Product Backlog](Product-Backlog.md): Historias de Usuario, Tareas Técnicas y Estimaciones.
-3.  [Gestión Scrum](Registro-de-ceremonias-Scrum.md): Registros de Planning, Dailies, Reviews y Retrospectivas.
-4.  [Testing y Calidad](Testing-y-Calidad.md): Plan de pruebas, casos de uso y reporte de bugs.
-5.  [Ciberseguridad](Ciberseguridad.md): Plan de seguridad y gestión de JWT.
-6.  [Protección de Datos](Proteccion-de-Datos.md): Términos y Condiciones, Política de Privacidad (Ley 25.326 y RGPD) y Botón de Arrepentimiento (Ley 24.240 & Res. 272/2020).
-7.  [Documentación IEEE830 y Anexo II](Anexos-IEEE830.md): Requerimientos, diagrama de navegabilidad y capturas de pantalla.
-8.  [Diagrama de Navegabilidad](Diagrama-Navegabilidad.md): Flujo entre Activities, mapa de navegación por roles y matriz de Intents (#TK102).
+1.  [Guía de Aclaraciones Docente](Guia-Docente.md): Orientación para la cátedra, credenciales y arquitectura.
+2.  [Product Backlog](Product-Backlog.md): Historias de Usuario, Tareas Técnicas y Estimaciones (Sprint 1 y Sprint 2).
+3.  [Gestión Scrum y Ceremonias](Ceremonias-Scrum.md): Registros de Planning, Dailies, Reviews y Retrospectivas del Sprint 1 y Sprint 2.
+4.  [Especificación IEEE830](IEEE830.md): Requerimientos funcionales y no funcionales (Usuarios, Productos, Multimedia y Legislación).
+5.  [Testing y Calidad](Testing-y-Calidad.md): Plan de pruebas, casos de uso, Espresso, MockWebServer, Accesibilidad y reporte de bugs.
+6.  [Ciberseguridad](Ciberseguridad.md): Plan de seguridad, tokens JWT y cifrado con EncryptedSharedPreferences.
+7.  [Protección de Datos y Legislación](Proteccion-de-Datos.md): Términos y Condiciones, Política de Privacidad (Ley 25.326) y Botón de Arrepentimiento.
+8.  [Anexo II - IEEE830](Anexos-IEEE830.md): Capturas de pantalla, diagramas y evidencias de UI.
+9.  [Diagrama de Navegabilidad](Diagrama-Navegabilidad.md): Flujo entre Activities, mapa de navegación por roles (**Administrador** / **Empleado**) y matriz de Intents.
+
+---
+
+## 📂 Repositorio Abierto de Evidencias y Bitácora (Acceso Docente)
+👉 **[Acceso Abierto a la Carpeta de Evidencias en Google Drive (Permisos de Comentador / Lectura sin Restricción)](https://drive.google.com/drive/folders/1NjZSN8N1NKoZHLnUN2Um1jtA62Ap6t2b)**
 
 ---
 

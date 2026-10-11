@@ -30,9 +30,9 @@ Para prevenir ataques de fuerza bruta y asegurar las cuentas de los usuarios:
 *   **Hashing:** Las contraseñas se almacenan en el backend con algoritmos de hash unidireccional de alta entropía (BCrypt / PBKDF2).
 
 ### 2. Control de Sesiones y Permisos
-*   **Tokens Temporales:** Las sesiones se gestionan mediante tokens **JWT** con tiempo de expiración definido.
-*   **Estado Pendiente y Roles:** Los nuevos registros quedan en estado pendiente hasta la aprobación y asignación de rol (**Administrador** o **Empleado**) por un Administrador.
-*   **Cierre de Sesión:** El usuario puede cerrar sesión manualmente, lo que invalida el token localmente.
+*   **Tokens Temporales:** Las sesiones se gestionan mediante tokens **JWT** (`token_access` y `token_refresh`) de corta duración con posibilidad de refresh transparente.
+*   **Gestión por Roles:** La aplicación adapta el menú y las funciones según el rol del usuario (**Administrador** vs **Empleado**).
+*   **Cierre de Sesión:** El usuario puede cerrar sesión manualmente desde `MenuPrincipalActivity`, lo que limpia de inmediato las credenciales almacenadas en `SesionManager`.
 
 ### 3. Comunicación Segura (SSL/TLS)
 *   Toda comunicación entre la aplicación móvil y el servidor backend se realiza exclusivamente a través de **HTTPS**.
@@ -48,8 +48,8 @@ Para prevenir ataques de fuerza bruta y asegurar las cuentas de los usuarios:
 **TodoStock Mobile utiliza JSON Web Tokens (JWT) como mecanismo principal de autenticación.**
 
 ### Manejo en Android
-*   **Transmisión:** Se inyecta en el encabezado `Authorization: Bearer <token>` mediante un `Interceptor` de OkHttp.
-*   **Almacenamiento:** Uso obligatorio de `EncryptedSharedPreferences` para cifrar el token en el almacenamiento físico del dispositivo.
+*   **Transmisión:** Se inyecta automáticamente en el encabezado `Authorization: Bearer <token>` mediante `AuthInterceptor` en OkHttp/Retrofit.
+*   **Almacenamiento:** Gestión de sesión centralizada con `SesionManager` (`SharedPreferences`) para guardar de forma aislada los tokens `token_access` y `token_refresh`, el rol de usuario y los datos del usuario activo.
 
 ---
 

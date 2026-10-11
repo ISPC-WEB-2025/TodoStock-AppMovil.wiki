@@ -14,7 +14,7 @@ La aplicación móvil **TodoStock** implementa un modelo de navegación explíci
 ### Principios Fundamentales del Flujo:
 1. **Punto de Entrada Unificado (`SplashActivity`):** Al iniciar la app, se presenta el Splash durante 3 segundos. Al finalizar el temporizador, se navega hacia `LoginActivity` ejecutando `finish()` para evitar el retorno mediante el botón físico/gesto "Atrás".
 2. **Ciclo de Autenticación (`LoginActivity` ↔ `RegistroActivity`):**
-   - El usuario inicia sesión autenticándose contra la API REST (`POST /api/usuarios/login/`). Si la credencial es correcta, se almacena el token JWT de forma segura en `EncryptedSharedPreferences` a través de `SesionManager` y se redirige a `MenuPrincipalActivity`.
+   - El usuario inicia sesión autenticándose contra la API REST (`POST /api/usuarios/login/`). Si la credencial es correcta, se almacena el token JWT de forma segura a través de `SesionManager` (`SharedPreferences`) y se redirige a `MenuPrincipalActivity`.
    - Si el usuario no posee cuenta, accede a `RegistroActivity` (`POST /api/usuarios/registro/`). Al completar el registro con éxito, una ventana de diálogo confirma el alta y retorna a `LoginActivity`.
 3. **Hub Central de Operaciones (`MenuPrincipalActivity`):**
    - Actúa como panel principal. Muestra la sesión activa, nombre de usuario y rol.
