@@ -27,8 +27,6 @@ Para consultar el registro preliminar de debates, minutas informales de reunione
 
 👉 **[Acceso a la issue de Planning poker](https://github.com/orgs/ISPC-WEB-2025/projects/18?pane=issue&itemId=249596982)**
 
-ADJUNTAR CAPTURA DE LA VOTACIÓN EN LOS COMENTARIOS??
-
 ---
 
 ## Daily Scrum
