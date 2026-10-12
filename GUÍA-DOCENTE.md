@@ -37,11 +37,20 @@ Para la evaluación del sistema completo se proveen las credenciales de acceso:
 
 ## 🛡️ 2. Jerarquía de Autenticación y SuperAdministrador Django ([ADR-0008](https://github.com/ISPC-WEB-2025/TodoStock/blob/main/Docs/ADR/0008-blindaje-jerarquia-admin-y-autoservicio-perfil.md))
 
-Para responder a las observaciones sobre seguridad y niveles de acceso en Django:
+Para responder a las observaciones sobre seguridad y niveles de acceso en el sistema, se implementó un control de acceso basado en roles (RBAC) con tres niveles de privilegio claramente definidos:
 
-1. **Diferenciación entre SuperAdmin (`is_superuser`) y Admins Estándar:**
-   * **SuperAdmin (`is_superuser=True`)**: Cuenta raíz del sistema. Es la única cuenta habilitada para crear, editar, reasignar roles o desactivar a otros usuarios administradores.
-   * **Administrador Estándar**: Gestiona sucursales, inventario, productos y empleados, pero la API le bloquea el intento de modificar o resetear contraseñas de otros administradores (`HTTP 403 Forbidden`).
+1. **Jerarquía y Matriz de Permisos Administrativos:**
+   * 👑 **SuperAdministrador (`is_superuser=True`):** Posee **control total del sistema**. Es el único rol habilitado para:
+     - Crear nuevas cuentas de nivel **Administrador**.
+     - Aprobar/aceptar solicitudes de registro pendientes de usuarios con rol **Administrador**.
+     - Editar perfiles, reasignar roles, resetear contraseñas o desactivar a otros usuarios administradores.
+     - Gestionar en forma global a administradores y empleados.
+   * 👔 **Administrador Estándar (`rol = ADMINISTRADOR`, `is_superuser=False`):**
+     - **Permiso acotado:** Puede aprobar solicitudes pendientes y editar perfiles **únicamente de usuarios con rol Empleado (`es_empleado`)**.
+     - **Restricción de seguridad:** La API le bloquea de forma estricta cualquier intento de crear administradores, aprobar solicitudes pendientes de rol Administrador o editar perfiles de otros administradores, devolviendo `HTTP 403 Forbidden`.
+     - Gestiona sucursales, productos del catálogo, existencias de inventario y traslados.
+   * 👷 **Empleado / Vendedor (`es_empleado=True`):**
+     - Acceso operativo para consulta de stock, traslados entre sucursales, consulta de catálogo y soporte.
 2. **Exposición en API (`/api/usuarios/me/`)**:
    * El payload del usuario autenticado expone los flags `is_superuser` y `es_empleado`, permitiendo que tanto la Web como la App Móvil muestren la distintiva insignia visual (**`Super Admin`** vs **`Administrador`** vs **`Empleado`**).
 3. **Desacople de Gestión de Contraseñas**:

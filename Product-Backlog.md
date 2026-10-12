@@ -114,17 +114,17 @@
 
 ---
 
-## 👑 Módulo 08: Administración de Usuarios y Roles
-### #US08: Control y Gestión de Usuarios por Administrador
+## 👑 Módulo 08: Administración de Usuarios y Jerarquía de Roles
+### #US08: Control y Gestión de Usuarios por Administrador y SuperAdmin
 *   **Responsables:** Miguel Flores / Candelaria Barjollo
 *   **Prioridad:** Alta | **SP:** 7 (Sprint 2: 7 SP)
 
 | Tarea | Descripción | SP | Sprint | Rama |
 | :--- | :--- | :--- | :--- | :--- |
-| **#TK36** | API de usuarios (listar, editar, baja) restringido a Administrador | 2 | Sprint 2 | Backend API |
-| **#TK37** | Gestión de usuarios: lista, edición y baja con diálogo modal | 2 | Sprint 2 | Front / App |
-| **#TK48** | Autorización por perfiles (Administrador / Empleado) y menú condicional | 2 | Sprint 2 | `feature/miguel_flores-TK48` |
-| **#TK109**| Cargar usuario y aprobar registros pendientes desde la administración | 1 | Sprint 2 | Backend / App |
+| **#TK36** | API de usuarios (listar, editar, baja) restringido por jerarquía (SuperAdmin edita todos, Admin solo Empleados) | 2 | Sprint 2 | Backend API / ADR-0008 |
+| **#TK37** | Gestión de usuarios: lista, edición y baja con diálogo modal condicional segun rol | 2 | Sprint 2 | Front / App |
+| **#TK48** | Autorización por perfiles (SuperAdmin / Administrador / Empleado) y menú condicional | 2 | Sprint 2 | `feature/miguel_flores-TK48` |
+| **#TK109**| Cargar usuario y aprobar registros pendientes (SuperAdmin aprueba Admins; Admin aprueba Empleados) | 1 | Sprint 2 | Backend / App |
 
 ---
 

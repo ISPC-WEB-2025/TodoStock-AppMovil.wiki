@@ -108,19 +108,23 @@ A continuación se detallan las claves (`Extras`) transmitidas en los `Intents` 
 
 ## 🔒 4. Matriz de Control de Acceso por Rol (RBAC)
 
-De acuerdo con el modelo de dominio de TodoStock ([ADR-0007](GUÍA-DOCENTE.md)), las pantallas adaptan sus funcionalidades según el rol asignado al usuario:
+De acuerdo con el modelo de dominio de TodoStock ([ADR-0007](GUÍA-DOCENTE.md) / [ADR-0008](GUÍA-DOCENTE.md)), las pantallas y endpoints de la API adaptan sus funcionalidades según la jerarquía de roles:
 
-| Pantalla / Feature | Administrador (`is_superuser` / `es_admin`) | Empleado / Vendedor (`es_empleado`) |
-| :--- | :---: | :---: |
-| **Splash & Login** | ✅ Habilitado | ✅ Habilitado |
-| **Registro de Usuario** | ✅ Habilitado | ✅ Habilitado *(Pendiente de aprobación)* |
-| **Menú Principal (Hub)** | ✅ Acceso Completo | ✅ Acceso Operativo |
-| **Selección de Sucursal** | ✅ Ver todas las sucursales | ✅ Ver sucursales asignadas |
-| **Gestión de Stock** | ✅ Lectura y Edición de Umbrales | ✅ Consulta de existencias |
-| **Carga de Producto** | ✅ Habilitado *(Alta en catálogo)* | ⚠️ Solo lectura / Deshabilitado |
-| **Movimientos de Stock** | ✅ Autorización y Traslado | ✅ Registro de traslados |
-| **Contacto / Soporte** | ✅ Habilitado | ✅ Habilitado |
-| **Perfil de Usuario** | ✅ Habilitado | ✅ Habilitado |
+| Pantalla / Operación | SuperAdministrador (`is_superuser=True`) | Administrador Estándar (`rol=ADMINISTRADOR`) | Empleado / Vendedor (`es_empleado=True`) |
+| :--- | :---: | :---: | :---: |
+| **Splash & Login** | ✅ Habilitado | ✅ Habilitado | ✅ Habilitado |
+| **Registro de Usuario** | ✅ Habilitado | ✅ Habilitado | ✅ Habilitado *(Pendiente)* |
+| **Menú Principal (Hub)** | ✅ Control Total | ✅ Acceso Administrativo | ✅ Acceso Operativo |
+| **Selección de Sucursal** | ✅ Ver todas las sucursales | ✅ Ver todas las sucursales | ✅ Ver sucursales asignadas |
+| **Gestión de Stock** | ✅ Lectura y Edición de Umbrales | ✅ Lectura y Edición de Umbrales | ✅ Consulta de existencias |
+| **Carga de Producto (Catálogo)** | ✅ Alta, Edición y Baja Lógica | ✅ Alta, Edición y Baja Lógica | ⚠️ Solo lectura / Deshabilitado |
+| **Movimientos de Stock** | ✅ Autorización y Traslado | ✅ Autorización y Traslado | ✅ Registro de traslados |
+| **Crear Usuarios Administradores** | ✅ **Habilitado (Control Total)** | 🚫 **Bloqueado (HTTP 403)** | 🚫 **Bloqueado (HTTP 403)** |
+| **Aprobar Admin Pendientes** | ✅ **Habilitado** | 🚫 **Bloqueado (HTTP 403)** | 🚫 **Bloqueado (HTTP 403)** |
+| **Aprobar Empleados Pendientes** | ✅ **Habilitado** | ✅ **Habilitado** | 🚫 **Bloqueado (HTTP 403)** |
+| **Editar Perfiles de Administradores** | ✅ **Habilitado** | 🚫 **Bloqueado (HTTP 403)** | 🚫 **Bloqueado (HTTP 403)** |
+| **Editar Perfiles de Empleados** | ✅ **Habilitado** | ✅ **Habilitado** | 🚫 **Solo su propio perfil** |
+| **Contacto / Soporte & Perfil** | ✅ Habilitado | ✅ Habilitado | ✅ Habilitado |
 
 ---
 
