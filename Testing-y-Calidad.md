@@ -249,16 +249,21 @@ Utilice esta plantilla para reportar errores en GitHub Issues:
 ## 🔬 8. Informe Consolidado de Calidad, Pruebas Automatizadas y Matriz de Bugs (lib/ + issues.md)
 
 ### 🧪 8.1 Cobertura de Pruebas Unitarias Android (`app/src/test/`)
-En el cliente Android nativo se implementó la suite automatizada `ValidadoresTest.java` (desarrollada en ramas `feature/aylen_bartolino_luna-TK60` y `TK60-AAA`, integradas mediante PRs #213 y #226):
-- **Patrón de Diseño:** Arrange-Act-Assert (AAA).
-- **Casos Cobertura Unitarios:**
-  - `validarEmail_formatoCorrecto_retornaTrue()`
-  - `validarEmail_formatoIncorrecto_retornaFalse()`
-  - `validarPassword_cumpleRequisitos_retornaTrue()` (mínimo 9 caracteres, mayúscula, número y especial).
-  - `validarPassword_muyCorta_retornaFalse()`
-  - `validarEdad_mayor18_retornaTrue()`
-  - `validarEdad_menor18_retornaFalse()`
-  - `validarDni_formatoValido_retornaTrue()`
+En el cliente Android nativo se implementaron dos suites unitarias principales en `app/src/test/java/com/ispc/todostock/`:
+1. **`ValidadoresTest.java` (TK60 - PR #213, PR #226, PR #267):**
+   - **Patrón de Diseño:** Arrange-Act-Assert (AAA).
+   - **Casos de Prueba:** Formato de email, fortaleza de contraseña (mínimo 9 caracteres, mayúscula, número y especial), edad mínima +18 y formato de DNI.
+   - **Casos Cobertura Unitarios:**
+     - `validarEmail_formatoCorrecto_retornaTrue()`
+     - `validarEmail_formatoIncorrecto_retornaFalse()`
+     - `validarPassword_cumpleRequisitos_retornaTrue()` (mínimo 9 caracteres, mayúscula, número y especial).
+     - `validarPassword_muyCorta_retornaFalse()`
+     - `validarEdad_mayor18_retornaTrue()`
+     - `validarEdad_menor18_retornaFalse()`
+     - `validarDni_formatoValido_retornaTrue()`
+   - *Nota de Mantenimiento (PR #267):* Se eliminaron los tests de plantilla generados por defecto por Android Studio (`ExampleUnitTest.java` / `ExampleInstrumentedTest.java`) para mantener el proyecto limpio y profesional.
+2. **`StockItemTest.java` (TK61 - PR #277):**
+   - **Lógica Probada:** Evaluación del cálculo de stock bajo el umbral mínimo (`isStockBajo()`), asignación de colores de advertencia y mapeo correcto entre DTOs de API REST (`StockSucursalDto`) e instancias de modelo de UI (`StockItem`).
 
 ### 🐍 8.2 Cobertura de Pruebas Backend Django REST (`lib/Backend/`)
 El submódulo backend en `lib/` cuenta con suites automatizadas integradas en el pipeline de GitHub Actions (`.github/workflows/django-tests.yml`):

@@ -238,6 +238,8 @@
 | **#TK107**| Guion y coordinación del video demo grupal | 1 | Sprint 2 | Guion Demo |
 | **#TK108**| Commit en `main` con el backlog y plantillas de Issues/PR | 1 | Sprint 2 | Repositorio |
 | **#TK111**| Guía de Aclaraciones para Evaluación Docente | 1 | Sprint 2 | `GUÍA-DOCENTE.md` |
+| **#TK113**| Pantallas intermedias Hub de Stock (`MenuStockActivity`) y Movimientos (`MenuMovimientosActivity`) | 2 | Sprint 2 | `feature/miguel_flores-TK113` (PR #276) |
+| **#TK114**| Reorganización del Menú Principal con distribución vertical limpia y sin numeración | 1 | Sprint 2 | `feature/miguel_flores-TK114` (PR #275) |
 
 ---
 

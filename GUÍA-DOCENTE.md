@@ -172,3 +172,10 @@ Contrastando el código fuente con el registro de Issues:
 - **Bugs de Registro (#167, #168, #169):** Resueltos mediante PRs #171, #173, #223 incorporando la validación en cliente `Validadores.java` y manejando respuestas HTTP 400/409 del backend.
 - **Bug de Traslados (#183 - TC-MOV-007):** Resuelto en PR #185 corrigiendo la validación de stock disponible antes del envío de la petición `POST /api/inventario/movimientos/`.
 - **Pipeline CI/CD Backend (`.github/workflows/django-tests.yml`):** Ejecutado en Python 3.12 con MySQL 8.0, validando la suite de 729 líneas en `Backend/usuarios/tests.py` y 226 líneas en `Backend/inventario/test_mobile_api.py`.
+
+---
+
+### 🎨 8.4 Reestructuración de Navegación UX y Suites de Test Nativas (PRs #267, #275, #276, #277)
+- **Pantallas Intermedias / Hubs Operativos (TK113 - PR #276):** Implementación de `MenuStockActivity` y `MenuMovimientosActivity` para desacoplar el menú principal y ofrecer accesos directos estructurados.
+- **Reorganización del Menú Principal (TK114 - PR #275):** Rediseño vertical sin numeración estática en botones, con encabezado accesible "Bienvenido/a".
+- **Refuerzo de Testing Unitario Android (TK60 / TK61 - PR #267, PR #277):** Incorporación de `StockItemTest.java` para validaciones de stock bajo umbral y mappers DTO, eliminando los tests de plantilla genéricos de Android Studio.

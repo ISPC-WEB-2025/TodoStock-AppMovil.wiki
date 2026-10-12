@@ -16,13 +16,13 @@ La aplicación móvil **TodoStock** implementa un modelo de navegación explíci
 2. **Ciclo de Autenticación (`LoginActivity` ↔ `RegistroActivity`):**
    - El usuario inicia sesión autenticándose contra la API REST (`POST /api/usuarios/login/`). Si la credencial es correcta, se almacena el token JWT de forma segura a través de `SesionManager` (`SharedPreferences`) y se redirige a `MenuPrincipalActivity`.
    - Si el usuario no posee cuenta, accede a `RegistroActivity` (`POST /api/usuarios/registro/`). Al completar el registro con éxito, una ventana de diálogo confirma el alta y retorna a `LoginActivity`.
-3. **Hub Central de Operaciones (`MenuPrincipalActivity`):**
-   - Actúa como panel principal. Muestra la sesión activa, nombre de usuario y rol.
-   - Distribuye la navegación hacia las 6 sub-pantallas del sistema:
+3. **Hub Central de Operaciones (`MenuPrincipalActivity` - #TK114):**
+   - Actúa como panel principal reorganizado con distribución vertical limpia y sin numeración estática. Muestra la sesión activa con encabezado accesible "Bienvenido/a", nombre de usuario y rol.
+   - Distribuye la navegación hacia las pantallas operativas directas e intermedias:
      - 🏢 **Selección de Sucursal** (`SeleccionSucursalActivity`)
-     - 📦 **Gestión de Inventario / Stock** (`GestionStockActivity`)
+     - 📦 **Hub de Gestión de Stock** (`MenuStockActivity` - #TK113) ➔ `GestionStockActivity`
      - ➕ **Carga de Producto** (`CargaProductoActivity`)
-     - 🔄 **Movimientos entre Sucursales** (`MovimientosActivity`)
+     - 🔄 **Hub de Movimientos de Stock** (`MenuMovimientosActivity` - #TK113) ➔ `MovimientosActivity`
      - ✉️ **Contacto / Soporte** (`ContactoActivity`)
      - 👤 **Perfil de Usuario** (`PerfilActivity`)
 4. **Cierre de Sesión:** El botón "Cerrar sesión" destruye los tokens JWT en `SesionManager`, redirige a `LoginActivity` y limpia el back-stack mediante `finish()`.
@@ -43,15 +43,17 @@ graph TD
     Registro -- "Click 'Ver Términos'" --> TyC[Diálogo / Pantalla<br/>Términos y Condiciones]
 
     %% Flujo de Inicio de Sesión Exitoso
-    Login -- "Auth Exitosa 200 OK<br/>(Guarda JWT en SesionManager + finish)" --> Menu[MenuPrincipalActivity<br/>Hub Principal de Navegación]
+    Login -- "Auth Exitosa 200 OK<br/>(Guarda JWT en SesionManager + finish)" --> Menu[MenuPrincipalActivity<br/>Hub Principal de Navegación - TK114]
 
-    %% Sub-pantallas desde el Menú Principal
-    Menu -- "1. Click 'Sucursales'" --> Sucursales[SeleccionSucursalActivity<br/>Lista de Sucursales]
-    Menu -- "2. Click 'Stock'" --> Stock[GestionStockActivity<br/>Inventario por Sucursal]
-    Menu -- "3. Click 'Carga Producto'" --> CargaProd[CargaProductoActivity<br/>Alta en Catálogo]
-    Menu -- "4. Click 'Movimientos'" --> Movimientos[MovimientosActivity<br/>Traslado de Stock]
-    Menu -- "5. Click 'Contacto'" --> Contacto[ContactoActivity<br/>Formulario de Soporte]
-    Menu -- "6. Click 'Perfil'" --> Perfil[PerfilActivity<br/>Datos del Usuario]
+    %% Sub-pantallas y Hubs desde el Menú Principal
+    Menu -- "Click 'Sucursales'" --> Sucursales[SeleccionSucursalActivity<br/>Lista de Sucursales]
+    Menu -- "Click 'Gestión de Stock'" --> StockHub[MenuStockActivity<br/>Hub de Stock - TK113]
+    StockHub -- "Ver Inventario" --> Stock[GestionStockActivity<br/>Inventario por Sucursal]
+    Menu -- "Click 'Carga Producto'" --> CargaProd[CargaProductoActivity<br/>Alta en Catálogo]
+    Menu -- "Click 'Movimientos'" --> MovHub[MenuMovimientosActivity<br/>Hub de Movimientos - TK113]
+    MovHub -- "Registrar Traslado" --> Movimientos[MovimientosActivity<br/>Traslado de Stock]
+    Menu -- "Click 'Contacto'" --> Contacto[ContactoActivity<br/>Formulario de Soporte]
+    Menu -- "Click 'Perfil'" --> Perfil[PerfilActivity<br/>Datos del Usuario]
 
     %% Navegación Interna entre Sucursal y Stock
     Sucursales -- "Selecciona Sucursal<br/>(Intent: sucursal_id)" --> Stock
@@ -61,11 +63,13 @@ graph TD
 
     %% Botones de Retorno (Back Navigation)
     Sucursales -. "Toolbar Back (finish)" .-> Menu
-    Stock -. "Toolbar Back (finish)" .-> Menu
-    CargaProd -. "Toolbar Back (finish)" .-> Menu
-    Movimientos -. "Toolbar Back (finish)" .-> Menu
-    Contacto -. "Toolbar Back (finish)" .-> Menu
-    Perfil -. "Toolbar Back (finish)" .-> Menu
+    StockHub -. "Toolbar Back" .-> Menu
+    Stock -. "Toolbar Back" .-> StockHub
+    CargaProd -. "Toolbar Back" .-> Menu
+    MovHub -. "Toolbar Back" .-> Menu
+    Movimientos -. "Toolbar Back" .-> MovHub
+    Contacto -. "Toolbar Back" .-> Menu
+    Perfil -. "Toolbar Back" .-> Menu
 
     %% Estilos de Nodos
     classDef inicio fill:#1e293b,stroke:#475569,stroke-width:2px,color:#fff;
@@ -75,7 +79,7 @@ graph TD
 
     class START,Splash inicio;
     class Login,Registro,TyC auth;
-    class Menu hub;
+    class Menu,StockHub,MovHub hub;
     class Sucursales,Stock,CargaProd,Movimientos,Contacto,Perfil subpantalla;
 ```
 

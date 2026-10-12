@@ -95,6 +95,8 @@
 | **8** | `MovimientosActivity` | Sprint 1 / 2 | Traslado de Stock / US05 | ✅ Capturada y Documentada |
 | **9** | `ContactoActivity` | Sprint 1 / 2 | Soporte e Incidencias / US06 | ✅ Capturada y Documentada |
 | **10**| `PerfilActivity` | Sprint 2 | Perfil de Usuario | ✅ Capturada y Documentada |
+| **11**| `MenuStockActivity` | Sprint 2 | Hub Intermedio de Gestión de Stock (#TK113) | ✅ Documentada (PR #276) |
+| **12**| `MenuMovimientosActivity` | Sprint 2 | Hub Intermedio de Movimientos (#TK113) | ✅ Documentada (PR #276) |
 
 ---
 
