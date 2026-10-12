@@ -205,7 +205,7 @@
 | **#TK62** | `[AUT-UNIT-03]` Tests unitarios de repositorios | 2 | Sprint 2 | Tests Unitarios |
 | **#TK63** | `[AUT-UNIT-04]` Tests unitarios de token, sesión y `AuthInterceptor` | 2 | Sprint 2 | Tests Unitarios |
 | **#TK80..89**| Plan de Pruebas, ejecución de casos de prueba y planilla de trazabilidad | 10 | Sprint 2 | `Testing-y-Calidad.md` |
-| **#TK96** | Informe de Accesibilidad y auditoría visual de la app | 1 | Sprint 2 | Informe Wiki |
+| **#TK96** | Informe de Accesibilidad y auditoría visual de la app | 1 | Sprint 2 | `Accesibilidad.md` |
 | **#TK110**| Casos de prueba de API y reporte de bugs del endpoint de registro | 1 | Sprint 2 | Reporte Bugs |
 
 ---

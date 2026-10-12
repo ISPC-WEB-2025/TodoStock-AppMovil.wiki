@@ -26,6 +26,7 @@ Este espacio contiene la documentación técnica, legal y de gestión del proyec
 7.  [Protección de Datos y Legislación](Proteccion-de-Datos.md): Términos y Condiciones, Política de Privacidad (Ley 25.326) y Botón de Arrepentimiento.
 8.  [Anexo II - IEEE830](Anexos.md): Capturas de pantalla, diagramas y evidencias de UI.
 9.  [Diagrama de Navegabilidad](Diagrama-Navegabilidad.md): Flujo entre Activities, mapa de navegación por roles (**Administrador** / **Empleado**) y matriz de Intents.
+10. [Accesibilidad Mobile y Normativa](Accesibilidad.md): Estándares internacionales (WCAG 2.2 / EN 301 549), normativa nacional de Argentina (Disposición ONTI 6/2019, Ley 26.653, Ley 26.378) y auditoría técnica de componentes TalkBack y Touch Targets (#TK75..#TK79, #TK96).
 
 ---
 

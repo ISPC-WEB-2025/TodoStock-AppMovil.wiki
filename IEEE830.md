@@ -489,7 +489,7 @@ Se proporcionará:
 | **TK62** | `[AUT-UNIT-03]` Tests unitarios de repositorios. | Aylén Bartolino | Sprint 2 | 2 | Media | Tests unitarios |
 | **TK63** | `[AUT-UNIT-04]` Tests unitarios de token, sesión y `AuthInterceptor`. | Aylén Bartolino | Sprint 2 | 2 | Media | Tests unitarios |
 | **TK80..89**| Plan de Pruebas, ejecución de casos TC-L, TC-STK, TC-MOV, TC-REG, TC-CP, TC-C y planilla. | Octavio Arnaudo | Sprint 2 | 10 | Alta | `Testing-y-Calidad.md` |
-| **TK96** | Informe de Accesibilidad y auditoría visual de la app. | Octavio Arnaudo | Sprint 2 | 1 | Media | Informe Wiki |
+| **TK96** | Informe de Accesibilidad y auditoría visual de la app. | Octavio Arnaudo | Sprint 2 | 1 | Media | `Accesibilidad.md` |
 | **TK110**| Casos de prueba de API y reporte de bugs del endpoint de registro. | Octavio Arnaudo | Sprint 2 | 2 | Media | Reporte Bugs |
 
 ---
