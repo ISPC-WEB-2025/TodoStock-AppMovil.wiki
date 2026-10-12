@@ -4,6 +4,7 @@
 *   **Total Story Points (SP) Acumulados:** 142 SP (Sprint 0: 5 SP | Sprint 1: 31 SP | Sprint 2: 106 SP)
 *   **Modelo de Branching:** `feature/[Nombre]-TK[Número]`
 *   **Roles del Sistema:** Administrador (ABM total y configuración) / Empleado (Operaciones de inventario y movimientos)
+*   **Roadmap Interactivo (GitHub Pages):** [https://ispc-web-2025.github.io/TodoStock-Mobile-RoadMap/](https://ispc-web-2025.github.io/TodoStock-Mobile-RoadMap/) *(Username: `CodeLab` \| Password: `RoadMap-2026-Mobile`)*
 
 ---
 

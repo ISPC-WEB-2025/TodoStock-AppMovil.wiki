@@ -16,15 +16,22 @@ Para facilitar la corrección y prueba del sistema en sus distintas capas (Web, 
 | **Backend REST API (Django 6)** | Alwaysdata | [https://todostock.alwaysdata.net/api/](https://todostock.alwaysdata.net/api/) | [TodoStock Repo](https://github.com/ISPC-WEB-2025/TodoStock) |
 | **Panel de Administración Django** | Alwaysdata | [https://todostock.alwaysdata.net/admin/](https://todostock.alwaysdata.net/admin/) | [TodoStock Repo](https://github.com/ISPC-WEB-2025/TodoStock) |
 | **Aplicación Móvil (Android Java)** | Google Play / APK | Android App Native | [TodoStock-AppMovil Repo](https://github.com/ISPC-WEB-2025/TodoStock-AppMovil) |
+| **Roadmap Interactivo del Proyecto** | GitHub Pages | [https://ispc-web-2025.github.io/TodoStock-Mobile-RoadMap/](https://ispc-web-2025.github.io/TodoStock-Mobile-RoadMap/) | [TodoStock-AppMovil Repo](https://github.com/ISPC-WEB-2025/TodoStock-AppMovil) |
 
 ### 🔐 Credenciales Demo (Desarrollo y Producción)
 
-Para la evaluación del sistema completo se provee la cuenta principal de SuperAdministrador:
+Para la evaluación del sistema completo se proveen las credenciales de acceso:
 
-* **Email / Usuario:** `admin@codelab.com`
-* **Contraseña:** `AdminPassword123!`
-* **Rol:** `ADMINISTRADOR` (`is_superuser=True`, `is_staff=True`)
-* **Permisos:** Acceso completo a la API, Panel Django Admin, Dashboard Web y la Aplicación Móvil Android.
+* **Cuenta Principal SuperAdministrador (API / Django Admin / App / Web):**
+  * **Email / Usuario:** `admin@codelab.com`
+  * **Contraseña:** `AdminPassword123!`
+  * **Rol:** `ADMINISTRADOR` (`is_superuser=True`, `is_staff=True`)
+  * **Permisos:** Acceso completo a la API, Panel Django Admin, Dashboard Web y la Aplicación Móvil Android.
+
+* **Acceso al Roadmap Interactivo (GitHub Pages):**
+  * **URL:** [https://ispc-web-2025.github.io/TodoStock-Mobile-RoadMap/](https://ispc-web-2025.github.io/TodoStock-Mobile-RoadMap/)
+  * **Usuario / Username:** `CodeLab`
+  * **Contraseña / Password:** `RoadMap-2026-Mobile`
 
 ---
 

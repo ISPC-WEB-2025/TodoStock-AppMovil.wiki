@@ -31,7 +31,8 @@ Este espacio contiene la documentación técnica, legal y de gestión del proyec
 ---
 
 ## 📂 Repositorio Abierto de Evidencias y Bitácora (Acceso Docente)
-👉 **[Acceso Abierto a la Carpeta de Evidencias en Google Drive](https://drive.google.com/drive/folders/1NjZSN8N1NKoZHLnUN2Um1jtA62Ap6t2b)**
+👉 **[Acceso Abierto a la Carpeta de Evidencias en Google Drive](https://drive.google.com/drive/folders/1NjZSN8N1NKoZHLnUN2Um1jtA62Ap6t2b)**  
+👉 🗺️ **[Roadmap Interactivo del Proyecto en GitHub Pages](https://ispc-web-2025.github.io/TodoStock-Mobile-RoadMap/)** *(Acceso protegido — Username: `CodeLab` \| Password: `RoadMap-2026-Mobile`)*
 
 ---
 
