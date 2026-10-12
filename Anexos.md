@@ -16,7 +16,7 @@
 
 | Splash Activity | Login Activity |
 | :---: | :---: |
-| <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/09/screenshot_20260915_splash.png" alt="Splash Activity" width="320"> | <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/09/screenshot_20260915_login.png" alt="Login Activity" width="320"> |
+| <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/09/screenshot_20260915_splash.png" alt="Splash Activity" width="320"> | <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_login.png" alt="Login Activity" width="320"> |
 
 ---
 
@@ -26,7 +26,7 @@
 
 | Menú Principal | Selección de Sucursal |
 | :---: | :---: |
-| <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/09/screenshot_20260915_menu.png" alt="Menu Principal" width="320"> | <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/09/screenshot_20260915_sucursales.png" alt="Sucursales" width="320"> |
+| <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_menu.png" alt="Menu Principal" width="320"> | <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_sucursales.png" alt="Sucursales" width="320"> |
 
 ---
 
@@ -34,31 +34,31 @@
 * **GestionStockActivity:** Tarjetas de catálogo de productos con filtrado por sucursal, cálculo de existencia y alerta resaltada por stock mínimo.
 * **MovimientosActivity:** Formulario de transferencias de inventario entre sucursales origen y destino con validación de stock disponible.
 
-| Gestión de Stock | Movimientos de Stock |
-| :---: | :---: |
-| <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/09/screenshot_20260915_stock.png" alt="Inventario" width="320"> | <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/09/screenshot_20260915_movimientos.png" alt="Movimientos" width="320"> |
+| Gestión de Stock | Movimientos de Stock | Detalle de Movimiento |
+| :---: | :---: | :---: |
+| <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_stock.png" alt="Inventario" width="320"> | <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_movimientos.png" alt="Movimientos" width="320"> | <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_movimiento.png" alt="Detalle Movimiento" width="320"> |
 
 ---
 
 ### 🔹 Sprint 2 — Pantallas Nuevas del Incremento (#TK102)
 
-#### 4. Formulario de Registro de Usuarios (RegistroActivity - #TK34)
-* **RegistroActivity:** Permite la creación de nuevas cuentas completando Nombre, Email, DNI, Fecha de Nacimiento, Contraseña y Aceptación explícita de Términos y Condiciones.
-* **Validación en Tiempo Real:** Controla formatos de DNI, requisitos de fortaleza de clave y términos aceptados antes de enviar la petición `POST /api/usuarios/registro/`.
+#### 4. Formulario de Registro de Usuarios (RegistroActivity - #TK34) y Términos (#TK52)
+* **RegistroActivity:** Permite la creación de nuevas cuentas completando Nombre, Email, DNI, Fecha de Nacimiento (entrada directa por teclado con máscara), Contraseña y Aceptación explícita de Términos y Condiciones.
+* **TerminosActivity:** Presenta el marco normativo de privacidad y la opción de arrepentimiento/baja de cuenta (Ley 25.326).
 
-| Registro Activity (Formulario) | Términos & Condiciones (Diálogo) |
+| Registro Activity (Formulario) | Términos & Condiciones (Pantalla) |
 | :---: | :---: |
-| <img src="Screenshot_20260915_login.png" alt="Registro Formulario" width="320"><br/>*(RegistroActivity - TK34)* | <img src="Screenshot_20260915_splash.png" alt="Terminos y Condiciones" width="320"><br/>*(Diálogo T&C - Ley 25.326)* |
+| <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_signup.png" alt="Registro Formulario" width="320"><br/>*(RegistroActivity - TK34)* | <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_terms.png" alt="Terminos y Condiciones" width="320"><br/>*(TerminosActivity - Ley 25.326)* |
 
 ---
 
-#### 5. Carga y Alta de Productos en Catálogo (CargaProductoActivity - #TK21/#TK22/#TK23)
-* **CargaProductoActivity:** Formulario administrativo para dar de alta nuevos artículos en el sistema completando Nombre, Descripción, Precio de Venta y Código SKU.
-* **Integración API REST:** Valida campos vacíos y realiza la petición HTTP `POST /api/inventario/productos/` para impacto en el servidor central Django.
+#### 5. Carga de Producto (CargaProductoActivity - #TK21/#TK22/#TK23) y Detalle (#TK38/#TK39)
+* **CargaProductoActivity:** Formulario administrativo para dar de alta nuevos artículos en el sistema completando Nombre, Descripción, Categoría, Precio de Venta y Código SKU.
+* **Detalle de Producto:** Vista de detalle y consulta de información de un artículo específico en catálogo.
 
-| Carga de Producto (Formulario) |
-| :---: |
-| <img src="Screenshot_20260915_stock.png" alt="Carga de Producto" width="320"><br/>*(CargaProductoActivity - TK21/22/23)* |
+| Carga de Producto (Formulario) | Detalle de Producto |
+| :---: | :---: |
+| <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_gestion.png" alt="Carga de Producto" width="320"><br/>*(CargaProductoActivity - TK21/22/23)* | <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_producto.png" alt="Detalle de Producto" width="320"><br/>*(Detalle de Producto)* |
 
 ---
 
@@ -68,16 +68,28 @@
 
 | Formulario de Contacto y Soporte |
 | :---: |
-| <img src="Screenshot_20260915_menu.png" alt="Contacto Activity" width="320"><br/>*(ContactoActivity - TK18/19/42)* |
+| <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_contact.png" alt="Contacto Activity" width="320"><br/>*(ContactoActivity - TK18/19/42)* |
 
 ---
 
-#### 7. Perfil de Usuario y Datos de Sesión (PerfilActivity)
-* **PerfilActivity:** Muestra el perfil del usuario autenticado, su rol en el sistema (`Administrador` o `Empleado`) y opciones de configuración de la cuenta.
+#### 7. Perfil de Usuario (PerfilActivity) y Gestión de Credenciales (EditarPerfilActivity - #TK94/#TK95)
+* **PerfilActivity:** Muestra el perfil del usuario autenticado, su rol en el sistema (`SuperAdmin`, `Administrador` o `Empleado`) y opciones de configuración de la cuenta.
+* **EditarPerfilActivity / Credenciales:** Permite la actualización de datos personales, cambio de contraseña y gestión de credenciales.
 
-| Perfil de Usuario |
-| :---: |
-| <img src="Screenshot_20260915_login.png" alt="Perfil Activity" width="320"><br/>*(PerfilActivity)* |
+| Perfil de Usuario | Gestión de Credenciales / Clave |
+| :---: | :---: |
+| <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_profile.png" alt="Perfil Activity" width="320"><br/>*(PerfilActivity)* | <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_credenciales.png" alt="Gestión de Credenciales" width="320"><br/>*(Editar Perfil / Clave)* |
+
+---
+
+#### 8. Administración de Usuarios (#TK36) y Registros Pendientes (#TK109)
+* **Administración y Listado de Usuarios:** Panel administrativo para listar, modificar rol y gestionar cuentas de empleados y administradores.
+* **Cargar Usuario:** Formulario de alta y edición de datos de usuario desde la administración.
+* **Aprobación de Usuarios Pendientes:** Pantalla de revisión y aprobación de registros pendientes según la jerarquía de roles (SuperAdmin aprueba Admins; Admin aprueba Empleados).
+
+| Listado de Usuarios | Cargar Usuario (Formulario) | Registros Pendientes |
+| :---: | :---: | :---: |
+| <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_usuarios.png" alt="Listado Usuarios" width="320"><br/>*(Gestión de Usuarios)* | <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_usuario.png" alt="Cargar Usuario" width="320"><br/>*(Formulario Cargar Usuario)* | <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_pendientes.png" alt="Registros Pendientes" width="320"><br/>*(Aprobación de Cuentas)* |
 
 ---
 
