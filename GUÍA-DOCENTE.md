@@ -118,6 +118,8 @@ En la carpeta [`Docs/`](https://github.com/ISPC-WEB-2025/TodoStock/tree/main/Doc
    * **ADR-0006**: Arquitectura de consumo de backend desde App Mobile.
    * **ADR-0007**: Unificación operativa de roles Vendedor/Depósito en `es_empleado`.
    * **ADR-0008**: Blindaje de jerarquía administrativa y SuperAdmin.
+   * **ADR-0009**: Modelo de log de auditoría desacoplado.
+   * **ADR-0010**: Baja lógica de productos (`activo = False`) preservando trazabilidad.
 3. 🚀 **Guías de Despliegue y Pruebas**:
    * [DEPLOY_ALWAYSDATA.md](https://github.com/ISPC-WEB-2025/TodoStock/blob/main/Docs/DEPLOY_ALWAYSDATA.md) & [GUIA_DESPLIEGUE_DJANGO_ALWAYSDATA.md](https://github.com/ISPC-WEB-2025/TodoStock/blob/main/Docs/GUIA_DESPLIEGUE_DJANGO_ALWAYSDATA.md): Configuración de WSGI, MySQL y variables de entorno en servidor Alwaysdata.
    * [DEPLOY_VERCEL.md](https://github.com/ISPC-WEB-2025/TodoStock/blob/main/Docs/DEPLOY_VERCEL.md): Despliegue continuo del Frontend Web en Vercel.
@@ -146,12 +148,12 @@ A partir del análisis del `Docs/API_MOBILE.md` y `Backend/` en contraste con lo
 | Módulo / Feature | Endpoint Backend Django (`Backend/`)    | Verbo HTTP | Servicio Android / DTOs | PR Integración |
 | :--- |:----------------------------------------| :---: | :--- | :--- |
 | **Autenticación JWT** | `/api/usuarios/login/`                  | `POST` | `AuthApiService` / `LoginRequest`, `LoginResponse` | PR #49, PR #160 |
-| **Registro de Usuarios** | `/api/usuarios/registro/`               | `POST` | `AuthApiService` / `RegistroRequest`, `RegistroResponse` | PR #171, PR #173, PR #223 |
+| **Registro de Usuarios** | `/api/usuarios/registro/`               | `POST` | `AuthApiService` / `RegistroRequest`, `RegistroResponse` | PR #171, PR #173, PR #223, PR #283 |
 | **Datos de Sesión / Perfil** | `/api/usuarios/me/`                     | `GET/PATCH` | `PerfilApiService` / `PerfilResponse`, `PerfilUpdateRequest` | PR #180 |
 | **Baja de Cuenta (Desactivar)**| `/api/usuarios/desactivar/`             | `POST` | `PerfilApiService` / `BajaRequest` | PR #195 |
 | **Listado de Sucursales** | `/api/inventario/sucursales/`           | `GET` | `InventarioApiService` / `SucursalDto` | PR #185 |
 | **Stock por Sucursal** | `/api/inventario/productos/{id}/stock/` | `GET` | `InventarioApiService` / `StockItemResponse` | PR #216, PR #220 |
-| **Alta de Producto (Admin)** | `/api/inventario/productos/`            | `POST` | `InventarioApiService` / `ProductoCreateDto` | PR #197 |
+| **Alta de Producto (Admin)** | `/api/inventario/productos/`            | `POST` | `InventarioApiService` / `ProductoCreateDto` | PR #197, PR #287 |
 | **Movimiento Atómico Stock** | `/api/inventario/movimientos/`          | `POST` | `InventarioApiService` / `MovimientoRequest` | PR #185 (ADR-0002) |
 | **Contacto y Soporte** | `/api/contacto/`                        | `POST` | `ContactoApiService` / `ContactoRequest` | PR #192 |
 
@@ -164,18 +166,21 @@ A partir del análisis del `Docs/API_MOBILE.md` y `Backend/` en contraste con lo
 4. **ADR-0007 (Unificación Operativa `es_empleado`):** La app evalúa la propiedad calculada `@property es_empleado` expuesta en `/api/usuarios/me/` para habilitar el panel operativo único.
 5. **ADR-0008 (Blindaje Jerárquico Admin/SuperAdmin):** Reflejado en las insignias de perfil de `PerfilActivity` y restricción de endpoints administrativos (`HTTP 403 Forbidden`).
 6. **ADR-0009 (Modelo LogAuditoria):** Cada acción crítica (baja de cuenta, registro, movimiento) se registra de forma desacoplada en la tabla `LogAuditoria` en MySQL.
+7. **ADR-0010 (Baja Lógica de Productos):** Eliminación lógica (`activo = False`) preservando el historial de transacciones en la base de datos MySQL.
 
 ---
 
 ### 🐛 8.3 Reporte de Defectos Corregidos y Calidad CI/CD
 Contrastando el código fuente con el registro de Issues:
-- **Bugs de Registro (#167, #168, #169):** Resueltos mediante PRs #171, #173, #223 incorporando la validación en cliente `Validadores.java` y manejando respuestas HTTP 400/409 del backend.
+- **Bugs de Registro (#167, #168, #169, #281):** Resueltos mediante PRs #171, #173, #223, #283 incorporando la validación en cliente `Validadores.java`, el ingreso directo por teclado con máscara en `RegistroActivity` y manejando respuestas HTTP 400/409 del backend.
 - **Bug de Traslados (#183 - TC-MOV-007):** Resuelto en PR #185 corrigiendo la validación de stock disponible antes del envío de la petición `POST /api/inventario/movimientos/`.
 - **Pipeline CI/CD Backend (`.github/workflows/django-tests.yml`):** Ejecutado en Python 3.12 con MySQL 8.0, validando la suite de 729 líneas en `Backend/usuarios/tests.py` y 226 líneas en `Backend/inventario/test_mobile_api.py`.
 
 ---
 
-### 🎨 8.4 Reestructuración de Navegación UX y Suites de Test Nativas (PRs #267, #275, #276, #277)
+### 🎨 8.4 Reestructuración de Navegación UX, Funciones de Alta y Test Nativos (PRs #267, #275, #276, #277, #283, #287)
+- **Alta de Producto con Categoría (TK23 - PR #287):** Selección e integración de categoría de producto enviada a la API REST en `CargaProductoActivity`.
+- **Ingreso Directo de Fecha por Teclado (Fix #281 - PR #283):** Eliminación del DatePickerDialog en `RegistroActivity` permitiendo la entrada directa por teclado con validación de máscara `DD/MM/AAAA`.
 - **Pantallas Intermedias / Hubs Operativos (TK113 - PR #276):** Implementación de `MenuStockActivity` y `MenuMovimientosActivity` para desacoplar el menú principal y ofrecer accesos directos estructurados.
 - **Reorganización del Menú Principal (TK114 - PR #275):** Rediseño vertical sin numeración estática en botones, con encabezado accesible "Bienvenido/a".
 - **Refuerzo de Testing Unitario Android (TK60 / TK61 - PR #267, PR #277):** Incorporación de `StockItemTest.java` para validaciones de stock bajo umbral y mappers DTO, eliminando los tests de plantilla genéricos de Android Studio.
