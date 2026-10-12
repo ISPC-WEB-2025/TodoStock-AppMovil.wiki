@@ -513,7 +513,7 @@ Se proporcionará:
 | **TK99** | Gestión de reporte y seguimiento de bugs. | Octavio Arnaudo | Sprint 2 | 1 | Media | GitHub Issues |
 | **TK100**| Registro de las 4 ceremonias del Sprint 2 en la Wiki. | Octavio Arnaudo | Sprint 2 | 2 | Alta | `Ceremonias-Scrum.md` |
 | **TK101**| IEEE830 actualizado con los requerimientos del Sprint 2. | Octavio Arnaudo | Sprint 2 | 1 | Alta | `IEEE830.md` |
-| **TK102**| Diagrama de navegabilidad y Anexo II con capturas nuevas. | Octavio Arnaudo | Sprint 2 | 2 | Alta | `Diagrama-Navegabilidad.md` |
+| **TK102**| Diagrama de navegabilidad y Anexo II con capturas nuevas. | Octavio Arnaudo | Sprint 2 | 2 | Alta | `Navegabilidad.md` |
 | **TK103**| Wiki: avances individuales, de equipo y enlaces externos. | Octavio Arnaudo | Sprint 2 | 1 | Media | Wiki Home |
 | **TK104**| Product Backlog de la Wiki alineado con el backlog general. | Octavio Arnaudo | Sprint 2 | 1 | Alta | `Product-Backlog.md` |
 | **TK106**| README del repositorio actualizado. | Octavio Arnaudo | Sprint 2 | 1 | Alta | `README.md` |
