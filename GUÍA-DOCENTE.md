@@ -163,6 +163,7 @@ A partir del análisis del `Docs/API_MOBILE.md` y `Backend/` en contraste con lo
 | **Listado de Sucursales** | `/api/inventario/sucursales/`           | `GET` | `InventarioApiService` / `SucursalDto` | PR #185 |
 | **Stock por Sucursal** | `/api/inventario/productos/{id}/stock/` | `GET` | `InventarioApiService` / `StockItemResponse` | PR #216, PR #220 |
 | **Alta de Producto (Admin)** | `/api/inventario/productos/`            | `POST` | `InventarioApiService` / `ProductoCreateDto` | PR #197, PR #287 |
+| **Catálogo y Edición (Admin)**| `/api/inventario/productos/` / `{id}/` | `GET/PATCH` | `InventarioApiService` / `ProductoDto` | PR #296 (TK39 / ADR-0010) |
 | **Movimiento Atómico Stock** | `/api/inventario/movimientos/`          | `POST` | `InventarioApiService` / `MovimientoRequest` | PR #185 (ADR-0002) |
 | **Contacto y Soporte** | `/api/contacto/`                        | `POST` | `ContactoApiService` / `ContactoRequest` | PR #192 |
 
@@ -187,7 +188,8 @@ Contrastando el código fuente con el registro de Issues:
 
 ---
 
-### 🎨 8.4 Reestructuración UX, Adaptabilidad, Aprobaciones y Testing Automatizado (PRs #267, #275..#295)
+### 🎨 8.4 Reestructuración UX, Adaptabilidad, Aprobaciones y Testing Automatizado (PRs #267, #275..#296)
+- **Listado, Búsqueda, Edición y Baja Lógica de Productos (TK39 - PR #296):** Módulo de catálogo completo con precarga en `CargaProductoActivity` (`EXTRA_ID_PRODUCTO`), actualización parcial `PATCH` e inhabilitación lógica (`activo = False` - ADR-0010).
 - **Testing de Manejo de Errores HTTP 500 con MockWebServer (TK65 - PR #295):** Implementación de `AuthRepositoryTest.java` para verificar la captura y notificación de fallos de servidor e inestabilidad de red en `ResultadoLogin`.
 - **Aprobación y Carga de Usuarios (TK109 - PR #290):** Implementación de `CargarUsuarioFragment` para la aprobación de cuentas de registro pendientes según la jerarquía RBAC (SuperAdmin aprueba Admins; Admin aprueba Empleados).
 - **Adaptabilidad a Pantalla Apaisada y Tablet (TK41 - PR #294):** Adaptación de 11 layouts XML con `ScrollView`, márgenes ajustados, centrado de botones y preservación de estado de Spinners al rotar mediante `onSaveInstanceState`.
