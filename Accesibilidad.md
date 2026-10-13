@@ -101,6 +101,8 @@ La aplicación **TodoStock Mobile** ha sido adaptada e inspeccionada respetando 
 | **`MovimientosActivity`** | WCAG 2.1.1 / Teclado | Spinners de origen y destino navegables mediante teclado físico o gestos de accesibilidad. | ✅ Aplicado |
 | **`ContactoActivity`** | WCAG 3.3.1 / Feedback | Diálogos y alertas `Toast` con anuncios en vivo para confirmación de envío de mensajes a soporte. | ✅ Aplicado |
 | **`PerfilActivity` / `TerminosActivity`** | WCAG 1.4.4 / Fuentes | Textos formateados en unidades relativas `sp` compatibles con la preferencia de tamaño de fuente del sistema Android. | ✅ Aplicado |
+| **Adaptabilidad Landscape / Tablet (#TK41 - PR #294)** | WCAG 1.3.4 / WCAG 2.1.1 | 11 layouts XML adaptados con `ScrollView`, centrado de botones, márgenes adaptables para pantalla apaisada y preservación de selección en Spinners al rotar mediante `onSaveInstanceState`. | ✅ Aplicado |
+| **Estilos de Texto y Contraste (#TK79 - PR #264/265)** | WCAG 1.4.3 / WCAG 2.4.6 | Encabezados en estilo oración, contraste unificado de texto y eliminación de redundancias de voz ("Bienvenido/a" limpio en Menú Principal). | ✅ Aplicado |
 
 ---
 
