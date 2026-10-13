@@ -17,15 +17,15 @@ Este espacio contiene la documentación técnica, legal y de gestión del proyec
 *   **Backend:** Django REST Framework API (MySQL)
 
 ## 📑 Secciones de la Wiki
-1.  [Guía de Aclaraciones Docente](GUÍA-DOCENTE.md): Orientación para la cátedra, credenciales y arquitectura.
-2.  [Product Backlog](Product-Backlog.md): Historias de Usuario, Tareas Técnicas y Estimaciones (Sprint 1 y Sprint 2).
-3.  [Gestión Scrum y Ceremonias](Ceremonias-Scrum.md): Registros de Planning, Dailies, Reviews y Retrospectivas del Sprint 1 y Sprint 2.
-4.  [Especificación IEEE830](IEEE830.md): Requerimientos funcionales y no funcionales (Usuarios, Productos, Multimedia y Legislación).
-5.  [Testing y Calidad](Testing-y-Calidad.md): Plan de pruebas, casos de uso, Espresso, MockWebServer, Accesibilidad y reporte de bugs.
-6.  [Ciberseguridad](Ciberseguridad.md): Plan de seguridad, tokens JWT y cifrado con EncryptedSharedPreferences.
-7.  [Protección de Datos y Legislación](Proteccion-de-Datos.md): Términos y Condiciones, Política de Privacidad (Ley 25.326) y Botón de Arrepentimiento.
-8.  [Anexo II - IEEE830](Anexos.md): Capturas de pantalla, diagramas y evidencias de UI.
-9.  [Diagrama de Navegabilidad](Navegabilidad.md): Flujo entre Activities, mapa de navegación por roles (**Administrador** / **Empleado**) y matriz de Intents.
+1.  [Guía de Aclaraciones Docente](GUÍA-DOCENTE): Orientación para la cátedra, credenciales y arquitectura.
+2.  [Product Backlog](Product-Backlog): Historias de Usuario, Tareas Técnicas y Estimaciones (Sprint 1 y Sprint 2).
+3.  [Gestión Scrum y Ceremonias](Ceremonias-Scrum): Registros de Planning, Dailies, Reviews y Retrospectivas del Sprint 1 y Sprint 2.
+4.  [Especificación IEEE830](IEEE830): Requerimientos funcionales y no funcionales (Usuarios, Productos, Multimedia y Legislación).
+5.  [Testing y Calidad](Testing-y-Calidad): Plan de pruebas, casos de uso, Espresso, MockWebServer, Accesibilidad y reporte de bugs.
+6.  [Ciberseguridad](Ciberseguridad): Plan de seguridad, tokens JWT y cifrado con EncryptedSharedPreferences.
+7.  [Protección de Datos y Legislación](Proteccion-de-Datos): Términos y Condiciones, Política de Privacidad (Ley 25.326) y Botón de Arrepentimiento.
+8.  [Anexo II - IEEE830](Anexos): Capturas de pantalla, diagramas y evidencias de UI.
+9.  [Diagrama de Navegabilidad](Navegabilidad): Flujo entre Activities, mapa de navegación por roles (**Administrador** / **Empleado**) y matriz de Intents.
 10. [Accesibilidad Mobile y Normativa](Accesibilidad): Estándares internacionales (WCAG 2.2 / EN 301 549), normativa nacional de Argentina (Disposición ONTI 6/2019, Ley 26.653, Ley 26.378) y auditoría técnica de componentes TalkBack y Touch Targets (#TK75..#TK79, #TK96).
 
 ---
@@ -48,7 +48,7 @@ Este espacio contiene la documentación técnica, legal y de gestión del proyec
 
 ---
 > [!TIP]
-> Para el flujo de trabajo en Git, consulte el [Product Backlog](Product-Backlog.md).
+> Para el flujo de trabajo en Git, consulte el [Product Backlog](Product-Backlog).
 
 ---
 

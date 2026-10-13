@@ -108,7 +108,7 @@ A continuación se detallan las claves (`Extras`) transmitidas en los `Intents` 
 
 ## 🔒 4. Matriz de Control de Acceso por Rol (RBAC)
 
-De acuerdo con el modelo de dominio de TodoStock ([ADR-0007](GUÍA-DOCENTE.md) / [ADR-0008](GUÍA-DOCENTE.md)), las pantallas y endpoints de la API adaptan sus funcionalidades según la jerarquía de roles:
+De acuerdo con el modelo de dominio de TodoStock ([ADR-0007](GUÍA-DOCENTE) / [ADR-0008](GUÍA-DOCENTE)), las pantallas y endpoints de la API adaptan sus funcionalidades según la jerarquía de roles:
 
 | Pantalla / Operación | SuperAdministrador (`is_superuser=True`) | Administrador Estándar (`rol=ADMINISTRADOR`) | Empleado / Vendedor (`es_empleado=True`) |
 | :--- | :---: | :---: | :---: |
@@ -130,7 +130,7 @@ De acuerdo con el modelo de dominio de TodoStock ([ADR-0007](GUÍA-DOCENTE.md) /
 
 ## 📑 5. Criterios de Aceptación Cumplidos (#TK102)
 
-- [x] **Publicación en Wiki y Anexo II:** El diagrama de navegabilidad está publicado en formato Mermaid interactivo y documentado en el [Anexo II](Anexos.md).
+- [x] **Publicación en Wiki y Anexo II:** El diagrama de navegabilidad está publicado en formato Mermaid interactivo y documentado en el [Anexo II](Anexos).
 - [x] **Coincidencia con el Comportamiento Real:** El flujo coincide al 100% con la implementación en código Java (`AndroidManifest.xml` e `Intents` explícitos de las Activities).
 - [x] **Representación de Pantallas Nuevas:** Se integraron `RegistroActivity`, `CargaProductoActivity`, `ContactoActivity` y `PerfilActivity` junto con las pantallas originales del Sprint 1.
 
@@ -148,4 +148,4 @@ De acuerdo con el modelo de dominio de TodoStock ([ADR-0007](GUÍA-DOCENTE.md) /
 - **Capa Servidor (API REST Django):** Si un cliente modificado intenta forzar una petición `POST /api/inventario/productos/` o `PATCH /api/usuarios/me/` con un token de rol inadecuado, las vistas decoradas con `@permission_classes([IsAdminUser])` en `Backend/inventario/views.py` rechazan la solicitud con `HTTP 403 Forbidden`.
 
 ---
-[Volver al Home de la Wiki](Home.md) | [Ver Anexo II (IEEE830)](Anexos.md)
+[Volver al Home de la Wiki](Home) | [Ver Anexo II (IEEE830)](Anexos)

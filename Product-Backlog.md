@@ -276,4 +276,4 @@ Cruce auditado del Product Backlog contra los 70 Pull Requests:
 
 ---
 
-[Volver al Home](Home.md)
+[Volver al Home](Home)

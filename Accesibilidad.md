@@ -113,4 +113,4 @@ La aplicación **TodoStock Mobile** ha sido adaptada e inspeccionada respetando 
 
 ---
 
-[Volver al Home de la Wiki](Home.md) | [Ver Especificación IEEE 830](IEEE830.md) | [Ver Testing y Calidad](Testing-y-Calidad.md)
+[Volver al Home de la Wiki](Home) | [Ver Especificación IEEE 830](IEEE830) | [Ver Testing y Calidad](Testing-y-Calidad)
