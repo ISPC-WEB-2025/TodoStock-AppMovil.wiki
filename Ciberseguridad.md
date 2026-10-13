@@ -1,6 +1,7 @@
 # Plan de Ciberseguridad, Privacidad y Marco Legal (Privacy by Design)
 
-Responsable: **Octavio Arnaudo** (#TK31 - Sprint 1 / #TK105 - Sprint 2)
+Responsables del Módulo de Seguridad: **Aylén Bartolino Luna / Pedro González** (#RNF-SEG)  
+Responsable de Documentación y Marco Legal: **Octavio Arnaudo** (#TK31 - Sprint 1 / #TK105 - Sprint 2)
 
 Enlace: **https://drive.google.com/file/d/15kLuM3k91j3ies_6rDmanfDK_S5aUV2n/view?usp=sharing**
 

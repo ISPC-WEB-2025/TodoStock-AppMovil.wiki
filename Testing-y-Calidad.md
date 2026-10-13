@@ -1,7 +1,23 @@
-# 🧪 Plan de Pruebas, Calidad de Software y Testing (Sprint 2 & Sprint 1)
+# 🧪 Plan de Pruebas, Calidad de Software y Testing (Sprint 1 & Sprint 2)
 
 Responsable de Calidad: **Octavio Arnaudo**  
-Planilla de Trazabilidad Externa: [Google Sheets - Planilla de Test Cases](https://docs.google.com/spreadsheets/d/1W3yR2TZJiWFqeGJ7NlSx_uIQXClxOI8k/edit?usp=drive_link)  
+Planilla de Trazabilidad Externa: [Google Sheets - Planilla General de Test Cases](https://docs.google.com/spreadsheets/d/1W3yR2TZJiWFqeGJ7NlSx_uIQXClxOI8k/edit?usp=drive_link)  
+
+---
+
+## 📊 Links Directos a Hojas de Test Cases por Área (Google Sheets)
+
+| Área / Módulo | Descripción de Hoja de Prueba | Enlace Directo a Hoja Externa |
+| :--- | :--- | :--- |
+| **Aclaraciones** | Criterios generales, reglas de asignación y ejecuciones | 📄 [Ver Hoja Aclaraciones](https://docs.google.com/spreadsheets/d/1W3yR2TZJiWFqeGJ7NlSx_uIQXClxOI8k/edit?gid=2099542543#gid=2099542543) |
+| **Login / Autenticación** | Casos de prueba de inicio de sesión y sesión JWT | 🔐 [Ver Hoja Login](https://docs.google.com/spreadsheets/d/1W3yR2TZJiWFqeGJ7NlSx_uIQXClxOI8k/edit?gid=1952750266#gid=1952750266) |
+| **Registro de Usuario** | Casos de prueba de alta de cuenta, edad +18 y contraseñas | 📝 [Ver Hoja Registro](https://docs.google.com/spreadsheets/d/1W3yR2TZJiWFqeGJ7NlSx_uIQXClxOI8k/edit?gid=349361852#gid=349361852) |
+| **Selección de Sucursal** | Casos de prueba de listado y filtrado por sucursal | 🏢 [Ver Hoja Selección de Sucursal](https://docs.google.com/spreadsheets/d/1W3yR2TZJiWFqeGJ7NlSx_uIQXClxOI8k/edit?gid=1797528588#gid=1797528588) |
+| **Stock e Inventario** | Casos de prueba de consulta de existencias y umbral mínimo | 📦 [Ver Hoja Stock](https://docs.google.com/spreadsheets/d/1W3yR2TZJiWFqeGJ7NlSx_uIQXClxOI8k/edit?gid=237179274#gid=237179274) |
+| **Movimientos de Stock** | Casos de prueba de transferencias atómicas entre sucursales | 🔄 [Ver Hoja Movimientos](https://docs.google.com/spreadsheets/d/1W3yR2TZJiWFqeGJ7NlSx_uIQXClxOI8k/edit?gid=1940159724#gid=1940159724) |
+| **Carga de Producto** | Casos de prueba de alta, edición y catálogo de productos | ➕ [Ver Hoja Carga de Producto](https://docs.google.com/spreadsheets/d/1W3yR2TZJiWFqeGJ7NlSx_uIQXClxOI8k/edit?gid=832156876#gid=832156876) |
+| **Contacto y Soporte** | Casos de prueba de envío de mensajes e incidencias | ✉️ [Ver Hoja Contacto](https://docs.google.com/spreadsheets/d/1W3yR2TZJiWFqeGJ7NlSx_uIQXClxOI8k/edit?gid=2053023542#gid=2053023542) |
+| **Seguridad & Hardening** | Casos de prueba de ciberseguridad, permisos y auditoría | 🛡️ [Ver Hoja Seguridad](https://docs.google.com/spreadsheets/d/1W3yR2TZJiWFqeGJ7NlSx_uIQXClxOI8k/edit?gid=2083563036#gid=2083563036) |
 
 ---
 
@@ -57,7 +73,7 @@ El submódulo backend en `lib/` cuenta con suites automatizadas integradas en el
 
 ## 📋 2. Criterios de Ejecución y Asignaciones (Sprint 2 & Sprint 1)
 
-### Aclaración sobre la ejecución de los casos de prueba
+### Aclaración sobre la ejecución de los casos de prueba (Hoja [Aclaraciones](https://docs.google.com/spreadsheets/d/1W3yR2TZJiWFqeGJ7NlSx_uIQXClxOI8k/edit?gid=2099542543#gid=2099542543))
 Algunos casos del Sprint 1 y del Sprint 2 fueron ejecutados por la misma persona que desarrolló la funcionalidad, por falta de tiempo. Cada uno lo indica en la columna Comentarios de la planilla de test cases.
 
 Casos alcanzados: TC-L-03, TC-L-04 (Login), TC-SSUC-01, TC-SSUC-02 (Selección de sucursal), TC-MOV-001 a TC-MOV-007 (Movimientos), TC-CP-01 (Carga de producto), TC-C-01 (Contacto), TC-STK-001 (Stock), TC-REG-EDAD-01, TC-REG-EDAD-02 (Registro) y TC-SEG-05 (Seguridad). El bug #183 (TC-MOV-007) fue corregido y cerrado por la misma persona que lo reportó.
@@ -97,6 +113,7 @@ Se aplican pruebas desde las fases tempranas del desarrollo para reducir costes 
 
 ### TC-L-01: Validación de campos obligatorios vacíos en Login
 * **ID #:** TC-L-01
+* **Hoja Externa:** [Ver Hoja Login](https://docs.google.com/spreadsheets/d/1W3yR2TZJiWFqeGJ7NlSx_uIQXClxOI8k/edit?gid=1952750266#gid=1952750266)
 * **Título:** Validación de campos obligatorios vacíos en Login
 * **Descripción:** Verificar que al pulsar "Ingresar" con campos vacíos el sistema bloquee el avance y alerte al usuario.
 * **Precondiciones:** App instalada y abierta en LoginActivity.
@@ -124,6 +141,7 @@ Se aplican pruebas desde las fases tempranas del desarrollo para reducir costes 
 
 ### TC-L-02: Navegación exitosa desde Login hacia Menú Principal con datos completos (TK01 / TK03)
 * **ID #:** TC-L-02
+* **Hoja Externa:** [Ver Hoja Login](https://docs.google.com/spreadsheets/d/1W3yR2TZJiWFqeGJ7NlSx_uIQXClxOI8k/edit?gid=1952750266#gid=1952750266)
 * **Título:** Navegación exitosa desde Login hacia Menú Principal con datos completos (TK01 / TK03)
 * **Descripción:** Verificar que al ingresar datos en ambos campos, se lance MenuPrincipalActivity y se cierre el Login.
 * **Precondiciones:** App abierta en LoginActivity.
@@ -150,6 +168,7 @@ Se aplican pruebas desde las fases tempranas del desarrollo para reducir costes 
 
 ### TC-L-03: Persistencia de estado y prevención de re-login al presionar "Atrás"
 * **ID #:** TC-L-03
+* **Hoja Externa:** [Ver Hoja Login](https://docs.google.com/spreadsheets/d/1W3yR2TZJiWFqeGJ7NlSx_uIQXClxOI8k/edit?gid=1952750266#gid=1952750266)
 * **Título:** Persistencia de estado y prevención de re-login al presionar "Atrás"
 * **Descripción:** Verificar que al presionar el botón "Atrás" desde el Menú Principal, la aplicación se minimice o cierre la sesión correctamente.
 * **Precondiciones:** Usuario autenticado y posicionado en `MenuPrincipalActivity`.
@@ -167,6 +186,7 @@ Se aplican pruebas desde las fases tempranas del desarrollo para reducir costes 
 
 ### TC-L-04: Validación de robustez y condiciones mínimas de contraseña (#TK31)
 * **ID #:** TC-L-04
+* **Hoja Externa:** [Ver Hoja Login](https://docs.google.com/spreadsheets/d/1W3yR2TZJiWFqeGJ7NlSx_uIQXClxOI8k/edit?gid=1952750266#gid=1952750266)
 * **Título:** Validación de robustez y condiciones mínimas de contraseña (#TK31)
 * **Descripción:** Evaluar el comportamiento del sistema ante el ingreso de contraseñas cortas.
 * **Precondiciones:** App abierta en `LoginActivity`.
@@ -180,6 +200,7 @@ Se aplican pruebas desde las fases tempranas del desarrollo para reducir costes 
 
 ### TC-STK-01: Visualización de lista de productos con stock destacando ítems por debajo del umbral mínimo
 * **ID #:** TC-STK-01
+* **Hoja Externa:** [Ver Hoja Stock](https://docs.google.com/spreadsheets/d/1W3yR2TZJiWFqeGJ7NlSx_uIQXClxOI8k/edit?gid=237179274#gid=237179274)
 * **Título:** Visualización de lista de productos con stock destacando ítems por debajo del umbral mínimo
 * **Status:** PASS
 * **Prioridad:** Alta
@@ -191,6 +212,7 @@ Se aplican pruebas desde las fases tempranas del desarrollo para reducir costes 
 
 ### TC-STK-02: Filtrado de lista de stock al recibir `sucursal_id` distinto desde US02
 * **ID #:** TC-STK-02
+* **Hoja Externa:** [Ver Hoja Stock](https://docs.google.com/spreadsheets/d/1W3yR2TZJiWFqeGJ7NlSx_uIQXClxOI8k/edit?gid=237179274#gid=237179274)
 * **Título:** Filtrado de lista de stock al recibir `sucursal_id` distinto desde US02
 * **Status:** PASS
 * **Prioridad:** Media
@@ -202,25 +224,31 @@ Se aplican pruebas desde las fases tempranas del desarrollo para reducir costes 
 
 ### TC-SSUC-01 & TC-SSUC-02 - Selección de Sucursales
 * **Diseñados por:** Candelaria Barjollo  
-* **Referencia Externa:** [Planilla de Test Cases](https://docs.google.com/spreadsheets/d/1W3yR2TZJiWFqeGJ7NlSx_uIQXClxOI8k/edit?gid=1797528588#gid=1797528588)
+* **Referencia Externa:** [Ver Hoja Selección de Sucursal](https://docs.google.com/spreadsheets/d/1W3yR2TZJiWFqeGJ7NlSx_uIQXClxOI8k/edit?gid=1797528588#gid=1797528588)
 
 ---
 
 ### TC-MOV-01 a TC-MOV-07 - Movimientos entre Sucursales
 * **Diseñados por:** Aylén Bartolino Luna  
-* **Referencia Externa:** [Planilla de Test Cases](https://docs.google.com/spreadsheets/d/1W3yR2TZJiWFqeGJ7NlSx_uIQXClxOI8k/edit?gid=1940159724#gid=1940159724)
+* **Referencia Externa:** [Ver Hoja Movimientos](https://docs.google.com/spreadsheets/d/1W3yR2TZJiWFqeGJ7NlSx_uIQXClxOI8k/edit?gid=1940159724#gid=1940159724)
 
 ---
 
 ### TC-CP-01 - Carga de Producto
 * **Diseñados por:** Pedro González  
-* **Referencia Externa:** [Planilla de Test Cases](https://docs.google.com/spreadsheets/d/1W3yR2TZJiWFqeGJ7NlSx_uIQXClxOI8k/edit?gid=832156876#gid=832156876)
+* **Referencia Externa:** [Ver Hoja Carga de Producto](https://docs.google.com/spreadsheets/d/1W3yR2TZJiWFqeGJ7NlSx_uIQXClxOI8k/edit?gid=832156876#gid=832156876)
 
 ---
 
 ### TC-C-01 - Contacto y Soporte
 * **Diseñados por:** Pedro González  
-* **Referencia Externa:** [Planilla de Test Cases](https://docs.google.com/spreadsheets/d/1W3yR2TZJiWFqeGJ7NlSx_uIQXClxOI8k/edit?gid=2053023542#gid=2053023542)
+* **Referencia Externa:** [Ver Hoja Contacto](https://docs.google.com/spreadsheets/d/1W3yR2TZJiWFqeGJ7NlSx_uIQXClxOI8k/edit?gid=2053023542#gid=2053023542)
+
+---
+
+### TC-SEG-01 a TC-SEG-05 - Seguridad & Hardening
+* **Desarrollados y Diseñados por:** Aylén Bartolino Luna / Pedro González  
+* **Referencia Externa:** [Ver Hoja Seguridad](https://docs.google.com/spreadsheets/d/1W3yR2TZJiWFqeGJ7NlSx_uIQXClxOI8k/edit?gid=2083563036#gid=2083563036)
 
 ---
 [Volver al Home](Home)

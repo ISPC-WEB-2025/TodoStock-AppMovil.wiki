@@ -473,7 +473,7 @@ Se proporcionará:
 | **TK51** | Auditoría de seguridad: registro de eventos en tabla `LogAuditoria`. | Aylén Bartolino | Sprint 2 | 2 | Alta | `LogAuditoria` |
 | **TK53** | Sistema de Gestión de Riesgos y revisión del plan de seguridad. | Octavio Arnaudo | Sprint 2 | 1 | Media | `Ciberseguridad.md` |
 | **TK54** | Video corto sobre arquitectura JWT, autenticación y autorización. | Octavio Arnaudo | Sprint 2 | 1 | Media | Video demo |
-| **TK55..59**| Casos de prueba de seguridad (TC-SEG-01 al TC-SEG-05). | Octavio Arnaudo | Sprint 2 | 5 | Alta | Planilla de Pruebas |
+| **TK55..59**| Casos de prueba de seguridad (TC-SEG-01 al TC-SEG-05). | Aylén Bartolino / Pedro González | Sprint 2 | 5 | Alta | Planilla de Pruebas |
 
 ---
 

@@ -178,7 +178,7 @@
 
 ## 🛡️ Módulo 13: Hardening de Ciberseguridad
 ### #RNF-SEG: Seguridad, Protección de Sesiones y Auditoría
-*   **Responsables:** Octavio Arnaudo / Aylén Bartolino Luna
+*   **Responsables:** Aylén Bartolino Luna / Pedro González
 *   **Prioridad:** Alta | **SP:** 14 (Sprint 2: 14 SP)
 
 | Tarea | Descripción | SP | Sprint | Rama |
