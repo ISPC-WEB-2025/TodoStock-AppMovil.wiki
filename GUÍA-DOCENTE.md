@@ -188,9 +188,9 @@ Contrastando el código fuente con el registro de Issues:
 
 ---
 
-### 🎨 8.4 Reestructuración UX, Adaptabilidad, Aprobaciones y Testing Automatizado (PRs #267, #275..#296)
+### 🎨 8.4 Reestructuración UX, Adaptabilidad, Aprobaciones y Testing Automatizado (PRs #267, #275..#297)
 - **Listado, Búsqueda, Edición y Baja Lógica de Productos (TK39 - PR #296):** Módulo de catálogo completo con precarga en `CargaProductoActivity` (`EXTRA_ID_PRODUCTO`), actualización parcial `PATCH` e inhabilitación lógica (`activo = False` - ADR-0010).
-- **Testing de Manejo de Errores HTTP 500 con MockWebServer (TK65 - PR #295):** Implementación de `AuthRepositoryTest.java` para verificar la captura y notificación de fallos de servidor e inestabilidad de red en `ResultadoLogin`.
+- **Testing de Red con MockWebServer 200 OK y Error 500 (AUT-NET-02 - TK65 - PR #295, PR #297):** Implementación de `AuthRepositoryTest.java` para verificar autenticación, respuesta 200 OK, captura de fallos de servidor HTTP 500 e inestabilidad de red en `ResultadoLogin`.
 - **Aprobación y Carga de Usuarios (TK109 - PR #290):** Implementación de `CargarUsuarioFragment` para la aprobación de cuentas de registro pendientes según la jerarquía RBAC (SuperAdmin aprueba Admins; Admin aprueba Empleados).
 - **Adaptabilidad a Pantalla Apaisada y Tablet (TK41 - PR #294):** Adaptación de 11 layouts XML con `ScrollView`, márgenes ajustados, centrado de botones y preservación de estado de Spinners al rotar mediante `onSaveInstanceState`.
 - **Testing Unitario de ViewModel (TK62 - PR #293):** Incorporación de `LoginViewModelTest.java` para la verificación aislada de estados de inicio de sesión con repositorio simulado.

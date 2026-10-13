@@ -259,10 +259,10 @@ En el cliente Android nativo se implementaron cinco suites automatizadas princip
    - **Lógica Probada:** Evaluación del cálculo de stock bajo el umbral mínimo (`isStockBajo()`), asignación de colores de advertencia y mapeo correcto entre DTOs de API REST (`StockSucursalDto`) e instancias de modelo de UI (`StockItem`).
 3. **`LoginViewModelTest.java` (TK62 - PR #293):**
    - **Pruebas de ViewModel y Repositorio:** Evaluación de estados de UI de autenticación (`ResultadoLogin`), manejo de tokens JWT y emulación de llamadas asíncronas con `AuthRepository` simulado.
-4. **`network/ParseoRespuestasTest.java` (TK64 - PR #292):**
+4. **`network/ParseoRespuestasTest.java` (AUT-NET-01 - TK64 - PR #292):**
    - **Pruebas de Integración de Red (MockWebServer - respuestas 200 OK):** Verificación del parseo de respuestas HTTP 200 OK en JSON hacia DTOs (`LoginResponse`, `SucursalDto`, `PerfilResponse`, `StockSucursalDto`).
-5. **`repositorio/AuthRepositoryTest.java` (TK65 - PR #295):**
-   - **Pruebas de Integración de Red con Manejo de Errores (MockWebServer - HTTP 500):** Verificación del manejo de fallas de servidor HTTP 500 y excepciones de red en `AuthRepository`, asegurando que el estado de UI `ResultadoLogin.Error` devuelva el mensaje descriptivo al usuario.
+5. **`repositorio/AuthRepositoryTest.java` (AUT-NET-02 - TK65 - PR #295, PR #297):**
+   - **Pruebas de Integración de Red con Respuestas 200 OK y Errores HTTP 500 (MockWebServer):** Verificación del flujo de autenticación exitoso, guardado de tokens y manejo seguro de fallas de servidor HTTP 500 (con y sin cuerpo HTML) en `AuthRepository`, garantizando que el estado de UI `ResultadoLogin.Error` informe limpiamente al usuario sin romper la aplicación.
 
 ### 🐍 8.2 Cobertura de Pruebas Backend Django REST (`lib/Backend/`)
 El submódulo backend en `lib/` cuenta con suites automatizadas integradas en el pipeline de GitHub Actions (`.github/workflows/django-tests.yml`):
