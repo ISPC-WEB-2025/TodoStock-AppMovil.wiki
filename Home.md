@@ -64,10 +64,10 @@ El ecosistema **TodoStock** se compone de tres proyectos interconectados y audit
 | Componente | Capa / Módulo | Estado de Entrega | Artefacto / Submódulo | Evidencia e Integración PR |
 | :--- | :--- | :---: | :--- | :--- |
 | **Autenticación & JWT** | Login, Sesión y Tokens | ✅ Operativo | `SesionManager` / `AuthInterceptor` | PRs #49, #50, #160 (ADR-0004) |
-| **Registro & Permisos** | Registro +18, Validaciones | ✅ Operativo | `RegistroActivity` / `Validadores` | PRs #173, #174, #223 |
+| **Registro & Permisos** | Registro +18, RBAC, Lista y Edición Usuarios | ✅ Operativo | `RegistroActivity`, `UsuariosActivosFragment` | PRs #173, #174, #223, #290, #300 (ADR-0008) |
 | **Sucursales & Inventario** | Selección, Stock y Alertas | ✅ Operativo | `SeleccionSucursalActivity` / `GestionStockActivity` | PRs #185, #216, #220 |
-| **Carga de Productos** | Alta en Catálogo (Admin) | ✅ Operativo | `CargaProductoActivity` | PR #197 |
+| **Carga & Edición Productos** | Alta, Edición y Baja Lógica (Admin) | ✅ Operativo | `CargaProductoActivity` / `InventarioApiService` | PRs #197, #287, #296 (TK39 / ADR-0010) |
 | **Movimientos Atómicos** | Traslados entre Sucursales | ✅ Operativo | `MovimientosActivity` | PR #185 (ADR-0002) |
 | **Soporte & Legislación** | Contacto, T&C, Baja | ✅ Operativo | `ContactoActivity` / `TerminosActivity` | PRs #192, #195, #217 (Ley 25.326) |
 | **Perfil Propio** | Datos de Usuario y Edición | ✅ Operativo | `PerfilActivity` / `EditarPerfilActivity` | PR #180 (ADR-0008) |
-| **Quality Assurance** | Unit & Network Testing (AAA / MockWebServer) | ✅ Operativo | `ValidadoresTest`, `StockItemTest`, `LoginViewModelTest`, `ParseoRespuestasTest`, `AuthRepositoryTest` | PRs #213, #226, #277, #292, #293, #295, #297 (Suite 100% verde) |
+| **Quality Assurance** | Unit, Network & Espresso UI Testing (POM / MockWebServer) | ✅ Operativo | `ValidadoresTest`, `StockItemTest`, `LoginViewModelTest`, `ParseoRespuestasTest`, `AuthRepositoryTest`, `LoginFlujoTest` | PRs #213, #226, #277, #292, #293, #295, #297, #298, #299 (Suite 100% verde) |

@@ -278,3 +278,15 @@ El submódulo backend en `lib/` cuenta con suites automatizadas integradas en el
 | **#169** | Registro / API | Aceptaba DNI con letras o longitud inválida | Media | PR #171 | `ValidadoresTest.java` |
 | **#183** | Movimientos Stock | TC-MOV-007: Fallaba validación de stock origen | Alta | PR #185 | Peer Testing y log de API |
 | **#184** | Perfil Usuario | Excepción visual al editar datos en nulo | Media | PR #180 | `EditarPerfilActivity` |
+
+---
+
+### 🤖 8.4 Pruebas Automatizadas de Interfaz de Usuario (UI / Espresso) y Colecciones Postman (PR #298, PR #299)
+- **Espresso UI Tests (AUT-UI-01 - TK70 - PR #299):**
+  - **Ubicación:** `app/src/androidTest/java/com/ispc/todostock/LoginFlujoTest.java`.
+  - **Patrón:** Page Object Model (`LoginScreen.java`, `MenuPrincipalScreen.java`).
+  - **Herramientas & Seguridad:** Integración de `AccessibilityChecks.enable()` para auditoría visual automática durante la ejecución e `IdlingResource` para sincronización de llamadas de red.
+  - **Flujo Validado:** Inicio de sesión completo desde `LoginActivity`, ingreso de credenciales, recepción de token JWT y transición verificada hacia `MenuPrincipalActivity`.
+- **Colecciones de Prueba Postman / Newman (AUT-API-02 - TK68 - PR #298):**
+  - **Ubicación:** `app/src/test/java/com/ispc/todostock/feat/PostmanConfig.java` y colección JSON de Postman.
+  - **Ámbito:** Pruebas automáticas de integración de API para el catálogo completo de productos.

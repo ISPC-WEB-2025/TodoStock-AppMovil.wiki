@@ -655,8 +655,8 @@ El contraste directo entre las especificaciones IEEE 830, el código fuente nati
 | **RF-05 / #US05** | Alta de Producto | `CargaProductoActivity` | `inventario/views.py` (`POST /productos/`)   | `TC-CP-01` | PR #197, PR #287 | ✅ CUMPLIDO |
 | **RF-06 / #US06** | Movimientos Stock | `MovimientosActivity` | `inventario/views.py` (`POST /movimientos/`) | `test_traslados.py` | PR #185 (ADR-0002) | ✅ CUMPLIDO |
 | **RF-07 / #US07** | Registro Usuarios | `RegistroActivity`, `Validadores.java` | `usuarios/views.py` (`POST /registro/`)      | `ValidadoresTest.java` (AAA) | PR #171, PR #173, PR #223, PR #283 | ✅ CUMPLIDO |
-| **RF-08 / #US08** | Administración RBAC | `MenuPrincipalActivity`, `CargarUsuarioFragment` | `usuarios/views.py` (`is_superuser`) | `test_auth_enforcement.py` | PR #160 (ADR-0008), PR #290 | ✅ CUMPLIDO |
-| **RF-09 / #US09** | Edición de Producto| `GestionStockActivity` (Modo Admin) | `inventario/views.py` (`PUT/DELETE`)         | `test_mobile_api.py` | PR #197, PR #216, PR #323 | ✅ CUMPLIDO |
+| **RF-08 / #US08** | Administración RBAC | `MenuPrincipalActivity`, `UsuariosActivosFragment` | `usuarios/views.py` (`GET/PATCH /usuarios/`) | `test_auth_enforcement.py` | PR #160 (ADR-0008), PR #290, PR #300 (TK37) | ✅ CUMPLIDO |
+| **RF-09 / #US09** | Edición de Producto| `CargaProductoActivity`, `GestionStockActivity` | `inventario/views.py` (`PATCH /productos/{id}/`) | `test_mobile_api.py` | PR #197, PR #216, PR #296 (TK39), PR #323 | ✅ CUMPLIDO |
 | **RF-10 / #US10** | Ayuda y Usabilidad | `AyudaActivity`, Layouts Apaisados/Tablet | `-` | `TC-L-03`, `TC-L-04` | PR #217, PR #294 | ✅ CUMPLIDO |
 | **RF-11 / #US11** | Legislación / Baja | `TerminosActivity`, `BajaDeCuenta` | `usuarios/views.py` (`POST /desactivar/`)    | `TC-SEG-05` | PR #180, PR #195, PR #217 | ✅ CUMPLIDO |
 | **RF-12 / #US12** | Perfil Propio | `PerfilActivity`, `EditarPerfilActivity` | `usuarios/views.py` (`GET/PATCH /me/`)       | `usuarios/tests.py` | PR #180 | ✅ CUMPLIDO |
@@ -666,12 +666,11 @@ El contraste directo entre las especificaciones IEEE 830, el código fuente nati
 #### 🛡️ 4.2.2 Evaluación Auditada de Requisitos No Funcionales (RNF)
 1. **Seguridad (RNF-SEG):** Verificado mediante el almacenamiento seguro de tokens con `EncryptedSharedPreferences`, expiración de acceso a los 15 minutos, rotación de refresh tokens y archivo de seguridad `network_security_config.xml` limitando la comunicación a HTTPS.
 2. **Rendimiento y Adaptabilidad (RNF-PERF / RNF-UX):** Peticiones asíncronas con Retrofit2 y OkHttp3 en hilos secundarios, renderizado fluido en `RecyclerView` y adaptabilidad completa a orientación Apaisada (Landscape) y Tablets mediante `ScrollView` y preservación de estado con `onSaveInstanceState` (#TK41 - PR #294).
-3. **Calidad de Código y Testing (RNF-QA):** Cobertura unitaria e integración Java en `app/src/test/java/com/ispc/todostock/`:
-   - `ValidadoresTest.java` (TK60 - AAA): Validaciones de formulario (DNI, e-mail, edad +18, clave).
-   - `StockItemTest.java` (TK61): Cálculo de stock bajo umbral y mappers.
-   - `LoginViewModelTest.java` (TK62): Estados de UI y repositorio simulado.
-   - `ParseoRespuestasTest.java` (TK64): Integración de red HTTP 200 OK con `MockWebServer`.
-   - `AuthRepositoryTest.java` (TK65): Manejo de errores de red y falla de servidor HTTP 500 con `MockWebServer`.
+3. **Calidad de Código y Testing (RNF-QA):** Cobertura unitaria, red y UI automatizada en Android (`app/src/test/` y `app/src/androidTest/`):
+   - **Pruebas Unitarias:** `ValidadoresTest.java` (TK60 - AAA), `StockItemTest.java` (TK61) y `LoginViewModelTest.java` (TK62).
+   - **Pruebas de Red:** `ParseoRespuestasTest.java` (TK64 - 200 OK) y `AuthRepositoryTest.java` (TK65 - HTTP 500) con `MockWebServer`.
+   - **Pruebas de UI Automatizadas (Espresso - AUT-UI-01 / TK70 - PR #299):** Flujo completo Login ➔ Menú en `LoginFlujoTest.java` utilizando Page Objects (`LoginScreen`, `MenuPrincipalScreen`), `AccessibilityChecks.enable()` e `IdlingResource`.
+   - **Integración de API (Postman - AUT-API-02 / TK68 - PR #298):** Suite Postman de catálogo de productos e infraestructura utilitaria en `PostmanConfig.java`.
 
 ---
 

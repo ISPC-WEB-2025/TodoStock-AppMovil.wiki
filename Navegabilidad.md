@@ -140,7 +140,7 @@ De acuerdo con el modelo de dominio de TodoStock ([ADR-0007](GUÍA-DOCENTE.md) /
 
 ### 🚀 6.1 Ciclo de Vida del Estado de Navegación en Android (`app/src/main/`)
 1. **Evaluación de Sesión Inicial (`SplashActivity`):** Al lanzar la app, `SplashActivity` consulta `SesionManager.isLoggedIn()`. Si el JWT es válido y no ha expirado, redirige directamente a `MenuPrincipalActivity` suprimiendo la pantalla de Login mediante `finish()`.
-2. **Transferencia de Estado entre Activities:** La selección de sucursal en `SeleccionSucursalActivity` almacena el ID activo en `SesionManager.setSucursalActiva(sucursalId)` y transmite el parámetro `sucursal_id` como extra de `Intent` hacia `GestionStockActivity` y `MovimientosActivity`.
+2. **Transferencia de Estado entre Activities y Modales:** La selección de sucursal en `SeleccionSucursalActivity` almacena el ID activo en `SesionManager.setSucursalActiva(sucursalId)` y transmite el parámetro `sucursal_id` hacia `GestionStockActivity` y `MovimientosActivity`. La administración de cuentas en `UsuariosActivosFragment` (#TK37 - PR #300) despliega un diálogo modal condicional para edición de datos y baja lógica.
 3. **Cierre Seguro de Sesión (`MenuPrincipalActivity`):** Al pulsar "Cerrar sesión", `SesionManager.clearSession()` destruye los tokens JWT e inscribe el flag `is_logged_out`, limpiando el backstack con `Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK`.
 
 ### 🔒 6.2 Doble Capa de Validación de Roles (Android UI vs Backend)

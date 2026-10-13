@@ -165,6 +165,7 @@ A partir del análisis del `Docs/API_MOBILE.md` y `Backend/` en contraste con lo
 | **Alta de Producto (Admin)** | `/api/inventario/productos/`            | `POST` | `InventarioApiService` / `ProductoCreateDto` | PR #197, PR #287 |
 | **Catálogo y Edición (Admin)**| `/api/inventario/productos/` / `{id}/` | `GET/PATCH` | `InventarioApiService` / `ProductoDto` | PR #296 (TK39 / ADR-0010) |
 | **Movimiento Atómico Stock** | `/api/inventario/movimientos/`          | `POST` | `InventarioApiService` / `MovimientoRequest` | PR #185 (ADR-0002) |
+| **Gestión de Usuarios (Admin)**| `/api/usuarios/` / `{id}/`              | `GET/PATCH` | `UsuarioApiService` / `UsuariosActivosFragment` | PR #300 (TK37 / ADR-0008) |
 | **Contacto y Soporte** | `/api/contacto/`                        | `POST` | `ContactoApiService` / `ContactoRequest` | PR #192 |
 
 ---
@@ -174,7 +175,7 @@ A partir del análisis del `Docs/API_MOBILE.md` y `Backend/` en contraste con lo
 2. **ADR-0002 (Registro Dual de Traslados):** Cada transferencia de stock enviada desde `MovimientosActivity` genera en la base de datos MySQL de forma atómica una salida en la sucursal origen y una entrada en la sucursal destino.
 3. **ADR-0004 (Enforcement Global JWT):** Validado mediante `AuthInterceptor` en OkHttp, inyectando la cabecera `Authorization: Bearer <token>` en todas las peticiones excepto Login, Registro y Contacto.
 4. **ADR-0007 (Unificación Operativa `es_empleado`):** La app evalúa la propiedad calculada `@property es_empleado` expuesta en `/api/usuarios/me/` para habilitar el panel operativo único.
-5. **ADR-0008 (Blindaje Jerárquico Admin/SuperAdmin):** Reflejado en las insignias de perfil de `PerfilActivity` y restricción de endpoints administrativos (`HTTP 403 Forbidden`).
+5. **ADR-0008 (Blindaje Jerárquico Admin/SuperAdmin):** Reflejado en las insignias de perfil de `PerfilActivity`, en `UsuariosActivosFragment` (PR #300) y restricción de endpoints administrativos (`HTTP 403 Forbidden`).
 6. **ADR-0009 (Modelo LogAuditoria):** Cada acción crítica (baja de cuenta, registro, movimiento) se registra de forma desacoplada en la tabla `LogAuditoria` en MySQL.
 7. **ADR-0010 (Baja Lógica de Productos):** Eliminación lógica (`activo = False`) preservando el historial de transacciones en la base de datos MySQL.
 
@@ -188,7 +189,10 @@ Contrastando el código fuente con el registro de Issues:
 
 ---
 
-### 🎨 8.4 Reestructuración UX, Adaptabilidad, Aprobaciones y Testing Automatizado (PRs #267, #275..#297)
+### 🎨 8.4 Reestructuración UX, Adaptabilidad, Aprobaciones y Testing Automatizado (PRs #267, #275..#300)
+- **Gestión, Edición y Baja de Usuarios (TK37 - PR #300):** Implementación en `UsuariosActivosFragment` y `UsuarioApiService` con diálogo modal para edición de datos y baja de usuarios respetando la jerarquía RBAC (ADR-0008).
+- **Pruebas de UI con Espresso y Page Objects (AUT-UI-01 - TK70 - PR #299):** Automatización del flujo completo desde Login hasta el Menú Principal en `LoginFlujoTest.java` utilizando Page Object Model (`LoginScreen`, `MenuPrincipalScreen`), `AccessibilityChecks.enable()` e `IdlingResource`.
+- **Suite Postman de Integración de API (AUT-API-02 - TK68 - PR #298):** Implementación de la colección de integración de catálogo de productos e infraestructura utilitaria en `PostmanConfig.java`.
 - **Listado, Búsqueda, Edición y Baja Lógica de Productos (TK39 - PR #296):** Módulo de catálogo completo con precarga en `CargaProductoActivity` (`EXTRA_ID_PRODUCTO`), actualización parcial `PATCH` e inhabilitación lógica (`activo = False` - ADR-0010).
 - **Testing de Red con MockWebServer 200 OK y Error 500 (AUT-NET-02 - TK65 - PR #295, PR #297):** Implementación de `AuthRepositoryTest.java` para verificar autenticación, respuesta 200 OK, captura de fallos de servidor HTTP 500 e inestabilidad de red en `ResultadoLogin`.
 - **Aprobación y Carga de Usuarios (TK109 - PR #290):** Implementación de `CargarUsuarioFragment` para la aprobación de cuentas de registro pendientes según la jerarquía RBAC (SuperAdmin aprueba Admins; Admin aprueba Empleados).
