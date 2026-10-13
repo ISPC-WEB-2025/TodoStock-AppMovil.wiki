@@ -16,7 +16,7 @@
 
 | Splash Activity | Login Activity |
 | :---: | :---: |
-| <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/09/screenshot_20260915_splash.png" alt="Splash Activity" width="320"> | <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_login.png" alt="Login Activity" width="320"> |
+| <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/09/screenshot_20260915_splash.png" alt="Splash Activity" width="320"><br/>*(SplashActivity)* | <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_login.png" alt="Login Activity" width="320"><br/>*(LoginActivity - TK01/05)* |
 
 ---
 
@@ -26,7 +26,7 @@
 
 | Menú Principal | Selección de Sucursal |
 | :---: | :---: |
-| <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_menu.png" alt="Menu Principal" width="320"> | <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_sucursales.png" alt="Sucursales" width="320"> |
+| <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_menu.png" alt="Menu Principal" width="320"><br/>*(MenuPrincipalActivity - TK02/114)* | <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_sucursales.png" alt="Sucursales" width="320"><br/>*(SeleccionSucursalActivity - TK09/12)* |
 
 ---
 
@@ -36,7 +36,7 @@
 
 | Gestión de Stock | Movimientos de Stock | Detalle de Movimiento |
 | :---: | :---: | :---: |
-| <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_stock.png" alt="Inventario" width="320"> | <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_movimientos.png" alt="Movimientos" width="320"> | <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_movimiento.png" alt="Detalle Movimiento" width="320"> |
+| <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_stock.png" alt="Inventario" width="320"><br/>*(GestionStockActivity - TK13/16/17)* | <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_movimientos.png" alt="Movimientos" width="320"><br/>*(MovimientosActivity - TK24/27)* | <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_movimiento.png" alt="Detalle Movimiento" width="320"><br/>*(MovimientosActivity - Detalle)* |
 
 ---
 
@@ -48,7 +48,7 @@
 
 | Registro Activity (Formulario) | Términos & Condiciones (Pantalla) |
 | :---: | :---: |
-| <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_signup.png" alt="Registro Formulario" width="320"><br/>*(RegistroActivity - TK34)* | <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_terms.png" alt="Terminos y Condiciones" width="320"><br/>*(TerminosActivity - Ley 25.326)* |
+| <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_signup.png" alt="Registro Formulario" width="320"><br/>*(RegistroActivity - TK34)* | <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_terms.png" alt="Terminos y Condiciones" width="320"><br/>*(TerminosActivity - TK52)* |
 
 ---
 
@@ -58,7 +58,7 @@
 
 | Carga de Producto (Formulario) | Detalle de Producto |
 | :---: | :---: |
-| <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_gestion.png" alt="Carga de Producto" width="320"><br/>*(CargaProductoActivity - TK21/22/23)* | <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_producto.png" alt="Detalle de Producto" width="320"><br/>*(Detalle de Producto)* |
+| <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_gestion.png" alt="Carga de Producto" width="320"><br/>*(CargaProductoActivity - TK21/22/23)* | <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_producto.png" alt="Detalle de Producto" width="320"><br/>*(DetalleProducto - TK38/39)* |
 
 ---
 
@@ -78,7 +78,7 @@
 
 | Perfil de Usuario | Gestión de Credenciales / Clave |
 | :---: | :---: |
-| <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_profile.png" alt="Perfil Activity" width="320"><br/>*(PerfilActivity)* | <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_credenciales.png" alt="Gestión de Credenciales" width="320"><br/>*(Editar Perfil / Clave)* |
+| <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_profile.png" alt="Perfil Activity" width="320"><br/>*(PerfilActivity - TK94/95)* | <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_credenciales.png" alt="Gestión de Credenciales" width="320"><br/>*(EditarPerfilActivity - TK94/95)* |
 
 ---
 
@@ -89,7 +89,7 @@
 
 | Listado de Usuarios | Cargar Usuario (Formulario) | Registros Pendientes |
 | :---: | :---: | :---: |
-| <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_usuarios.png" alt="Listado Usuarios" width="320"><br/>*(Gestión de Usuarios)* | <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_usuario.png" alt="Cargar Usuario" width="320"><br/>*(Formulario Cargar Usuario)* | <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_pendientes.png" alt="Registros Pendientes" width="320"><br/>*(Aprobación de Cuentas)* |
+| <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_usuarios.png" alt="Listado Usuarios" width="320"><br/>*(GestionUsuarios - TK36)* | <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_usuario.png" alt="Cargar Usuario" width="320"><br/>*(CargarUsuario - TK36)* | <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_pendientes.png" alt="Registros Pendientes" width="320"><br/>*(AprobacionPendientes - TK109)* |
 
 ---
 
