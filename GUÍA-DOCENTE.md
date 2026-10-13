@@ -193,7 +193,6 @@ Contrastando el código fuente con el registro de Issues:
 - **Testing Unitario de ViewModel (TK62 - PR #293):** Incorporación de `LoginViewModelTest.java` para la verificación aislada de estados de inicio de sesión con repositorio simulado.
 - **Testing de Integración de Red con MockWebServer (TK64 - PR #292):** Implementación de `ParseoRespuestasTest.java` para la simulación de servidor REST HTTP 200 OK y parseo de DTOs JSON.
 - **Alta de Producto con Categoría (TK23 - PR #287):** Selección e integración de categoría de producto enviada a la API REST en `CargaProductoActivity`.
-- **Reorganización del Menú Principal (TK114 - PR #275):** Rediseño vertical sin numeración estática en botones, con encabezado accesible "Bienvenido/a".
 - **Refuerzo de Testing Unitario Android (TK60 / TK61 - PR #267, PR #277):** Incorporación de `StockItemTest.java` para validaciones de stock bajo umbral y mappers DTO, eliminando los tests de plantilla genéricos de Android Studio.- **Ingreso Directo de Fecha por Teclado (Fix #281 - PR #283):** Entrada de fecha sin modal en `RegistroActivity` mediante máscara de texto `DD/MM/AAAA`.
 - **Pantallas Intermedias / Hubs Operativos (TK113 - PR #276):** Integración de `MenuStockActivity` y `MenuMovimientosActivity`.
 - **Reorganización del Menú Principal (TK114 - PR #275):** Layout vertical accesible sin numeración estática en `MenuPrincipalActivity`.
