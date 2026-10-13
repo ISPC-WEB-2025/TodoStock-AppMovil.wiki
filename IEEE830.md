@@ -671,6 +671,7 @@ El contraste directo entre las especificaciones IEEE 830, el código fuente nati
    - `StockItemTest.java` (TK61): Cálculo de stock bajo umbral y mappers.
    - `LoginViewModelTest.java` (TK62): Estados de UI y repositorio simulado.
    - `ParseoRespuestasTest.java` (TK64): Integración de red HTTP 200 OK con `MockWebServer`.
+   - `AuthRepositoryTest.java` (TK65): Manejo de errores de red y falla de servidor HTTP 500 con `MockWebServer`.
 
 ---
 

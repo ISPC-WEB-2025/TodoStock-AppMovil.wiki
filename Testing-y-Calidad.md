@@ -249,7 +249,7 @@ Utilice esta plantilla para reportar errores en GitHub Issues:
 ## 🔬 8. Informe Consolidado de Calidad, Pruebas Automatizadas y Matriz de Bugs (lib/ + issues.md)
 
 ### 🧪 8.1 Cobertura de Pruebas Unitarias e Integración Android (`app/src/test/`)
-En el cliente Android nativo se implementaron cuatro suites automatizadas principales en `app/src/test/java/com/ispc/todostock/`:
+En el cliente Android nativo se implementaron cinco suites automatizadas principales en `app/src/test/java/com/ispc/todostock/`:
 
 1. **`ValidadoresTest.java` (TK60 - PR #213, PR #226, PR #267):**
    - **Patrón de Diseño:** Arrange-Act-Assert (AAA).
@@ -260,7 +260,9 @@ En el cliente Android nativo se implementaron cuatro suites automatizadas princi
 3. **`LoginViewModelTest.java` (TK62 - PR #293):**
    - **Pruebas de ViewModel y Repositorio:** Evaluación de estados de UI de autenticación (`ResultadoLogin`), manejo de tokens JWT y emulación de llamadas asíncronas con `AuthRepository` simulado.
 4. **`network/ParseoRespuestasTest.java` (TK64 - PR #292):**
-   - **Pruebas de Integración de Red (MockWebServer):** Verificación del parseo de respuestas HTTP 200 OK en JSON hacia DTOs (`LoginResponse`, `SucursalDto`, `PerfilResponse`, `StockSucursalDto`) simular servidor REST real.
+   - **Pruebas de Integración de Red (MockWebServer - respuestas 200 OK):** Verificación del parseo de respuestas HTTP 200 OK en JSON hacia DTOs (`LoginResponse`, `SucursalDto`, `PerfilResponse`, `StockSucursalDto`).
+5. **`repositorio/AuthRepositoryTest.java` (TK65 - PR #295):**
+   - **Pruebas de Integración de Red con Manejo de Errores (MockWebServer - HTTP 500):** Verificación del manejo de fallas de servidor HTTP 500 y excepciones de red en `AuthRepository`, asegurando que el estado de UI `ResultadoLogin.Error` devuelva el mensaje descriptivo al usuario.
 
 ### 🐍 8.2 Cobertura de Pruebas Backend Django REST (`lib/Backend/`)
 El submódulo backend en `lib/` cuenta con suites automatizadas integradas en el pipeline de GitHub Actions (`.github/workflows/django-tests.yml`):

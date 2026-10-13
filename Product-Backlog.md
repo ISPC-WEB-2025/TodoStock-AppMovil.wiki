@@ -205,6 +205,7 @@
 | **#TK61** | `[AUT-UNIT-02]` Tests unitarios de stock bajo y mappers en `StockItemTest.java` | 2 | Sprint 2 | `feature/virginia_garcia-TK61` (PR #277) |
 | **#TK62** | `[AUT-UNIT-03]` Tests unitarios de LoginViewModel y repositorio simulado (`LoginViewModelTest.java`) | 2 | Sprint 2 | `feature/pedro_gonzalez-TK62` (PR #293) |
 | **#TK64** | `[AUT-NET-01]` Tests de integración de red con MockWebServer (`ParseoRespuestasTest.java`) | 2 | Sprint 2 | `test/candelaria_barjollo-TK64` (PR #292) |
+| **#TK65** | `[AUT-NET-02]` Tests de integración de red con MockWebServer simulando errores HTTP 500 (`AuthRepositoryTest.java`) | 2 | Sprint 2 | `test/candelaria_barjollo-TK65` (PR #295) |
 | **#TK80..89**| Plan de Pruebas, ejecución de casos de prueba y planilla de trazabilidad | 10 | Sprint 2 | `Testing-y-Calidad.md` |
 | **#TK96** | Informe de Accesibilidad y auditoría visual de la app | 1 | Sprint 2 | `Accesibilidad.md` |
 | **#TK110**| Casos de prueba de API y reporte de bugs del endpoint de registro | 1 | Sprint 2 | Reporte Bugs |

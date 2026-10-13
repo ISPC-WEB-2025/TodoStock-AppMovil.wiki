@@ -70,4 +70,4 @@ El ecosistema **TodoStock** se compone de tres proyectos interconectados y audit
 | **Movimientos Atómicos** | Traslados entre Sucursales | ✅ Operativo | `MovimientosActivity` | PR #185 (ADR-0002) |
 | **Soporte & Legislación** | Contacto, T&C, Baja | ✅ Operativo | `ContactoActivity` / `TerminosActivity` | PRs #192, #195, #217 (Ley 25.326) |
 | **Perfil Propio** | Datos de Usuario y Edición | ✅ Operativo | `PerfilActivity` / `EditarPerfilActivity` | PR #180 (ADR-0008) |
-| **Quality Assurance** | Unit & Network Testing (AAA / MockWebServer) | ✅ Operativo | `ValidadoresTest`, `StockItemTest`, `LoginViewModelTest`, `ParseoRespuestasTest` | PRs #213, #226, #277, #292, #293 (Suite 100% verde) |
+| **Quality Assurance** | Unit & Network Testing (AAA / MockWebServer) | ✅ Operativo | `ValidadoresTest`, `StockItemTest`, `LoginViewModelTest`, `ParseoRespuestasTest`, `AuthRepositoryTest` | PRs #213, #226, #277, #292, #293, #295 (Suite 100% verde) |

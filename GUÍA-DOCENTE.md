@@ -187,12 +187,14 @@ Contrastando el código fuente con el registro de Issues:
 
 ---
 
-### 🎨 8.4 Reestructuración UX, Adaptabilidad, Aprobaciones y Testing Automatizado (PRs #267, #275..#294)
+### 🎨 8.4 Reestructuración UX, Adaptabilidad, Aprobaciones y Testing Automatizado (PRs #267, #275..#295)
+- **Testing de Manejo de Errores HTTP 500 con MockWebServer (TK65 - PR #295):** Implementación de `AuthRepositoryTest.java` para verificar la captura y notificación de fallos de servidor e inestabilidad de red en `ResultadoLogin`.
 - **Aprobación y Carga de Usuarios (TK109 - PR #290):** Implementación de `CargarUsuarioFragment` para la aprobación de cuentas de registro pendientes según la jerarquía RBAC (SuperAdmin aprueba Admins; Admin aprueba Empleados).
 - **Adaptabilidad a Pantalla Apaisada y Tablet (TK41 - PR #294):** Adaptación de 11 layouts XML con `ScrollView`, márgenes ajustados, centrado de botones y preservación de estado de Spinners al rotar mediante `onSaveInstanceState`.
 - **Testing Unitario de ViewModel (TK62 - PR #293):** Incorporación de `LoginViewModelTest.java` para la verificación aislada de estados de inicio de sesión con repositorio simulado.
 - **Testing de Integración de Red con MockWebServer (TK64 - PR #292):** Implementación de `ParseoRespuestasTest.java` para la simulación de servidor REST HTTP 200 OK y parseo de DTOs JSON.
 - **Alta de Producto con Categoría (TK23 - PR #287):** Selección e integración de categoría de producto enviada a la API REST en `CargaProductoActivity`.
-- **Refuerzo de Testing Unitario Android (TK60 / TK61 - PR #267, PR #277):** Incorporación de `StockItemTest.java` para validaciones de stock bajo umbral y mappers DTO, eliminando los tests de plantilla genéricos de Android Studio.- **Ingreso Directo de Fecha por Teclado (Fix #281 - PR #283):** Entrada de fecha sin modal en `RegistroActivity` mediante máscara de texto `DD/MM/AAAA`.
+- **Refuerzo de Testing Unitario Android (TK60 / TK61 - PR #267, PR #277):** Incorporación de `StockItemTest.java` para validaciones de stock bajo umbral y mappers DTO, eliminando los tests de plantilla genéricos de Android Studio.
+- **Ingreso Directo de Fecha por Teclado (Fix #281 - PR #283):** Entrada de fecha sin modal en `RegistroActivity` mediante máscara de texto `DD/MM/AAAA`.
 - **Pantallas Intermedias / Hubs Operativos (TK113 - PR #276):** Integración de `MenuStockActivity` y `MenuMovimientosActivity`.
 - **Reorganización del Menú Principal (TK114 - PR #275):** Layout vertical accesible sin numeración estática en `MenuPrincipalActivity`.
