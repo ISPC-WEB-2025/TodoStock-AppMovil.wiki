@@ -159,7 +159,7 @@ Se presentó el **Incremento / MVP funcional del Sprint 1 (v1.0)** en Android (J
 
 ---
 
-## 📅 Sprint 2: Integración API REST, Autenticación JWT, Registro, Usuarios, Perfil, Legislación y Testing Unitario
+## 📅 Sprint 2: Integración API REST, Autenticación JWT, Registro, Usuarios, Perfil, Adaptabilidad & Testing
 
 *   **Periodo del Sprint 2:** 17 de septiembre de 2026 al 14 de octubre de 2026
 *   **Facilitador:** Octavio Arnaudo
@@ -169,7 +169,7 @@ Se presentó el **Incremento / MVP funcional del Sprint 1 (v1.0)** en Android (J
 
 ### 🎯 Sprint Planning (17/09/2026)
 
-* **Objetivo del Sprint 2:** Conectar la aplicación Android nativa con la API REST centralizada en Django, implementar la autenticación por JWT (`SesionManager` / `AuthInterceptor`), el registro de usuarios (`RegistroActivity` con validaciones de edad +18 y contraseñas robustas), la gestión de perfiles (`PerfilActivity`, `EditarPerfilActivity`), la opción de baja de cuenta (`BajaDeCuenta`), la sección legal (`TerminosActivity`), la autorización por roles (**Administrador** vs **Empleado** en `MenuPrincipalActivity`) y la suite de pruebas unitarias (`ValidadoresTest.java` con patrón AAA).
+* **Objetivo del Sprint 2:** Conectar la aplicación Android nativa con la API REST centralizada en Django (servidor Alwaysdata `https://todostock.alwaysdata.net/api/`), implementar la autenticación por JWT (`SesionManager` / `AuthInterceptor`), el registro de usuarios (`RegistroActivity` con DNI, correo y edad +18), la gestión de perfiles (`PerfilActivity`, `EditarPerfilActivity`), la administración de usuarios (`UsuariosActivosFragment` con diálogo modal de edición/baja - #TK37), la opción de baja voluntaria (`BajaDeCuenta`), la sección legal (`TerminosActivity`), el filtrado por roles (**SuperAdmin** / **Admin** / **Empleado**), la adaptabilidad a pantalla apaisada y tablet (#TK41), las pantallas puente de navegación (#TK113, #TK114), la suite de 5 clases de prueba unitarias/red (`ValidadoresTest`, `StockItemTest`, `LoginViewModelTest`, `ParseoRespuestasTest`, `AuthRepositoryTest`), las pruebas de UI con Espresso (`LoginFlujoTest`) y la colección de integración API con Postman (`PostmanConfig`).
 * **Compromiso de Story Points:** 106 SP (Total acumulado del proyecto: 142 SP).
 * **Estrategia de Ramas y Ciclo de Vida de Features:** Se acordó la creación de ramas temporales `feature/[integrante]-[TK]` partiendo de `develop`. Tras la aprobación de la revisión por pares (Peer Review) y la superación de pruebas de integración, cada rama se integra a `develop` mediante Pull Request y la rama remota temporal es eliminada para mantener el repositorio limpio y trazable.
 
@@ -187,7 +187,7 @@ Para consultar el registro de debates, minutas informales de reuniones, seguimie
 **18 de septiembre:**
 | Integrante | ¿Qué hice ayer? | ¿Qué haré hoy? | ¿Tengo impedimentos? |
 |---|---|---|---|
-| Aylén Bartolino Luna | Participé del Sprint Planning 2 y revisé la estructura del backend. | Crear la rama `feature/aylen_bartolino_luna-TK90` para configurar `ApiClient` con la URL base de la API REST y definir `AuthApiService` (#TK05, #TK90). | Ninguno. |
+| Aylén Bartolino Luna | Participé del Sprint Planning 2 y revisé la estructura de los endpoints de la API. | Crear la rama `feature/aylen_bartolino_luna-TK90` para configurar `ApiClient` con la URL base de la API REST y definir `AuthApiService` (#TK05, #TK90). | Ninguno. |
 | Candelaria Barjollo | Coordiné los DTOs de sucursales con el equipo backend. | Crear la rama `feature/candelaria_barjollo-TK12` e implementar la consulta `GET /api/inventario/sucursales/` con `SucursalDto` (#TK12). | Ninguno. |
 | Miguel Ángel Flores Meehan | Analicé el control de acceso según la respuesta de roles (`es_admin` vs `es_empleado`). | Crear la rama `feature/miguel_flores-TK48` para habilitar u ocultar componentes del menú en `MenuPrincipalActivity` (#TK48). | Ninguno. |
 | Virginia García | Estudié el endpoint de stock consolidado y por sucursal. | Crear la rama `feature/virginia_garcia-TK16` para conectar `GestionStockActivity` con `InventarioApiService` (#TK16). | Ninguno. |
@@ -226,21 +226,33 @@ Para consultar el registro de debates, minutas informales de reuniones, seguimie
 | Aylén Bartolino Luna | Completé `TerminosActivity` y la vista de baja de cuenta en `feature/aylen_bartolino_luna-TK52-terminos` (mergeado y rama borrada). | Crear la rama `feature/aylen_bartolino_luna-TK60` para escribir la suite de tests unitarios en `ValidadoresTest.java` (#TK60). | Ninguno. |
 | Candelaria Barjollo | Finalicé las pruebas de `PerfilActivity` y `EditarPerfilActivity` en `feature/candelaria_barjollo-TK94-TK95`. | Abrir el PR a `develop` e integrar los DTOs de perfil propio con la barra de navegación principal. | Ninguno. |
 | Miguel Ángel Flores Meehan | Ejecuté pruebas de autorización por roles comprobando que usuarios Empleados no puedan acceder al alta de productos. | Coordinar la integración de PRs (#160, #163, #164, #166) en `develop` eliminando las ramas originarias. | Ninguno. |
-| Virginia García | Verifiqué el comportamiento del RecyclerView ante respuestas de stock vacío. | Documentar las evidencias de prueba de inventario en `Testing-y-Calidad.md`. | Ninguno. |
+| Virginia García | Verifiqué el comportamiento del RecyclerView ante respuestas de stock vacío. | Documentar las evidencias de prueba de inventario en `Testing-y-Calidad`. | Ninguno. |
 | Pedro González | Verifiqué el formulario de contacto con mensajes de éxito vía Toast. | Realizar pruebas cruzadas sobre las vistas desarrolladas por Miguel y Candelaria. | Ninguno. |
 | Octavio Arnaudo | Creé la rama `feature/octavio_arnaudo_TK106` para actualizar el `README.md`, la Guía Docente y la especificación IEEE830 v2.0 (#TK101, #TK106). | Continuar con la consolidación documental y matriz de trazabilidad. | Ninguno. |
+
+---
+
+**08 de octubre:**
+| Integrante | ¿Qué hice ayer? | ¿Qué haré hoy? | ¿Tengo impedimentos? |
+|---|---|---|---|
+| Aylén Bartolino Luna | Conecté la app por defecto al servidor Alwaysdata (`ApiClient` PR #162), verifiqué contratos en Postman (#TK35) e implementé `RegistroActivity` con DNI y fecha de nacimiento (+18). | Escribir los 12 tests unitarios en `ValidadoresTest.java` (#TK60) y avanzar con la transferencia atómica de stock en `MovimientosActivity` (#TK27). | Ninguno. |
+| Candelaria Barjollo | Verifiqué la llamada `GET/PATCH /api/usuarios/me/` en `PerfilActivity` y `EditarPerfilActivity` (#TK94, #TK95). | Desarrollar `ParseoRespuestasTest.java` con `MockWebServer` (#TK64) para simulación de respuestas HTTP 200 OK. | Ninguno. |
+| Miguel Flores Meehan | Implementé la adaptabilidad a pantallas apaisadas (Landscape) y tablets mediante `ScrollView` y `onSaveInstanceState` en 11 layouts XML (#TK41 - PR #294). | Desarrollar la suite de prueba de UI automatizada con Espresso `LoginFlujoTest.java` (#TK70 - PR #299). | Ninguno. |
+| Virginia García | Conecté la consulta de stock real en `GestionStockActivity` (#TK16), implementé las alertas de stock bajo umbral (#TK17) y escribí `StockItemTest.java` (#TK61 - PR #277). | Desarrollar el listado de productos con búsqueda, edición dual y baja lógica (`activo = False` - #TK39 / PR #296). | Ninguno. |
+| Pedro González | Conecté `ContactoActivity` (#TK42) y desarrollé la carga de productos con selector de categorías en `CargaProductoActivity` (#TK23 / PR #287). | Desarrollar `UsuariosActivosFragment` para la gestión, edición y baja de usuarios con diálogo modal (#TK37 / PR #300). | Ninguno. |
+| Octavio Arnaudo | Redacté las plantillas de reporte de errores e issues de GitHub (#TK108) y estructuré la sección de ciberseguridad. | Diseñar y ejecutar la planilla de casos de prueba de seguridad (TC-SEG-01 al 05). | Ninguno. |
 
 ---
 
 **13 de octubre:**
 | Integrante | ¿Qué hice ayer? | ¿Qué haré hoy? | ¿Tengo impedimentos? |
 |---|---|---|---|
-| Aylén Bartolino Luna | Ejecuté los tests en `ValidadoresTest.java` en la rama `feature/aylen_bartolino_luna-TK60-AAA` alcanzando 100% de éxito. | Realizar los merges finales (#213, #226, #229) a `develop` y coordinar la rama de release a `main`. | Ninguno. |
-| Candelaria Barjollo | Verifiqué el flujo de edición de datos personales y actualización de pantalla. | Apoyar en la verificación de la compilación final del APK e instalación limpia. | Ninguno. |
-| Miguel Ángel Flores Meehan | Preparé la compilación Release del APK desde la rama `main` probando la conexión con el servidor Alwaysdata. | Generar el ejecutable APK final y verificar el despliegue del backend en producción. | Ninguno. |
-| Virginia García | Verifiqué las alertas visuales de stock bajo umbral con peticiones reales. | Asistir en la revisión final de la Wiki y Anexo II de capturas. | Ninguno. |
-| Pedro González | Validé las respuestas HTTP 200 y 400 en los formularios de contacto y productos. | Colaborar con la revisión del entregable y la documentación del repositorio. | Ninguno. |
-| Octavio Arnaudo | Consolidé las minutas de ceremonias, la guía docente y el `Product-Backlog.md`. | Liderar la preparación de la Sprint Review y Retrospectiva de cierre de proyecto. | Ninguno. |
+| Aylén Bartolino Luna | Ejecuté los tests en `ValidadoresTest.java` en la rama `feature/aylen_bartolino_luna-TK60-AAA` alcanzando 100% de éxito. Conecté el registro con backend real en Alwaysdata (`ApiClient`), verifiqué contratos en Postman (#TK35) e implementé `TerminosActivity` y 'Darme de baja' (`BajaDeCuenta`, #TK52). | Realizar los merges finales (#213, #226, #229) a `develop` y coordinar la rama de release a `main`. | Ninguno. |
+| Candelaria Barjollo | Verifiqué el flujo de edición de datos personales (`PerfilActivity` / `EditarPerfilActivity` - #TK94, #TK95), implementé `ParseoRespuestasTest.java` (#TK64) y los tests de `AuthRepositoryTest.java` con `MockWebServer` (#TK65 - PR #295, PR #297). | Apoyar en la verificación de la compilación final del APK e instalación limpia. | Ninguno. |
+| Miguel Ángel Flores Meehan | Implementé la adaptabilidad a pantalla apaisada y tablet (#TK41 - PR #294), desarrollé la prueba de UI con Espresso `LoginFlujoTest.java` (#TK70 - PR #299) e integré las pantallas puente `MenuStockActivity` y `MenuMovimientosActivity` (#TK113 - PR #276). | Generar el ejecutable APK final y verificar el despliegue del backend en producción. | Ninguno. |
+| Virginia García | Conecté la consulta de stock real en `GestionStockActivity` (#TK16), implementé alertas de stock bajo umbral (#TK17), la suite `StockItemTest.java` (#TK61) y el módulo de catálogo con búsqueda, edición dual y baja lógica (`activo = False` - #TK39 / PR #296). | Asistir en la revisión final de la Wiki y Anexo II de capturas. | Ninguno. |
+| Pedro González | Desarrollé `ContactoActivity` (#TK42), `CargaProductoActivity` con categorías (#TK23 / PR #287), la gestión de usuarios en `UsuariosActivosFragment` (#TK37 / PR #300), `LoginViewModelTest.java` (#TK62 / PR #293) y los casos de seguridad (#TK55..59). | Colaborar con la revisión del entregable y la documentación del repositorio. | Ninguno. |
+| Octavio Arnaudo | Consolidé las minutas de ceremonias, la guía docente (`GUÍA-DOCENTE`), el plan de riesgos (#TK53), las plantillas de GitHub (#TK108) y el `Product-Backlog`. | Liderar la preparación de la Sprint Review y Retrospectiva de cierre de proyecto. | Ninguno. |
 
 ---
 
@@ -259,13 +271,18 @@ Para consultar el registro de debates, minutas informales de reuniones, seguimie
 1. **Autenticación y Sesión Segura:** `LoginActivity`, `LoginViewModel`, `AuthRepository`, `AuthInterceptor` e inyección de token Bearer con persistencia aislada en `SesionManager` (desarrollado en ramas `feature/aylen_bartolino_luna-TK05-TK06`, `fix-ResultadoLogin` y `feature/miguel_flores-TK48`, integradas a `develop` mediante PRs #49, #50, #160).
 2. **Registro de Usuarios y Validaciones:** `RegistroActivity` conectada a `POST /api/usuarios/registro/` con validaciones en `Validadores.java` (DNI, email, edad mínima +18 y contraseñas robustas) (desarrollado en ramas `feature/aylen_bartolino_luna-TK34-TK47`, `TK34-edad-minima` y `TK34-mensajes`, integradas mediante PRs #173, #174, #223).
 3. **Perfil Propio y Baja Voluntaria:** `PerfilActivity`, `EditarPerfilActivity` y `BajaDeCuenta` enlazados a `GET/PATCH /api/usuarios/me/` y `POST /api/usuarios/desactivar/` (desarrollado en ramas `feature/candelaria_barjollo-TK94-TK95` y `feature/aylen_bartolino_luna-TK52`, integradas mediante PRs #180, #184, #195).
-4. **Inventario y Operatoria en Tiempo Real:** `SeleccionSucursalActivity`, `GestionStockActivity`, `CargaProductoActivity` y `MovimientosActivity` sincronizados con el backend Django (desarrollado en ramas `feature/candelaria_barjollo-TK12`, `feature/virginia_garcia-TK16`, `feature/pedro_gonzalez-TK93` y `feature/aylen_bartolino_luna-TK27-api`, integradas mediante PRs #185, #197, #216, #220).
-5. **Soporte y Legislación:** Formulario de contacto en `ContactoActivity` y sección legal en `TerminosActivity` (desarrollado en ramas `feature/pedro_gonzalez-TK42` y `feature/octavio_arnaudo-TK105`, integradas mediante PRs #192, #217).
-6. **Pruebas Unitarias de Calidad:** Suite automatizada [ValidadoresTest.java](https://github.com/ISPC-WEB-2025/TodoStock-AppMovil/tree/develop/app/src/test/java/com/ispc/todostock/validacion/ValidadoresTest.java) en `app/src/test/java/com/ispc/todostock/validacion/` aplicando el patrón Arrange-Act-Assert (AAA) (desarrollado en ramas `feature/aylen_bartolino_luna-TK60`, `TK60-AAA`, integradas mediante PRs #213, #226).
-7. **Documentación e Infraestructura:** SRS IEEE 830 v2.0 completa, Diagrama de navegabilidad, Guía docente (`GUÍA-DOCENTE.md`), Product Backlog consolidado, README y APK compilado en `main` (desarrollado en rama `feature/octavio_arnaudo_TK106` y `feature/miguel_flores-revision-backlog`, integradas mediante PRs #229, #231).
+4. **Inventario y Operatoria en Tiempo Real:** `SeleccionSucursalActivity`, `GestionStockActivity`, `CargaProductoActivity` con categorías, y `MovimientosActivity` atómicos (desarrollado en ramas `feature/candelaria_barjollo-TK12`, `feature/virginia_garcia-TK16`, `feature/pedro_gonzalez-TK93` y `feature/aylen_bartolino_luna-TK27-api`, integradas mediante PRs #185, #197, #216, #220, #287).
+5. **Catálogo & Gestión de Usuarios:** Listado de productos con búsqueda, edición dual y baja lógica (`activo = False` - PR #296 / #TK39 / ADR-0010) y administración de perfiles en `UsuariosActivosFragment` con diálogo modal (PR #300 / #TK37 / ADR-0008).
+6. **Hubs Operativos y Accesibilidad:** Pantallas puente `MenuStockActivity`, `MenuMovimientosActivity` (#TK113) y menú vertical accesible (#TK114) con adaptabilidad apaisada/tablet (#TK41 / PR #294).
+7. **Soporte y Legislación:** Formulario de contacto en `ContactoActivity` y sección legal en `TerminosActivity` (desarrollado en ramas `feature/pedro_gonzalez-TK42` y `feature/octavio_arnaudo-TK105`, integradas mediante PRs #192, #217).
+8. **Calidad y Testing Automatizado:**
+   - **5 Suites Unitarias/Red:** `ValidadoresTest.java` (TK60), `StockItemTest.java` (TK61), `LoginViewModelTest.java` (TK62), `ParseoRespuestasTest.java` (TK64) y `AuthRepositoryTest.java` (TK65 - HTTP 200/500 con `MockWebServer`).
+   - **Pruebas de UI Automatizadas (Espresso):** `LoginFlujoTest.java` (#TK70 - PR #299) con Page Object Model, `AccessibilityChecks.enable()` e `IdlingResource`.
+   - **Colección Postman / Newman:** Suite de integración API de productos (`PostmanConfig.java` - #TK68 - PR #298).
+9. **Documentación e Infraestructura:** SRS IEEE 830 v2.0 completa, Diagrama de navegabilidad, Guía docente (`GUÍA-DOCENTE`), Product Backlog consolidado, README, plantillas GitHub (#TK108) y APK compilado en `main` (integradas mediante PRs #229, #231, #249).
 
 #### Feedback de la Cátedra:
-- Se destacó el alto nivel de madurez técnica, la solidez de la arquitectura en capas, la correcta trazabilidad de las ramas feature en Git y el estricto cumplimiento del estándar IEEE 830 y las políticas de ciberseguridad y calidad.
+- Se destacó el alto nivel de madurez técnica, la solidez de la arquitectura en capas, la correcta trazabilidad de las más de 90 Pull Requests y el estricto cumplimiento del estándar IEEE 830 y las políticas de ciberseguridad y calidad.
 
 ---
 
@@ -275,21 +292,21 @@ Para consultar el registro de debates, minutas informales de reuniones, seguimie
 |---|---|
 | **Fecha** | 14 de octubre de 2026 |
 | **Duración** | 45 minutos |
-| **Participantes** | Todo el equipo CodeLab |
+| **Participantes** | Todo el equipo CodeLab (Virginia García, Miguel Flores, Candelaria Barjollo, Aylén Bartolino Luna, Pedro González, Octavio Arnaudo) |
 | **Herramienta** | Issue de Planning Poker en GitHub / WhatsApp y Google Meet |
 
 #### ¿Qué salió bien?
 - Excelente comunicación del equipo a través de WhatsApp, Google Meet y GitHub.
-- Conexión completa de las 10 Activities nativas con la API REST de Django.
-- Manejo impecable de ramas de características (`feature/`): más de 25 ramas temporales creadas, revisadas vía PR y eliminadas tras el merge exitoso a `develop`, manteniendo el repositorio ordenado.
-- Cumplimiento del 100% de las Historias de Usuario (#US01 a #US12) y Tareas Técnicas (#TK01 a #TK112).
-- Entrega de la suite de pruebas unitarias en `ValidadoresTest.java` aplicando el patrón AAA.
+- Conexión completa de las 10 Activities nativas y Fragments con la API REST de Django en Alwaysdata.
+- Manejo impecable de ramas de características (`feature/`): más de 25 ramas temporales creadas, revisadas vía PR y eliminadas tras el merge exitoso a `develop`, manteniendo el repositorio limpio.
+- Cumplimiento del 100% de las Historias de Usuario (#US01 a #US12) y Tareas Técnicas (#TK01 a #TK114).
+- Entrega de las 5 suites de pruebas unitarias y de red, la suite de UI automatizada con Espresso y la colección Postman.
 
 #### ¿Qué se puede mejorar?
-- Continuar optimizando la gestión de latencia de red en conexiones móviles lentas.
+- Continuar optimizando la gestión de latencia de red ante conexiones móviles inestables mediante estrategias de almacenamiento en caché.
 
 #### Acuerdos y Compromisos Futuros:
-- Mantener los estándares de GitFlow, revisiones por pares mediante Pull Requests y limpieza de ramas temporales en futuras etapas evolutivas del sistema.
+- Mantener los estándares de GitFlow, revisiones por pares mediante Pull Requests y la cultura de calidad y automatización en futuras etapas evolutivas del sistema TodoStock Mobile.
 
 ---
 
