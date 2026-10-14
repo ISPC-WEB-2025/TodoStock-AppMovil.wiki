@@ -71,6 +71,69 @@ El submódulo backend en `lib/` cuenta con suites automatizadas integradas en el
 
 ---
 
+### 🚀 1.5 Cómo Ejecutar los Tests Automatizados (Guía Paso a Paso — #TK84)
+
+Para que cualquier integrante del equipo o evaluador pueda replicar y ejecutar la totalidad de las pruebas automatizadas del proyecto, se deben respetar los siguientes requisitos de entorno y comandos:
+
+#### ⚙️ Requisitos Previos del Entorno
+* **IDE:** Android Studio Giraffe (2022.3.1) — versión oficial fijada para el proyecto.
+* **JDK:** **Java 17** provisto internamente por Android Studio Giraffe (carpeta `jbr/`).  
+  > ⚠️ **Importante:** NO utilizar el JDK 21 del sistema operativo ni ejecutar Gradle desde una terminal externa desvinculada de Android Studio, ya que genera incompatibilidad con el Gradle Wrapper 8.0.
+* **Emulador / Dispositivo:** AVD `Pixel_6_API_33` (Android 13.0 - Tiramisu, API Level 33, arquitectura x86_64).
+* **Credenciales de Prueba (`secrets.properties`):** Para los tests instrumentados de UI que interactúan con el backend real, asegurarse de contar con el archivo `secrets.properties` en la raíz de la app (basado en `secrets.properties.example`):
+  ```properties
+  TEST_USER_EMAIL="admin@todostock.com"
+  TEST_USER_PASSWORD="tu_password_segura"
+  ```
+
+---
+
+#### 🧪 1. Pruebas Unitarias Locales e Integración (`testDebugUnitTest`)
+Se ejecutan sobre la JVM local de desarrollo sin requerir emulador ni conexión de red, cubriendo validaciones de reglas de negocio (`ValidadoresTest`), ViewModels (`LoginViewModelTest`), lógica de stock (`StockItemTest`) y simulación de respuestas HTTP 200 y 500 con MockWebServer (`ParseoRespuestasTest`, `AuthRepositoryTest`).
+
+* **Comando por terminal (dentro de Android Studio Giraffe):**
+  ```powershell
+  ./gradlew testDebugUnitTest
+  ```
+  *(o desde el árbol de proyecto: click derecho sobre la carpeta `app/src/test/java` → **Run 'Tests in todostock'**).*
+* **Ubicación del Reporte HTML generado:**
+  ```text
+  app/build/reports/tests/testDebugUnitTest/index.html
+  ```
+
+---
+
+#### 🤖 2. Pruebas Instrumentadas de UI con Espresso (`connectedDebugAndroidTest`)
+Ejecutan el flujo crítico de inicio de sesión (`LoginFlujoTest`) sobre el emulador Android, utilizando el patrón **Screen Object** (`LoginScreen`, `MenuPrincipalScreen`), sincronización determinística con `IdlingResource` (sin `Thread.sleep()`) y verificación automática de accesibilidad en cada acción (`AccessibilityChecks.enable()`).
+
+1. Iniciar previamente el emulador `Pixel_6_API_33` desde el Device Manager de Android Studio.
+2. Ejecutar la suite instrumentada:
+   ```powershell
+   ./gradlew connectedDebugAndroidTest
+   ```
+   *(o click derecho sobre `LoginFlujoTest` en `app/src/androidTest/java` → **Run 'LoginFlujoTest'**).*
+* **Ubicación del Reporte HTML generado:**
+  ```text
+  app/build/reports/androidTests/connected/index.html
+  ```
+
+---
+
+#### 🌐 3. Pruebas de Contratos de API con Newman / Postman (Headless)
+Ejecución de colecciones de integración sobre el catálogo de productos contra el backend de producción:
+```bash
+newman run tests/api/productos.postman_collection.json -e tests/api/alwaysdata.postman_environment.json
+```
+
+---
+
+#### 🐍 4. Pruebas Automatizadas de Backend Django REST (`lib/Backend/`)
+```bash
+python manage.py test usuarios inventario
+```
+
+---
+
 ## 📋 2. Criterios de Ejecución y Asignaciones (Sprint 2 & Sprint 1)
 
 ### Aclaración sobre la ejecución de los casos de prueba (Hoja [Aclaraciones](https://docs.google.com/spreadsheets/d/1W3yR2TZJiWFqeGJ7NlSx_uIQXClxOI8k/edit?gid=2099542543#gid=2099542543))

@@ -110,6 +110,22 @@ Durante la validación automática de la suite de pruebas del backend en la inte
 * 🧩 **Modelo Relacional Lógico**:
     * Archivo de imagen: [TodoStock-Modelo relacional (lógico)-corregido3.png](https://github.com/ISPC-WEB-2025/TodoStock/blob/main/Docs/Diagrams/TodoStock-Modelo%20relacional%20(l%C3%B3gico)-corregido3.png)
 
+### 💡 Observaciones Clave sobre los Diagramas (Criterio de Diseño y Evolución del Backlog)
+
+Para una correcta interpretación de los diagramas UML, DER y el modelo relacional frente a la implementación final en la aplicación móvil y la API:
+
+1. **Unificación Operativa de Roles (Modelo Relacional vs. App Mobile — [ADR-0007](https://github.com/ISPC-WEB-2025/TodoStock/blob/main/Docs/ADR/0007-unificacion-roles-deposito-vendedor-en-empleado.md) y [ADR-0008](https://github.com/ISPC-WEB-2025/TodoStock/blob/main/Docs/ADR/0008-blindaje-jerarquia-admin-y-autoservicio-perfil.md)):**
+   * **En la base de datos (MySQL / DER):** Se preservan los tres roles relacionales normalizados: `ADMINISTRADOR`, `VENTAS` y `DEPOSITO` en la tabla `roles`.
+   * **En la App Mobile:** Al no haberse desarrollado un flujo exclusivo para el rol de depósito en la app, se decidió por simplicidad funcional unificarlo con el de vendedor bajo la abstracción `@property es_empleado` (rol operativo **"Empleado"**). Para la administración, se diferencia al **SuperAdministrador** (`is_superuser=True`) frente al **Administrador estándar** para el control de altas y permisos.
+
+2. **Comportamiento en Eliminación de Productos y Stock Inicial (Issue #282 / [ADR-0010](https://github.com/ISPC-WEB-2025/TodoStock/blob/main/Docs/ADR/0010-baja-logica-productos-y-auditoria.md)):**
+   * En el backend actual, al crear un producto nuevo se generan automáticamente registros de stock en cero en todas las sucursales. Esto provocaba que el endpoint `DELETE` del backend bloqueara la eliminación física al detectar registros asociados en la tabla de stock (reportado en Issue #282).
+   * Al detectarse cerca del cierre del sprint, se decidió no arriesgar la estabilidad del backend en producción y resolver el manejo desde el frontend mediante baja lógica (`activo = False`), dejando documentada la refactorización para futuras versiones.
+
+3. **Desactivación de Usuarios y Anonimización Pendiente ([ADR-0009](https://github.com/ISPC-WEB-2025/TodoStock/blob/main/Docs/ADR/0009-modelo-log-auditoria-desacoplado.md) / Ley 25.326):**
+   * La baja de cuenta (voluntaria o administrativa) actualmente desactiva al usuario marcando `is_active = False` para bloquear el inicio de sesión (`HTTP 403`), conservando el registro histórico para auditoría en `LogAuditoria`.
+   * La anonimización completa de los datos personales (nombre, email, DNI) quedó documentada como un Issue en el backlog para próximas etapas, al tratarse del sprint final de la materia.
+
 ---
 
 ## 📚 6. Guía de Documentación Técnica en Repositorio TodoStock
