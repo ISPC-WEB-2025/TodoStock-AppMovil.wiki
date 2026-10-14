@@ -78,10 +78,7 @@ Para prevenir ataques de fuerza bruta y asegurar las cuentas de los usuarios:
 - **Secreción de Claves:** Eliminación total de claves hardcodeadas en el código fuente, utilizando variables de entorno `.env` en el servidor Alwaysdata (cumpliendo la tarea #TK45).
 - **Protección CORS y Headers HTTP:** Configuración restringida de `CORS_ALLOWED_ORIGINS` y `ALLOWED_HOSTS` para impedir consumo no autorizado desde orígenes web no permisionados.
 
-
-# # Plan de Seguridad y Gestión de Riesgos - TodoStock
-
-# ##  Matriz de riesgos y medidas
+#  Matriz de riesgos y medidas
 
 | # | Medida / Política | ¿Qué problema evita? | ¿Cómo lo resolvimos en el sistema? | Revisión y frecuencia | Responsable |
 |---|---|---|---|---|---|
