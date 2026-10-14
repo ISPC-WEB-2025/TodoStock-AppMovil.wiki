@@ -189,7 +189,8 @@ Contrastando el código fuente con el registro de Issues:
 
 ---
 
-### 🎨 8.4 Reestructuración UX, Adaptabilidad, Aprobaciones y Testing Automatizado (PRs #267, #275..#300)
+### 🎨 8.4 Reestructuración UX, Adaptabilidad, Aprobaciones y Testing Automatizado (PRs #267, #275..#301)
+- **Módulo de Ayuda e Información de App (TK40 - PR #301):** Implementación de `AyudaActivity`, reproductor de video tutorial adaptativo sin barras negras en `ComoUsarActivity` (`VideoView` con preservación de segundo actual al rotar vía `onSaveInstanceState`) e información técnica del sistema en `InfoAppActivity` leyendo dinámicamente la versión desde `BuildConfig.VERSION_NAME`.
 - **Gestión, Edición y Baja de Usuarios (TK37 - PR #300):** Implementación en `UsuariosActivosFragment` y `UsuarioApiService` con diálogo modal para edición de datos y baja de usuarios respetando la jerarquía RBAC (ADR-0008).
 - **Pruebas de UI con Espresso y Page Objects (AUT-UI-01 - TK70 - PR #299):** Automatización del flujo completo desde Login hasta el Menú Principal en `LoginFlujoTest.java` utilizando Page Object Model (`LoginScreen`, `MenuPrincipalScreen`), `AccessibilityChecks.enable()` e `IdlingResource`.
 - **Suite Postman de Integración de API (AUT-API-02 - TK68 - PR #298):** Implementación de la colección de integración de catálogo de productos e infraestructura utilitaria en `PostmanConfig.java`.
