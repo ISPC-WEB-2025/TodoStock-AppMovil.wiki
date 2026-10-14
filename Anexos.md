@@ -52,13 +52,14 @@
 
 ---
 
-#### 5. Carga de Producto (CargaProductoActivity - #TK21/#TK22/#TK23) y Detalle (#TK38/#TK39)
-* **CargaProductoActivity:** Formulario administrativo para dar de alta nuevos artículos en el sistema completando Nombre, Descripción, Categoría, Precio de Venta y Código SKU.
-* **Detalle de Producto:** Vista de detalle y consulta de información de un artículo específico en catálogo.
+#### 5. Catálogo, Alta y Edición de Productos (#TK21/#TK23/#TK38/#TK39)
+* **Catálogo Completo de Productos:** Módulo de listado con barra de búsqueda en tiempo real, filtrado e inhabilitación lógica (`activo = False` - ADR-0010).
+* **Carga y Alta de Producto:** Formulario administrativo para dar de alta nuevos artículos seleccionando categoría desde desplegable dinámico.
+* **Edición de Producto:** Edición parcial (`PATCH /api/inventario/productos/{id}/`) activada con `EXTRA_ID_PRODUCTO` en `CargaProductoActivity`.
 
-| Carga de Producto (Formulario) | Detalle de Producto |
-| :---: | :---: |
-| <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_gestion.png" alt="Carga de Producto" width="320"><br/>*(CargaProductoActivity - TK21/22/23)* | <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_producto.png" alt="Detalle de Producto" width="320"><br/>*(DetalleProducto - TK38/39)* |
+| Catálogo & Búsqueda de Productos | Carga de Producto (Formulario) |                                                                                Edición de Producto                                                                                 |
+| :---: | :---: |:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
+| <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_productos.png" alt="Catálogo de Productos" width="320"><br/>*(CatálogoProductos - TK39)* | <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_gestion.png" alt="Carga de Producto" width="320"><br/>*(CargaProductoActivity - TK21/23)* | <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261013_editar.png" alt="Edición de Producto" width="320"><br/>*(EdicionProducto - TK38/39)* |
 
 ---
 
@@ -82,20 +83,31 @@
 
 ---
 
-#### 8. Administración de Usuarios (#TK36) y Registros Pendientes (#TK109)
-* **Administración y Listado de Usuarios:** Panel administrativo para listar, modificar rol y gestionar cuentas de empleados y administradores.
+#### 8. Administración de Usuarios (#TK36/#TK37) y Registros Pendientes (#TK109)
+* **Administración y Listado de Usuarios (`UsuariosActivosFragment`):** Panel administrativo para listar, modificar rol y gestionar cuentas de empleados y administradores con diálogo modal de edición/baja.
 * **Cargar Usuario:** Formulario de alta y edición de datos de usuario desde la administración.
-* **Aprobación de Usuarios Pendientes:** Pantalla de revisión y aprobación de registros pendientes según la jerarquía de roles (SuperAdmin aprueba Admins; Admin aprueba Empleados).
+* **Aprobación de Usuarios Pendientes (`CargarUsuarioFragment`):** Pantalla de revisión y aprobación de registros pendientes según la jerarquía de roles (SuperAdmin aprueba Admins; Admin aprueba Empleados).
 
-| Listado de Usuarios | Cargar Usuario (Formulario) | Registros Pendientes |
+| Listado & Edición de Usuarios | Cargar Usuario (Formulario) | Registros Pendientes |
 | :---: | :---: | :---: |
-| <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_usuarios.png" alt="Listado Usuarios" width="320"><br/>*(GestionUsuarios - TK36)* | <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_usuario.png" alt="Cargar Usuario" width="320"><br/>*(CargarUsuario - TK36)* | <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_pendientes.png" alt="Registros Pendientes" width="320"><br/>*(AprobacionPendientes - TK109)* |
+| <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261013_usuarios.png" alt="Listado Usuarios" width="320"><br/>*(GestionUsuarios - TK36/37)* | <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_usuario.png" alt="Cargar Usuario" width="320"><br/>*(CargarUsuario - TK36)* | <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_pendientes.png" alt="Registros Pendientes" width="320"><br/>*(AprobacionPendientes - TK109)* |
+
+---
+
+#### 9. Ayuda Visual, Información del Sistema y Video Demostrativo (#TK40)
+* **AyudaActivity (Instructivo Visual):** Guía interactiva de usuario que explica el flujo de navegación, consulta de stock, traslados entre sucursales y gestión de productos.
+* **Información del Sistema:** Muestra la versión compilada de TodoStock Mobile, licencias de código abierto, entorno del servidor en Alwaysdata y soporte técnico.
+* **Video Demostrativo de Ayuda:** Demostración interactiva de navegación y ayuda integrada en la pantalla.
+
+|                                                                         Instructivo de Ayuda                                                                          |                                                                             Información & Créditos                                                                              |                                                                               Video Demostrativo                                                                                |
+|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------:|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
+| <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_ayuda.png" alt="Ayuda Visual" width="320"><br/>*(AyudaActivity - TK40)* | <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_info.png" alt="Información de la App" width="320"><br/>*(AcercaDe / Info - TK40)* | <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_video.png" alt="Video Demostrativo Ayuda" width="320"><br/>*(Video Ayuda - TK40)* |
 
 ---
 
 ## 📊 4. Matriz Resumen de Cobertura de Pantallas del MVP
 
-| # | Activity (Pantalla) | Sprint | Funcionalidad / US | Estado Visual & Documental |
+| # | Activity / Pantalla | Sprint | Funcionalidad / US | Estado Visual & Documental |
 | :-: | :--- | :-: | :--- | :-: |
 | **1** | `SplashActivity` | Sprint 1 | Inicio y Carga de App | ✅ Capturada y Documentada |
 | **2** | `LoginActivity` | Sprint 1 / 2 | Autenticación JWT / US01 | ✅ Capturada y Documentada |
@@ -103,12 +115,17 @@
 | **4** | `MenuPrincipalActivity` | Sprint 1 / 2 | Hub Navegación / US01 | ✅ Capturada y Documentada |
 | **5** | `SeleccionSucursalActivity` | Sprint 1 / 2 | Selección Sucursal / US02 | ✅ Capturada y Documentada |
 | **6** | `GestionStockActivity` | Sprint 1 / 2 | Inventario y Alertas / US03 | ✅ Capturada y Documentada |
-| **7** | `CargaProductoActivity` | Sprint 1 / 2 | Alta de Productos / US04 | ✅ Capturada y Documentada |
-| **8** | `MovimientosActivity` | Sprint 1 / 2 | Traslado de Stock / US05 | ✅ Capturada y Documentada |
-| **9** | `ContactoActivity` | Sprint 1 / 2 | Soporte e Incidencias / US06 | ✅ Capturada y Documentada |
-| **10**| `PerfilActivity` | Sprint 2 | Perfil de Usuario | ✅ Capturada y Documentada |
-| **11**| `MenuStockActivity` | Sprint 2 | Hub Intermedio de Gestión de Stock (#TK113) | ✅ Documentada (PR #276) |
-| **12**| `MenuMovimientosActivity` | Sprint 2 | Hub Intermedio de Movimientos (#TK113) | ✅ Documentada (PR #276) |
+| **7** | `CargaProductoActivity` | Sprint 1 / 2 | Alta y Edición de Productos / US04 | ✅ Capturada y Documentada |
+| **8** | `Catálogo de Productos` | Sprint 2 | Búsqueda, Edición y Baja Lógica / US09 | ✅ Capturada y Documentada |
+| **9** | `MovimientosActivity` | Sprint 1 / 2 | Traslado de Stock / US05 | ✅ Capturada y Documentada |
+| **10**| `ContactoActivity` | Sprint 1 / 2 | Soporte e Incidencias / US06 | ✅ Capturada y Documentada |
+| **11**| `PerfilActivity` | Sprint 2 | Perfil de Usuario | ✅ Capturada y Documentada |
+| **12**| `EditarPerfilActivity` | Sprint 2 | Gestión de Credenciales | ✅ Capturada y Documentada |
+| **13**| `UsuariosActivosFragment` | Sprint 2 | Gestión, Edición y Baja de Usuarios (#TK37) | ✅ Capturada y Documentada |
+| **14**| `CargarUsuarioFragment` | Sprint 2 | Aprobación de Usuarios Pendientes (#TK109) | ✅ Capturada y Documentada |
+| **15**| `AyudaActivity` | Sprint 2 | Instructivo de Ayuda e Info (#TK40) | ✅ Capturada y Documentada |
+| **16**| `MenuStockActivity` | Sprint 2 | Hub Intermedio de Gestión de Stock (#TK113) | ✅ Documentada (PR #276) |
+| **17**| `MenuMovimientosActivity` | Sprint 2 | Hub Intermedio de Movimientos (#TK113) | ✅ Documentada (PR #276) |
 
 ---
 
@@ -117,6 +134,7 @@
 ### 📽️ 5.1 Registro de Grabaciones de Demostración en Ejecución
 - **Video Demostrativo MVP Sprint 1:** Demostración en emulador/dispositivo físico del flujo de navegación base, validación de formularios y 7 pantallas principales ([Ver Video Sprint 1](https://drive.google.com/file/d/102aFGp2bT5qpjoBdvAve6w-1SrNy6dgX/view?usp=sharing)).
 - **Video Demostrativo MVP Sprint 2:** Demostración del incremento completo: autenticación JWT con `SesionManager`, registro de usuarios con validaciones +18, perfil y baja voluntaria, gestión de stock en tiempo real, traslados entre sucursales y suite de pruebas unitarias ([Ver Video Sprint 2](https://drive.google.com/file/d/102aFGp2bT5qpjoBdvAve6w-1SrNy6dgX/view?usp=sharing)).
+- **Video Demostrativo de Tutorial (#TK40):** Captura y vista previa interactiva de la pantalla de ayuda e instructivo de la app ([Ver Captura Video Ayuda](https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_video.png)).
 
 ---
 [Volver al Home](Home) | [Ver Diagrama de Navegabilidad Detallado](Navegabilidad)
