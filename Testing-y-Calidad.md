@@ -246,9 +246,107 @@ Se aplican pruebas desde las fases tempranas del desarrollo para reducir costes 
 
 ---
 
-### TC-SEG-01 a TC-SEG-05 - Seguridad & Hardening
-* **Desarrollados y Diseñados por:** Aylén Bartolino Luna / Pedro González  
+### TC-SEG-01 a TC-SEG-06- Seguridad & Hardening (#RNF-SEG)
+* **Desarrollados y Diseñados por:** Aylén Bartolino Luna / Pedro González / Octavio Arnaudo
 * **Referencia Externa:** [Ver Hoja Seguridad](https://docs.google.com/spreadsheets/d/1W3yR2TZJiWFqeGJ7NlSx_uIQXClxOI8k/edit?gid=2083563036#gid=2083563036)
+
+#### TC-SEG-04: Fuerza bruta — bloqueo temporal del login y registro en auditoría
+* **ID #:** TC-SEG-04
+* **HU / Tareas:** RNF-SEG (#68) - US14, TK58 (depende de TK46 y TK51)
+* **Título:** Fuerza bruta: bloqueo temporal del login y registro en auditoría
+* **Descripción:** Verificar que, después de 5 intentos de login en el mismo minuto, el siguiente se rechaza aunque la contraseña sea correcta, que se puede volver a entrar pasado el minuto y que el bloqueo queda registrado en la auditoría.
+* **Política de Seguridad:** Protección contra fuerza bruta (límite de intentos de login - TK46, PR #307)
+* **Frecuencia:** En cada release
+* **Precondiciones:**
+  1. App instalada desde develop.
+  2. Backend en Alwaysdata con límite de login (TK46, PR #307) y auditoría (TK51) desplegados.
+  3. Cuenta de prueba activa (`test_pedro1@test.com`).
+  4. Esperar 1 minuto sin intentos antes de empezar.
+  5. Cuenta de Administrador con acceso al panel de Django.
+* **Datos de Prueba:** Cuenta `test_pedro1@test.com` | Contraseña incorrecta cualquiera
+* **Pasos:**
+  1. Abrir la app en Login.
+  2. Ingresar el email de la cuenta de prueba con contraseña incorrecta y tocar Ingresar; repetir hasta completar 5 intentos dentro del mismo minuto.
+  3. Antes de que pase el minuto, ingresar la contraseña correcta.
+  4. Esperar 60 segundos e ingresar de nuevo con la contraseña correcta.
+  5. En `https://todostock.alwaysdata.net/admin/` (Administrador) abrir Usuarios > Logs de Auditoría y buscar los eventos.
+* **Resultado Esperado:**
+  1-2. Los 5 intentos muestran "Email o contraseña incorrectos."
+  3. El login se rechaza aunque la contraseña sea correcta: la app muestra "No se pudo iniciar sesión. Intentá de nuevo más tarde."
+  4. Pasado el minuto, el login es exitoso y entra al Menú Principal.
+  5. La auditoría tiene 5 registros "Intento de inicio de sesión fallido", 1 "Bloqueo por exceso de intentos" y 1 "Inicio de sesión exitoso".
+* **Status:** PASS
+* **Prioridad:** Alta
+* **#Etiquetas:** #Seguridad #FuerzaBruta #Auditoría #Login #CajaNegra #Negativa
+* **Evidencias:** `tk58_django auditoria`, `tk58_login correcto`, `tk58_paso2 intentos fallidos`, `tk58_paso3 bloqueo`
+* **Diseñado por:** Pedro González
+* **Ejecutado por:** Pedro González
+* **Fecha de Ejecución:** 12/10/2026
+* **Resultado Obtenido:** Los 5 intentos con contraseña incorrecta mostraron "Email o contraseña incorrectos." (20:19). El intento siguiente con contraseña correcta se rechazó con "No se pudo iniciar sesión. Intentá de nuevo más tarde.". A las 20:20, pasado el minuto, el login fue exitoso. En Logs de Auditoría quedaron los 5 "Intento de inicio de sesión fallido", el "Bloqueo por exceso de intentos" y el "Inicio de sesión exitoso".
+* **Comentarios:** El límite cuenta todos los pedidos de login por IP en el último minuto. La auditoría registra un "Bloqueo por exceso de intentos" por cada intento rechazado. Ante el bloqueo, la app muestra el mensaje genérico de error.
+
+---
+
+#### TC-SEG-05: Legislación y auditoría — aceptación de términos y baja de cuenta
+* **ID #:** TC-SEG-05
+* **HU / Tareas:** US07 (#61) - Registro, US11 (#67) - Términos y baja, RNF-SEG (#68) - TK59 (depende de TK52 y TK51)
+* **Título:** Legislación y auditoría: aceptación de términos y baja de cuenta
+* **Descripción:** Verificar que sin aceptar los términos no se registra la cuenta y que, al darse de baja, la cuenta no puede volver a entrar y queda un registro de la baja en la auditoría.
+* **Política de Seguridad:** Legislación y auditoría (datos personales, Ley 25.326 y aceptación de términos)
+* **Frecuencia:** En cada release
+* **Precondiciones:**
+  1. App instalada desde develop.
+  2. Backend desplegado (`https://todostock.alwaysdata.net/`, producción).
+  3. Cuentas de prueba activas para la baja (`test_aylen4@test.com`, `test_aylen6@test.com`).
+  4. Auditoría de la TK51 disponible.
+* **Datos de Prueba:** Parte 1: Datos de registro válidos, casilla de términos sin marcar. Parte 2 y 3: Cuenta de prueba `test_aylen6@test.com`.
+* **Pasos:**
+  - **Parte 1:** 1- Abrir Registro. 2- Completar datos válidos sin marcar casilla de términos. 3- Tocar Registrarme.
+  - **Parte 2:** 4- Iniciar sesión con la cuenta de prueba. 5- En el Menú Principal tocar 'Darme de baja' y confirmar. 6- Intentar iniciar sesión de nuevo con la misma cuenta.
+  - **Parte 3:** 7- Consultar la auditoría (un Administrador) y buscar el evento de baja de la cuenta.
+* **Resultado Esperado:**
+  1. No se envía el registro y la casilla se marca con error.
+  2. Después de la baja, el login responde HTTP 403 y la app muestra "Esta cuenta no está activa".
+  3. La auditoría tiene un registro de la baja con fecha, usuario y evento.
+* **Status:** PASS (Re-ejecutado tras despliegue de TK51)
+* **Prioridad:** Alta
+* **#Etiquetas:** #Seguridad #Legislación #Auditoría #Registro #CajaNegra #Funcionales #Negativa
+* **Evidencias:** `tk52_registro bloqueado por no aceptar terminos.jpeg`, `baja_queres baja.jpeg`, `Baja_procesando baja.jpeg`, `baja_toast baja.jpeg`, `tk52_cuenta no activa.jpeg`, `tk59_paso 1 confirmacion.jpeg`, `tk59_paso2.jpeg`, `tk59_paso 3 intento de relogueo.jpeg`, `tk59_django baja.JPG`
+* **Diseñado por:** Aylén Bartolino Luna
+* **Ejecutado por:** Aylén Bartolino Luna
+* **Fecha de Ejecución:** 11/10/2026
+* **Resultado Obtenido:** La baja se confirmó a las 16:05 y el login posterior mostró "Esta cuenta no está activa". En Logs de Auditoría quedó el registro "Baja voluntaria de cuenta" de `test_aylen6@test.com` a las 16:05, con fecha, usuario e IP de origen.
+* **Comentarios:** Re-ejecución de la Parte 3 completada tras despliegue de la TK51. La auditoría también registró el intento de login posterior como "Intento de inicio de sesión fallido".
+
+---
+
+#### TC-SEG-06: Almacenamiento seguro de sesión — encriptación de Tokens JWT en EncryptedSharedPreferences (`SesionManager`)
+* **ID #:** TC-SEG-06
+* **HU y TK que cubre:** RNF-SEG (#68) - US14. Criterio: los tokens JWT y datos de sesión se almacenan cifrados localmente en memoria con EncryptedSharedPreferences y no en texto plano. TK49.
+* **Título:** Almacenamiento seguro de sesión: encriptación de Tokens JWT en EncryptedSharedPreferences
+* **Descripción:** Verificar que los tokens JWT de acceso y refresco (`token_access`, `token_refresh`) y la información del usuario autenticado se almacenen de forma segura y encriptada en la memoria local mediante la librería `EncryptedSharedPreferences` (`SesionManager`), impidiendo la lectura en texto plano desde el sistema de archivos del dispositivo.
+* **Política de Seguridad:** Cifrado local de credenciales y tokens JWT (#TK49 - Ciberseguridad / Privacy by Design)
+* **Frecuencia:** En cada release
+* **Precondiciones:**
+  1) App instalada en emulador o dispositivo físico Android con depuración USB / ADB activa.
+  2) Usuario registrado e iniciado sesión correctamente desde `LoginActivity`.
+  3) Acceso root / ADB Shell para inspeccionar el directorio de datos internos `/data/data/com.ispc.todostock/shared_prefs/`.
+* **Datos de Prueba:** Credenciales de usuario válidas | Archivo `sesion_todostock.xml`
+* **Pasos:**
+  1- Iniciar sesión exitosamente en la aplicación con una cuenta activa.
+  2- Abrir una terminal ADB o inspeccionar el almacenamiento privado con Device File Explorer de Android Studio.
+  3- Navegar hasta `/data/data/com.ispc.todostock/shared_prefs/sesion_todostock.xml`.
+  4- Abrir y examinar el contenido XML de las preferencias guardadas.
+* **Resultado Esperado:** Todas las llaves y valores (incluyendo `token_access`, `token_refresh` y datos de usuario) están completamente cifradas mediante AES-256-GCM. Imposible recuperar o leer el token JWT en texto claro.
+* **Status:** PASS
+* **Prioridad:** Crítica
+* **#Etiquetas:** #Seguridad #Cifrado #EncryptedSharedPreferences #JWT #CajaNegra #PruebaExitosa
+* **Evidencias:** `tc_seg_06_encrypted_shared_prefs.png` (disponible en Drive / Anexo II)
+* **Diseñado por:** Octavio Arnaudo
+* **Ejecutado por:** Octavio Arnaudo
+* **Fecha de Ejecución:** 12/10/2026
+* **Resultado Obtenido:** Las llaves y valores dentro del archivo `sesion_todostock.xml` figuran 100% encriptados con cadenas alfanuméricas aleatorias inutilizables en texto plano.
+* **Comentarios:** Prueba exitosa de la capa de persistencia segura local (#TK49). Sin defectos ni vulnerabilidades detectadas.
 
 ---
 [Volver al Home](Home)
