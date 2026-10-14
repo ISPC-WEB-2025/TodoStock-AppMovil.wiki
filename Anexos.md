@@ -26,7 +26,7 @@
 
 | Menú Principal | Selección de Sucursal |
 | :---: | :---: |
-| <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_menu.png" alt="Menu Principal" width="320"><br/>*(MenuPrincipalActivity - TK02/114)* | <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_sucursales.png" alt="Sucursales" width="320"><br/>*(SeleccionSucursalActivity - TK09/12)* |
+| <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261013_menu.png" alt="Menu Principal" width="320"><br/>*(MenuPrincipalActivity - TK02/114)* | <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_sucursales.png" alt="Sucursales" width="320"><br/>*(SeleccionSucursalActivity - TK09/12)* |
 
 ---
 
