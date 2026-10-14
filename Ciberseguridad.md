@@ -2,15 +2,18 @@
 
 Responsables del Módulo de Seguridad: **Aylén Bartolino Luna / Pedro González** (#RNF-SEG)  
 Responsable de Documentación y Marco Legal: **Octavio Arnaudo** (#TK31 - Sprint 1 / #TK105 - Sprint 2)
+ **Candelaria Barjollo** (#TK53 - Sprint 2) · Última revisión: 14/10/2026
 
 Enlace: **https://drive.google.com/file/d/15kLuM3k91j3ies_6rDmanfDK_S5aUV2n/view?usp=sharing**
 
-## 🛡️ Introducción
-Este documento establece las directrices, políticas de seguridad y marco legal de protección de datos para **TodoStock Mobile**, garantizando la integridad, disponibilidad y confidencialidad de la información de inventario y datos de empleados.
+## Introducción
+En TodoStock Mobile se maneja información del stock y datos de los empleados, como nombres, correos, DNI y fechas de nacimiento. En este documento dejamos asentado qué riesgos vimos en el sistema, las medidas que tomamos para frenarlos, quién se encarga de cada cosa y cada cuánto se revisan.
+
+Aclaramos que acá detallamos **únicamente lo que ya está funcionando** en la app de Android y en el servidor con Django. Lo que todavía nos queda pendiente lo dejamos anotado al final, en la sección 5.
 
 ---
 
-## ⚖️ Marco Legal y Cumplimiento Normativo (#TK105)
+## Marco Legal y Cumplimiento Normativo (#TK105)
 El sistema cumple estrictamente con las normas confirmadas de ciberseguridad y privacidad:
 *   **Ley N° 25.326 de Protección de Datos Personales (Argentina):** Garantía de Derechos ARCO (Acceso, Rectificación, Cancelación y Oposición). Órgano de Control: Agencia de Acceso a la Información Pública (AAIP).
 *   **Reglamento General de Protección de Datos (RGPD / GDPR - UE 2016/679):** Principios de *Privacy by Design*, *Privacy by Default* y Minimización de Datos.
@@ -21,7 +24,7 @@ El sistema cumple estrictamente con las normas confirmadas de ciberseguridad y p
 
 ---
 
-## 🔐 Políticas Mínimas de Seguridad
+## Políticas Mínimas de Seguridad
 
 ### 1. Política de Contraseñas Robustas
 Para prevenir ataques de fuerza bruta y asegurar las cuentas de los usuarios:
@@ -45,7 +48,7 @@ Para prevenir ataques de fuerza bruta y asegurar las cuentas de los usuarios:
 
 ---
 
-## 🔑 Implementación de JWT
+## Implementación de JWT
 **TodoStock Mobile utiliza JSON Web Tokens (JWT) como mecanismo principal de autenticación.**
 
 ### Manejo en Android
@@ -54,7 +57,7 @@ Para prevenir ataques de fuerza bruta y asegurar las cuentas de los usuarios:
 
 ---
 
-## 🧩 Ofuscación y Protección del Código
+## Ofuscación y Protección del Código
 *   Se activa **R8/ProGuard** en el modo `release` para renombrar clases y eliminar logs de depuración.
 
 ---
@@ -63,14 +66,14 @@ Para prevenir ataques de fuerza bruta y asegurar las cuentas de los usuarios:
 
 ---
 
-## 🛡️ 8. Auditoría Técnica de Ciberseguridad: Cliente Android vs Backend Django
+## 8. Auditoría Técnica de Ciberseguridad: Cliente Android vs Backend Django
 
-### 🔒 8.1 Hardening en la Capa Cliente (Android Native)
+### 8.1 Hardening en la Capa Cliente (Android Native)
 - **Persistencia Segura de Tokens (`SesionManager`):** Los tokens JWT (`access_token` y `refresh_token`) se almacenan de forma aislada y encriptada en la aplicación móvil, evitando exposición en almacenamiento secundario.
 - **Inyección Transparente de Autenticación (`AuthInterceptor`):** Cada llamada a la API REST a través de Retrofit intercepta la petición HTTP e inyecta la cabecera `Authorization: Bearer <token>` (PR #49, PR #50).
 - **Tráfico Encriptado SSL/TLS (`network_security_config.xml`):** La comunicación con el backend en Alwaysdata (`https://todostock.alwaysdata.net/api/`) se fuerza exclusivamente sobre HTTPS, rechazando conexiones en texto plano HTTP en compilaciones de producción.
 
-### ⚙️ 8.2 Hardening en la Capa Backend (`Backend/config/settings.py`)
+### 8.2 Hardening en la Capa Backend (`Backend/config/settings.py`)
 - **Control de Throttling y Rate Limiting:** Protección activa contra ataques de fuerza bruta en `/api/usuarios/login/` mediante Django REST Framework `UserRateThrottle` y `AnonRateThrottle` (auditado en PR #160).
 - **Secreción de Claves:** Eliminación total de claves hardcodeadas en el código fuente, utilizando variables de entorno `.env` en el servidor Alwaysdata (cumpliendo la tarea #TK45).
 - **Protección CORS y Headers HTTP:** Configuración restringida de `CORS_ALLOWED_ORIGINS` y `ALLOWED_HOSTS` para impedir consumo no autorizado desde orígenes web no permisionados.
@@ -78,21 +81,7 @@ Para prevenir ataques de fuerza bruta y asegurar las cuentas de los usuarios:
 
 # # Plan de Seguridad y Gestión de Riesgos - TodoStock
 
-**Responsables de seguridad:** Aylén Bartolino Luna / Pedro González (#RNF-SEG)  
-**Documentación:** Octavio Arnaudo / Cande  
-**Tarea:** TK53 · **Última revisión:** 14/10/2026  
-
----
-
-## 1. Introducción
-
-En TodoStock Mobile se maneja información del stock y datos de los empleados, como nombres, correos, DNI y fechas de nacimiento. En este documento dejamos asentado qué riesgos vimos en el sistema, las medidas que tomamos para frenarlos, quién se encarga de cada cosa y cada cuánto se revisan.
-
-Aclaramos que acá detallamos **únicamente lo que ya está funcionando** en la app de Android y en el servidor con Django. Lo que todavía nos queda pendiente lo dejamos anotado al final, en la sección 5.
-
----
-
-## 2. Matriz de riesgos y medidas
+# ##  Matriz de riesgos y medidas
 
 | # | Medida / Política | ¿Qué problema evita? | ¿Cómo lo resolvimos en el sistema? | Revisión y frecuencia | Responsable |
 |---|---|---|---|---|---|
