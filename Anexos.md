@@ -59,7 +59,7 @@
 
 | Catálogo & Búsqueda de Productos | Carga de Producto (Formulario) |                                                                                Edición de Producto                                                                                 |
 | :---: | :---: |:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
-| <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_productos.png" alt="Catálogo de Productos" width="320"><br/>*(CatálogoProductos - TK39)* | <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_gestion.png" alt="Carga de Producto" width="320"><br/>*(CargaProductoActivity - TK21/23)* | <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261013_editar.png" alt="Edición de Producto" width="320"><br/>*(EdicionProducto - TK38/39)* |
+| <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261013_productos.png" alt="Catálogo de Productos" width="320"><br/>*(CatálogoProductos - TK39)* | <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_gestion.png" alt="Carga de Producto" width="320"><br/>*(CargaProductoActivity - TK21/23)* | <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261013_editar.png" alt="Edición de Producto" width="320"><br/>*(EdicionProducto - TK38/39)* |
 
 ---
 
