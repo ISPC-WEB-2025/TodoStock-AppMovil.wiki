@@ -99,8 +99,8 @@
 * **Información del Sistema:** Muestra la versión compilada de TodoStock Mobile, licencias de código abierto, entorno del servidor en Alwaysdata y soporte técnico.
 * **Video Demostrativo de Ayuda:** Demostración interactiva de navegación y ayuda integrada en la pantalla.
 
-|                                                                         Instructivo de Ayuda                                                                          |                                                                             Información & Créditos                                                                              |                                                                               Video Demostrativo                                                                                |
-|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------:|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
+| Instructivo de Ayuda | Información & Créditos | Video Demostrativo |
+|:-:|:-:|:-:|
 | <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_ayuda.png" alt="Ayuda Visual" width="320"><br/>*(AyudaActivity - TK40)* | <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_info.png" alt="Información de la App" width="320"><br/>*(AcercaDe / Info - TK40)* | <img src="https://octavioarnaudo.wordpress.com/wp-content/uploads/2026/10/screenshot_20261012_video.png" alt="Video Demostrativo Ayuda" width="320"><br/>*(Video Ayuda - TK40)* |
 
 ---
