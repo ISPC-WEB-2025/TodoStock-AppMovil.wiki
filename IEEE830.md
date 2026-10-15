@@ -15,7 +15,7 @@
 | **0.1** | 2026-05-01 | Equipo de Producto | Borrador inicial de objetivos. |
 | **0.5** | 2026-06-10 | Base de Datos | Desglose de requisitos de backend (Django). |
 | **1.0** | 2026-09-13 | Interfaz de Usuario | Integración del MVP Sprint 1 en Android (Java) y Angular. |
-| **1.5** | 2026-09-30 | Equipo de Producto / QA | Cierre y congelamiento del Incremento Sprint 2 (v2.0). Integración de API REST, JWT, perfiles de usuario, legislación y testing. |
+| **1.5** | 2026-09-30 | Equipo de Producto / QA | Cierre y congelamiento del Incremento Sprint 2. Integración de API REST, JWT, perfiles de usuario, legislación y testing. |
 | **2.0** | 2026-10-14 | Equipo de Producto / QA | Entrega Final y consolidación SRS IEEE 830-1998 completa cubriendo historias #US01 a #US12, RNFs, enablers de QA, tareas técnicas (#TK01 a #TK112) y matriz de trazabilidad. |
 
 ---
