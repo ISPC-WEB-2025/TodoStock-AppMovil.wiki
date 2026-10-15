@@ -5,6 +5,7 @@ Responsable de Documentación y Marco Legal: **Octavio Arnaudo** (#TK31 - Sprint
  **Candelaria Barjollo** (#TK53 - Sprint 2) · Última revisión: 14/10/2026
 
 Enlace: **https://drive.google.com/file/d/15kLuM3k91j3ies_6rDmanfDK_S5aUV2n/view?usp=sharing**
+Video: **https://drive.google.com/drive/folders/1Dv_zDifi0bG0tjF0XcN1aloTNVybkpWS?usp=sharing**
 
 ## Introducción
 En TodoStock Mobile se maneja información del stock y datos de los empleados, como nombres, correos, DNI y fechas de nacimiento. En este documento dejamos asentado qué riesgos vimos en el sistema, las medidas que tomamos para frenarlos, quién se encarga de cada cosa y cada cuánto se revisan.
