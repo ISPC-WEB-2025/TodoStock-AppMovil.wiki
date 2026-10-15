@@ -31,11 +31,16 @@ Este espacio contiene la documentación técnica, legal y de gestión del proyec
 ---
 
 ## 📂 Repositorio Abierto de Evidencias, Release y Bitácora (Acceso Docente)
+
 👉 📦 **[Versión Oficial Release v1.0.0 (APK & Tag en GitHub)](https://github.com/ISPC-WEB-2025/TodoStock-AppMovil/releases/tag/v.1.0.0)**  
-👉 **[Acceso Abierto a la Carpeta de Evidencias en Google Drive](https://drive.google.com/drive/folders/1NjZSN8N1NKoZHLnUN2Um1jtA62Ap6t2b)**  
+
+👉 **[Acceso Abierto a la Carpeta de Evidencias en Google Drive](https://drive.google.com/drive/folders/1NjZSN8N1NKoZHLnUN2Um1jtA62Ap6t2b)** 
+ 
 👉 **[Acceso Abierto al video presentación grupal](https://drive.google.com/drive/folders/1sN2YwcpZBHfsgy1j1z2r9OU3yAcEpLKZ)** 
+
 👉 **[Acceso Abierto al video de ciberseguridad](https://drive.google.com/drive/folders/1Dv_zDifi0bG0tjF0XcN1aloTNVybkpWS?usp=sharing)** 
-👉 🗺️ **[Roadmap Interactivo del Proyecto en GitHub Pages](https://ispc-web-2025.github.io/TodoStock-Mobile-RoadMap/)** *(Acceso protegido — Username: `CodeLab` \| Password: `RoadMap-2026-Mobile`)*
+
+👉 **[Roadmap Interactivo del Proyecto en GitHub Pages](https://ispc-web-2025.github.io/TodoStock-Mobile-RoadMap/)** *(Acceso protegido — Username: `CodeLab` \| Password: `RoadMap-2026-Mobile`)*
 
 ---
 
