@@ -51,7 +51,7 @@ Este espacio contiene la documentación técnica, legal y de gestión del proyec
 > *(Demostración del flujo de navegación base, autenticación y visualización de las 7 pantallas en emulador / dispositivo físico).*
 
 ### 🔹 MVP Sprint 2
-> 📹 [Ver Video Demostrativo - MVP Sprint 2](https://drive.google.com/file/d/102aFGp2bT5qpjoBdvAve6w-1SrNy6dgX/view?usp=sharing)
+> 📹 [Ver Video Demostrativo - MVP Sprint 2](https://drive.google.com/file/d/1vFuJse6997fEg3P2u_Brdv1-_Guc9Ifx/view?usp=sharing)
 > *(Demostración del incremento: autenticación JWT con SesionManager, registro de usuarios con validaciones +18, perfil y baja voluntaria, gestión de stock en tiempo real, traslados entre sucursales, contacto y suite de pruebas unitarias).*
 
 ---
