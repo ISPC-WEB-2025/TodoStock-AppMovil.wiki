@@ -21,7 +21,7 @@ Este espacio contiene la documentación técnica, legal y de gestión del proyec
 2.  [Product Backlog](Product-Backlog): Historias de Usuario, Tareas Técnicas y Estimaciones (Sprint 1 y Sprint 2).
 3.  [Gestión Scrum y Ceremonias](Ceremonias-Scrum): Registros de Planning, Dailies, Reviews y Retrospectivas del Sprint 1 y Sprint 2.
 4.  [Especificación IEEE830](IEEE830): Requerimientos funcionales y no funcionales (Usuarios, Productos, Multimedia y Legislación).
-5.  [Testing y Calidad](Testing-y-Calidad): Plan de pruebas, casos de uso, Espresso, MockWebServer, Accesibilidad y reporte de bugs.
+5.  [Testing y Calidad](Testing): Plan de pruebas, casos de uso, Espresso, MockWebServer, Accesibilidad y reporte de bugs.
 6.  [Ciberseguridad](Ciberseguridad): Plan de seguridad, tokens JWT y cifrado con EncryptedSharedPreferences.
 7.  [Protección de Datos y Legislación](Proteccion-de-Datos): Términos y Condiciones, Política de Privacidad (Ley 25.326) y Botón de Arrepentimiento.
 8.  [Anexo II - IEEE830](Anexos): Capturas de pantalla, diagramas y evidencias de UI.
