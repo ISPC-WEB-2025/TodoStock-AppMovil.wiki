@@ -15,7 +15,7 @@ Para facilitar la corrección y prueba del sistema en sus distintas capas (Web, 
 | **Frontend Web (SPA Angular 21)** | Vercel | [https://todo-stock.vercel.app/](https://todo-stock.vercel.app/) | [TodoStock Repo](https://github.com/ISPC-WEB-2025/TodoStock) |
 | **Backend REST API (Django 6)** | Alwaysdata | [https://todostock.alwaysdata.net/api/](https://todostock.alwaysdata.net/api/) | [TodoStock Repo](https://github.com/ISPC-WEB-2025/TodoStock) |
 | **Panel de Administración Django** | Alwaysdata | [https://todostock.alwaysdata.net/admin/](https://todostock.alwaysdata.net/admin/) | [TodoStock Repo](https://github.com/ISPC-WEB-2025/TodoStock) |
-| **Aplicación Móvil (Android Java)** | Google Play / APK | Android App Native | [TodoStock-AppMovil Repo](https://github.com/ISPC-WEB-2025/TodoStock-AppMovil) |
+| **Aplicación Móvil (Android Java)** | Google Play / APK | [Release v1.0.0 en GitHub](https://github.com/ISPC-WEB-2025/TodoStock-AppMovil/releases/tag/v.1.0.0) | [TodoStock-AppMovil Repo](https://github.com/ISPC-WEB-2025/TodoStock-AppMovil) |
 | **Roadmap Interactivo del Proyecto** | GitHub Pages | [https://ispc-web-2025.github.io/TodoStock-Mobile-RoadMap/](https://ispc-web-2025.github.io/TodoStock-Mobile-RoadMap/) | [TodoStock-AppMovil Repo](https://github.com/ISPC-WEB-2025/TodoStock-AppMovil) |
 
 ### 🔐 Credenciales Demo (Desarrollo y Producción)

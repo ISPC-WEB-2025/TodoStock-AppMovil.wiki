@@ -135,6 +135,7 @@
 - **Video Demostrativo MVP Sprint 1:** Demostración en emulador/dispositivo físico del flujo de navegación base, validación de formularios y 7 pantallas principales ([Ver Video Sprint 1](https://drive.google.com/file/d/102aFGp2bT5qpjoBdvAve6w-1SrNy6dgX/view?usp=sharing)).
 - **Video Demostrativo MVP Sprint 2:** Demostración del incremento completo: autenticación JWT con `SesionManager`, registro de usuarios con validaciones +18, perfil y baja voluntaria, gestión de stock en tiempo real, traslados entre sucursales y suite de pruebas unitarias ([Ver Video Sprint 2](https://drive.google.com/file/d/102aFGp2bT5qpjoBdvAve6w-1SrNy6dgX/view?usp=sharing)).
 - **Video Demostrativo de Tutorial (#TK40):** Video tutorial e instructivo de ayuda integrado en la app ([Ver Video Tutorial](https://drive.google.com/file/d/102aFGp2bT5qpjoBdvAve6w-1SrNy6dgX/view?usp=sharing)).
+- **Versión Oficial Release v1.0.0 en GitHub:** Publicación oficial del empaquetado del APK y tag del proyecto ([Ver Release v1.0.0](https://github.com/ISPC-WEB-2025/TodoStock-AppMovil/releases/tag/v.1.0.0)).
 
 ---
 [Volver al Home](Home) | [Ver Diagrama de Navegabilidad Detallado](Navegabilidad)

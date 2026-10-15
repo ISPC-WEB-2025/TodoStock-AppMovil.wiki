@@ -507,7 +507,7 @@ Se proporcionará:
 | **TK32** | Cargar Anexo II del IEEE830 con capturas de pantalla. | Octavio Arnaudo | Sprint 1 | 1 | Media | `Anexos.md` |
 | **TK33** | GitHub Action para notificaciones de merges a `develop`. | Miguel Flores | Sprint 1 | 1 | Media | `.github/workflows/` |
 | **TK43** | Deploy del backend en Alwaysdata y baseUrl de release. | Miguel Flores | Sprint 2 | 1 | Alta | Backend Deployment |
-| **TK44** | APK release en `main` e instrucciones de instalación. | Miguel Flores | Sprint 2 | 1 | Alta | Release APK |
+| **TK44** | APK release en `main` e instrucciones de instalación. | Miguel Flores | Sprint 2 | 1 | Alta | [Release v1.0.0](https://github.com/ISPC-WEB-2025/TodoStock-AppMovil/releases/tag/v.1.0.0) |
 | **TK97** | Grabar y editar el video demo grupal (máx. 3 minutos). | Aylén Bartolino | Sprint 2 | 2 | Media | Video Demo |
 | **TK98** | Milestone Sprint 2, etiquetas e Issues en GitHub. | Octavio Arnaudo | Sprint 2 | 2 | Alta | GitHub Milestones |
 | **TK99** | Gestión de reporte y seguimiento de bugs. | Octavio Arnaudo | Sprint 2 | 1 | Media | GitHub Issues |
