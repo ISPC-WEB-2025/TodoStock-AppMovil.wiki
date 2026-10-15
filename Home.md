@@ -72,3 +72,5 @@ El ecosistema **TodoStock** se compone de tres proyectos interconectados y audit
 | **Soporte & Legislación** | Contacto, T&C, Baja | ✅ Operativo | `ContactoActivity` / `TerminosActivity` | PRs #192, #195, #217 (Ley 25.326) |
 | **Perfil Propio** | Datos de Usuario y Edición | ✅ Operativo | `PerfilActivity` / `EditarPerfilActivity` | PR #180 (ADR-0008) |
 | **Quality Assurance** | Unit, Network & Espresso UI Testing (POM / MockWebServer) | ✅ Operativo | `ValidadoresTest`, `StockItemTest`, `LoginViewModelTest`, `ParseoRespuestasTest`, `AuthRepositoryTest`, `LoginFlujoTest` | PRs #213, #226, #277, #292, #293, #295, #297, #298, #299 (Suite 100% verde) |
+
+# Video explicativo: https://drive.google.com/drive/folders/1Dv_zDifi0bG0tjF0XcN1aloTNVybkpWS?usp=sharing
