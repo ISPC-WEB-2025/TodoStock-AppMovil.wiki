@@ -2,7 +2,7 @@
 
 Responsable de Calidad: **Octavio Arnaudo**  
 Planilla de Trazabilidad Externa: [Google Sheets - Planilla General de Test Cases](https://docs.google.com/spreadsheets/d/1W3yR2TZJiWFqeGJ7NlSx_uIQXClxOI8k/edit?usp=drive_link)  
-
+Plan de Pruebas: [Archivo en docs github](https://github.com/ISPC-WEB-2025/TodoStock-AppMovil/blob/main/docs/PLAN_DE_PRUEBAS.md) 
 ---
 
 ## 📊 Links Directos a Hojas de Test Cases por Área (Google Sheets)
