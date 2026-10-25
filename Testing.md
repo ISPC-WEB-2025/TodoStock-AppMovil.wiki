@@ -412,4 +412,20 @@ Se aplican pruebas desde las fases tempranas del desarrollo para reducir costes 
 * **Comentarios:** Prueba exitosa de la capa de persistencia segura local (#TK49). Sin defectos ni vulnerabilidades detectadas.
 
 ---
+
+## 2. Diagnóstico de Vulnerabilidades de Validación y Calidad
+
+### 2.1 Hallazgos y Acciones Correctivas
+
+1. **Vulnerabilidad en Fecha de Nacimiento de Registro:**
+   - **Hallazgo:** El backend permitió registrar un usuario con fecha de nacimiento en el año 2039.
+   - **Diagnóstico:** En la App Mobile la validación cliente de fecha y edad (+18 años) se encuentra en `Validadores.java`, pero en la API backend (`usuarios/serializers.py`) no existía dicha validación a nivel servidor.
+   - **Resolución:** Se registró la Issue Técnica Backend [#326](https://github.com/ISPC-WEB-2025/TodoStock/issues/326) para incorporar en `usuarios/serializers.py`:
+     - `fecha_nacimiento <= date.today()`
+     - Verificación de mayoría de edad (+18)
+     - Test unitario automatizado en `usuarios/tests.py`.
+
+---
 [Volver al Home](Home)
+
+

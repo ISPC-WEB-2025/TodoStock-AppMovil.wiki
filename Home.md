@@ -22,11 +22,12 @@ Este espacio contiene la documentación técnica, legal y de gestión del proyec
 3.  [Gestión Scrum y Ceremonias](Ceremonias-Scrum): Registros de Planning, Dailies, Reviews y Retrospectivas del Sprint 1 y Sprint 2.
 4.  [Especificación IEEE830](IEEE830): Requerimientos funcionales y no funcionales (Usuarios, Productos, Multimedia y Legislación).
 5.  [Testing y Calidad](Testing): Plan de pruebas, casos de uso, Espresso, MockWebServer, Accesibilidad y reporte de bugs.
-6.  [Ciberseguridad](Ciberseguridad): Plan de seguridad, tokens JWT y cifrado con EncryptedSharedPreferences.
-7.  [Protección de Datos y Legislación](Proteccion-de-Datos): Términos y Condiciones, Política de Privacidad (Ley 25.326) y Botón de Arrepentimiento.
-8.  [Anexo II - IEEE830](Anexos): Capturas de pantalla, diagramas y evidencias de UI.
-9.  [Diagrama de Navegabilidad](Navegabilidad): Flujo entre Activities, mapa de navegación por roles (**Administrador** / **Empleado**) y matriz de Intents.
-10. [Accesibilidad Mobile y Normativa](Accesibilidad): Estándares internacionales (WCAG 2.2 / EN 301 549), normativa nacional de Argentina (Disposición ONTI 6/2019, Ley 26.653, Ley 26.378) y auditoría técnica de componentes TalkBack y Touch Targets (#TK75..#TK79, #TK96).
+6.  [Estándar ISO/IEC/IEEE 29119-3 (Documentación de Pruebas)](IEEE29119): Especificación completa de los 58 casos de prueba, matriz de trazabilidad y reporte de finalización según la norma ISO 29119.
+7.  [Ciberseguridad](Ciberseguridad): Plan de seguridad, tokens JWT y cifrado con EncryptedSharedPreferences.
+8.  [Protección de Datos y Legislación](Proteccion-de-Datos): Términos y Condiciones, Política de Privacidad (Ley 25.326) y Botón de Arrepentimiento.
+9.  [Anexo II - IEEE830](Anexos): Capturas de pantalla, diagramas y evidencias de UI.
+10. [Diagrama de Navegabilidad](Navegabilidad): Flujo entre Activities, mapa de navegación por roles (**Administrador** / **Empleado**) y matriz de Intents.
+11. [Accesibilidad Mobile y Normativa](Accesibilidad): Estándares internacionales (WCAG 2.2 / EN 301 549), normativa nacional de Argentina (Disposición ONTI 6/2019, Ley 26.653, Ley 26.378) y auditoría técnica de componentes TalkBack y Touch Targets (#TK75..#TK79, #TK96).
 
 ---
 

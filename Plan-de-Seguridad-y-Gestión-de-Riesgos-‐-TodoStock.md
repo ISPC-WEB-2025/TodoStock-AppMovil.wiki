@@ -108,3 +108,16 @@ Hoy en día cumplimos con mostrar los términos antes del registro, dejar que la
 - Si agregamos una traba o cambiamos algo, actualizamos la tabla y cambiamos la fecha de revisión del encabezado.
 - Solo ponemos en la matriz lo que ya esté programado y probado; lo que no se llegó a hacer queda en la lista de pendientes.
 
+---
+
+## 8. Diagnóstico de Vulnerabilidades Auditadas
+
+### 8.1 Desglose de Hallazgos y Remediación Técnica
+
+- **Suplantación de Identidad (`id_usuario` en Movimientos):** En `Backend/inventario/views.py`, se debe forzar `request.user` ignorando `id_usuario` enviado desde el cliente para evitar falsificación de auditoría.
+- **Inmutabilidad de Movimientos (`ModelViewSet`):** Restringir verbos `PUT`/`PATCH`/`DELETE` reemplazando `ModelViewSet` por `GenericViewSet` con mixins de lectura y creación exclusivamente (bloqueo HTTP 405).
+- **Protección del APK y Copias de Seguridad Local:** Desactivar `allowBackup="false"` en Manifest y habilitar `minifyEnabled true` (R8) para proteger la aplicación contra extracción ADB e ingeniería inversa.
+- **Validación Backend de Fechas en Registro:** Implementar en `usuarios/serializers.py` la regla de `fecha_nacimiento <= date.today()` y cálculo de edad +18 ([Issue Backend #326](https://github.com/ISPC-WEB-2025/TodoStock/issues/326)).
+
+
+

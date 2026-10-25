@@ -173,3 +173,34 @@ Hoy en día cumplimos con mostrar los términos antes del registro, dejar que la
 - Al terminar cada sprint, el equipo se junta a revisar si la matriz sigue reflejando la realidad del código.
 - Si agregamos una traba o cambiamos algo, actualizamos la tabla y cambiamos la fecha de revisión del encabezado.
 - Solo ponemos en la matriz lo que ya esté programado y probado; lo que no se llegó a hacer queda en la lista de pendientes.
+
+---
+
+## 8. Diagnóstico de Vulnerabilidades y Devolución Docente
+
+### 8.1 Hallazgos de Seguridad e Integridad Auditados
+
+#### A. Suplantación de Identidad en Movimientos de Stock (`id_usuario`)
+* **Vulnerabilidad:** El backend permite que el cliente envíe en el JSON quién realizó el movimiento, en vez de forzar la identidad del token JWT.
+* **Ubicación:** `Backend/inventario/views.py` (método `create` de `MovimientoViewSet`):
+  ```python
+  if request.user and request.user.is_authenticated and not serializer.validated_data.get("id_usuario"):
+      serializer.validated_data["id_usuario"] = request.user
+  ```
+* **Riesgo (Falsificación de Auditoría / Repudio):** Si un usuario inyecta `"id_usuario": 1` (Admin) en `POST /api/inventario/movimientos/`, el backend acepta ese valor y el registro queda atribuido al Admin.
+* **Solución Técnica:** Marcar `id_usuario` como `read_only_fields` en `MovimientoSerializer` y forzar siempre `request.user`.
+
+#### B. Falta de Permisos por Rol en Movimientos (`ModelViewSet` Abierto)
+* **Vulnerabilidad:** `MovimientoViewSet` heredaba de `ModelViewSet` sin restringir los verbos `PUT`, `PATCH` y `DELETE`.
+* **Riesgo (BOLA / Broken Function Level Authorization):** Los movimientos de stock son inmutables. Permitir actualización o eliminación atenta contra la trazabilidad e integridad contable.
+* **Solución Técnica:** Cambiar la herencia de `viewsets.ModelViewSet` a un ViewSet restringido (`CreateModelMixin`, `ListModelMixin`, `RetrieveModelMixin`, `GenericViewSet`) bloqueando `PUT`, `PATCH` y `DELETE` (HTTP 405 Method Not Allowed).
+
+#### C. Protección del APK y Copias de Seguridad Local (`allowBackup` y `minifyEnabled`)
+* **Vulnerabilidad:** En `AndroidManifest.xml` la propiedad `android:allowBackup="true"` permite la extracción local vía `adb backup`. En `build.gradle` la opción `minifyEnabled false` deja expuesto el código sin ofuscar (R8/ProGuard).
+* **Solución Técnica:** Configurar `allowBackup="false"` y activar `minifyEnabled true` en perfiles de producción, o documentarlo como deuda técnica en el roadmap de hardening.
+
+#### D. Falta de Validación de Fechas en Registro (`respuesta-app.md`)
+* **Vulnerabilidad:** El backend permitió registrar un usuario con fecha de nacimiento en el año 2039.
+* **Causa y Solución:** La validación existía únicamente en la App Mobile (`Validadores.java`). En el backend (`usuarios/serializers.py`) se debe forzar `fecha_nacimiento <= date.today()` y cálculo de edad mínima +18 ([Issue Backend #326](https://github.com/ISPC-WEB-2025/TodoStock/issues/326)).
+
+
