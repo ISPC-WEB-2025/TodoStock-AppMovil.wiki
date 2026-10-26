@@ -4,9 +4,16 @@ Este documento ha sido elaborado a solicitud del docente para sintetizar el func
 
 ---
 
-## 📌 1. Accesos Rápidos, Entornos Desplegados y Credenciales Demo
+## 📌 1. Accesos Rápidos,ABP, Entornos Desplegados y Credenciales Demo
 
 Para facilitar la corrección y prueba del sistema en sus distintas capas (Web, API REST, Admin Panel y App Mobile), se detallan a continuación los entornos activos en producción y las cuentas de prueba configuradas:
+
+###  ABP y Póster
+
+| Componente | URL Pública 
+| :--- | :--- 
+| **ABP** | [https://docs.google.com/document/d/16ViObWBYZ0-VI4_4nYe_7cu6-kyqPpEE/edit?usp=sharing&ouid=115418754136715436934&rtpof=true&sd=true](ABP)| 
+| **Póster** |[https://canva.link/z6e7ngluzbu9fc9](Póster) | 
 
 ### 🌐 Entornos en Producción
 
