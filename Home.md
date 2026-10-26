@@ -2,7 +2,7 @@
 
 Este espacio contiene la documentación técnica, legal y de gestión del proyecto **TodoStock Mobile**, desarrollado por el equipo **CodeLab** para el Proyecto Integrador II.
 
-## Docuemntos abp y póster del proyecto
+## Documentos abp y póster del proyecto
 * ABP: [ABP TodoStock ](https://docs.google.com/document/d/16ViObWBYZ0-VI4_4nYe_7cu6-kyqPpEE/edit?usp=sharing&ouid=115418754136715436934&rtpof=true&sd=true)  
 * Póster: [Póster TodoStock ](https://canva.link/z6e7ngluzbu9fc9)  
 
