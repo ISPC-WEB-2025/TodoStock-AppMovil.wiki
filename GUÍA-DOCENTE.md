@@ -29,13 +29,26 @@ Para facilitar la corrección y prueba del sistema en sus distintas capas (Web, 
 
 #### Demo (Desarrollo Local)
 
-Para la evaluación del sistema local se proveen las credenciales de acceso:
+Para levantar y auditar la plataforma de forma 100% local en su computadora (sin depender de Alwaysdata):
 
-* **Cuenta Principal SuperAdministrador (API / Django Admin / App / Web):**
-  * **Email / Usuario:** `admin@codelab.com`
-  * **Contraseña:** `AdminPassword123!`
-  * **Rol:** `ADMINISTRADOR` (`is_superuser=True`, `is_staff=True`)
-  * **Permisos:** Acceso completo a la API, Panel Django Admin, Dashboard Web y la Aplicación Móvil Android.
+1. **Descarga del Backend:**  
+   Clonar el backend desde el repositorio oficial:  
+   👉 **[TodoStock Backend en GitHub](https://github.com/ISPC-WEB-2025/TodoStock/tree/main/Backend)**
+2. **Pasos rápidos de instalación:**
+   * Crear y activar entorno virtual (`python -m venv venv` y `source venv/bin/activate` o `venv\Scripts\activate`).
+   * Instalar dependencias: `pip install -r requirements.txt`.
+   * Copiar variables de entorno: `cp .env.example .env` (configurar credenciales de MySQL local).
+   * Ejecutar el script automatizador: `python setup_db.py` (crea la base `todostock`, corre migraciones, inserta datos de prueba y aprovisiona al superadmin).
+   * Iniciar el servidor: `python manage.py runserver`.
+3. **Credenciales del SuperAdministrador Local:**
+   * **Email / Usuario:** `admin@codelab.com`
+   * **Contraseña:** `AdminPassword123!` *(o la definida en su archivo `.env` local)*
+   * **Rol y Flags:** `ADMINISTRADOR` (`is_superuser=True`, `is_staff=True`)
+4. **Alcance de Permisos de esta Cuenta en Local:**
+   * **Panel Django Admin (`http://localhost:8000/admin/`):** Acceso total para auditar y modificar directamente cualquier tabla de la base de datos MySQL local.
+   * **API REST:** Acceso irrestricto a todos los endpoints protegidos y logs de auditoría (`/api/usuarios/auditoria/`).
+   * **Blindaje y Jerarquía (ADR-0008):** Capacidad de aprobar, modificar o resetear contraseñas de cualquier cuenta (tanto Empleados como otros Administradores).
+   * **Dashboard Web y App Móvil:** Acceso completo al menú administrativo. *(En la App Móvil Android, configurar en `local.properties`: `api.baseUrl=http://10.0.2.2:8000/`)*.
 
 #### 👤 Cuentas Habilitadas para Evaluación Docente
 Para evaluar los flujos de la aplicación según el nivel de acceso (conectada al backend en producción en Alwaysdata):
