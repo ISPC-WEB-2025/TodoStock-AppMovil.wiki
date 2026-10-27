@@ -25,20 +25,42 @@ Para facilitar la corrección y prueba del sistema en sus distintas capas (Web, 
 | **Aplicación Móvil (Android Java)** | Google Play / APK | [Release v1.0.0 en GitHub](https://github.com/ISPC-WEB-2025/TodoStock-AppMovil/releases/tag/v.1.0.0) | [TodoStock-AppMovil Repo](https://github.com/ISPC-WEB-2025/TodoStock-AppMovil) |
 | **Roadmap Interactivo del Proyecto** | GitHub Pages | [https://ispc-web-2025.github.io/TodoStock-Mobile-RoadMap/](https://ispc-web-2025.github.io/TodoStock-Mobile-RoadMap/) | [TodoStock-AppMovil Repo](https://github.com/ISPC-WEB-2025/TodoStock-AppMovil) |
 
-### 🔐 Credenciales Demo (Desarrollo y Producción)
+### 🔐 Credenciales
 
-Para la evaluación del sistema completo se proveen las credenciales de acceso:
+#### Demo (Desarrollo Local)
+
+Para la evaluación del sistema local se proveen las credenciales de acceso:
 
 * **Cuenta Principal SuperAdministrador (API / Django Admin / App / Web):**
   * **Email / Usuario:** `admin@codelab.com`
-  * **Contraseña:**
+  * **Contraseña:** `AdminPassword123!`
   * **Rol:** `ADMINISTRADOR` (`is_superuser=True`, `is_staff=True`)
   * **Permisos:** Acceso completo a la API, Panel Django Admin, Dashboard Web y la Aplicación Móvil Android.
 
-* **Acceso al Roadmap Interactivo (GitHub Pages):**
-  * **URL:** [https://ispc-web-2025.github.io/TodoStock-Mobile-RoadMap/](https://ispc-web-2025.github.io/TodoStock-Mobile-RoadMap/)
-  * **Usuario / Username:** `CodeLab`
-  * **Contraseña / Password:** 
+#### 👤 Cuentas Habilitadas para Evaluación Docente
+Para evaluar los flujos de la aplicación según el nivel de acceso (conectada al backend en producción en Alwaysdata):
+
+| Rol / Nivel de Acceso | Cuenta / Email Habilitado | Alcance en la App |
+|---|---|---|
+| **Administrador** | `alejandro.santangelo@ispc.edu.ar` | Menú completo: gestión de stock, movimientos, alta de productos, sucursales y administración de usuarios (aprobación/edición). |
+| **Administrador** | `mario.gonzalez@ispc.edu.ar` | Menú completo: gestión de stock, movimientos, alta de productos, sucursales y administración de usuarios (aprobación/edición). |
+| **Administrador** | `solic.admin@test.com` | Menú completo: gestión de stock, movimientos, alta de productos, sucursales y administración de usuarios (aprobación/edición). |
+| **Empleado** | `demo@empleado.com` | Menú operativo: consulta de stock por sucursal, registro de movimientos y selección de sucursal. |
+| **Empleado** | `solic.empleado@test.com` | Menú operativo: consulta de stock por sucursal, registro de movimientos y selección de sucursal. |
+
+> 🔒 **Credenciales:** Por políticas de seguridad y buenas prácticas del repositorio, las contraseñas de acceso se proporcionan de forma privada al equipo docente.
+>
+> ⚙️ **Superadministrador:** En caso de requerir un usuario con permisos de *Superadministrador* (`is_superuser=True`), solicitarlo al equipo ya que debe crearse directamente desde Django.
+
+#### 🗺️ Acceso al Roadmap Interactivo (GitHub Pages)
+
+* **URL:** [https://ispc-web-2025.github.io/TodoStock-Mobile-RoadMap/](https://ispc-web-2025.github.io/TodoStock-Mobile-RoadMap/)
+* **Usuario:** `CodeLab`
+* **Contraseña:** `RoadMap-2026-Mobile`
+
+> [!TIP]
+> **Aclaración sobre la contraseña**  
+> La contraseña estuvo restringida internamente durante el desarrollo para evitar accesos externos mientras el equipo diagramaba el backlog. Al ser una herramienta puramente de visualización y simulación de dependencias desplegada en GitHub Pages, su divulgación al cuerpo docente no reviste ningún riesgo de seguridad ni compromete credenciales del repositorio principal.
 
 ---
 
