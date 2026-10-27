@@ -31,14 +31,14 @@ Para la evaluación del sistema completo se proveen las credenciales de acceso:
 
 * **Cuenta Principal SuperAdministrador (API / Django Admin / App / Web):**
   * **Email / Usuario:** `admin@codelab.com`
-  * **Contraseña:** `AdminPassword123!`
+  * **Contraseña:**
   * **Rol:** `ADMINISTRADOR` (`is_superuser=True`, `is_staff=True`)
   * **Permisos:** Acceso completo a la API, Panel Django Admin, Dashboard Web y la Aplicación Móvil Android.
 
 * **Acceso al Roadmap Interactivo (GitHub Pages):**
   * **URL:** [https://ispc-web-2025.github.io/TodoStock-Mobile-RoadMap/](https://ispc-web-2025.github.io/TodoStock-Mobile-RoadMap/)
   * **Usuario / Username:** `CodeLab`
-  * **Contraseña / Password:** `RoadMap-2026-Mobile`
+  * **Contraseña / Password:** 
 
 ---
 
