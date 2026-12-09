@@ -199,7 +199,7 @@ Hoy en día cumplimos con mostrar los términos antes del registro, dejar que la
 * **Vulnerabilidad:** En `AndroidManifest.xml` la propiedad `android:allowBackup="true"` permite la extracción local vía `adb backup`. En `build.gradle` la opción `minifyEnabled false` deja expuesto el código sin ofuscar (R8/ProGuard).
 * **Solución Técnica:** Configurar `allowBackup="false"` y activar `minifyEnabled true` en perfiles de producción, o documentarlo como deuda técnica en el roadmap de hardening.
 
-#### D. Falta de Validación de Fechas en Registro (`respuesta-app.md`)
+#### D. Falta de Validación de Fechas en Registro
 * **Vulnerabilidad:** El backend permitió registrar un usuario con fecha de nacimiento en el año 2039.
 * **Causa y Solución:** La validación existía únicamente en la App Mobile (`Validadores.java`). En el backend (`usuarios/serializers.py`) se debe forzar `fecha_nacimiento <= date.today()` y cálculo de edad mínima +18 ([Issue Backend #326](https://github.com/ISPC-WEB-2025/TodoStock/issues/326)).
 
